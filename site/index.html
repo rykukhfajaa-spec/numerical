@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-view="ask">
+<head>
+<meta charset="utf-8">
+<title>مكانك فين؟</title>
+<meta name="claude:search" content="Arabic exam-seat finder for a university faculty's final exams. A student types their ID and sees where and when each exam is and their number on the room sheet, with a countdown, a full exam timetable and a room directory. Dark pixel-art look with colours that keep moving, ending on the owner's logo built from pixels.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="اكتب رقمك الجامعي وتعرف لجنة كل امتحان وميعاده ورقمك في الكشف. امتحانات كلية الذكاء الاصطناعي، جامعة الدلتا، خريف 2026 / 2027.">
+<meta name="theme-color" content="#071617">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('intro')</script>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="pixel brand" id="home" href="#hero">مكانك</a>
+  <nav aria-label="أقسام الصفحة">
+    <a href="#exams">الجدول</a>
+    <a href="#rooms">القاعات</a>
+  </nav>
+</header>
+
+<main>
+  <section id="hero">
+    <div id="ask">
+      <h1 class="pixel" id="title">مكانك فين؟</h1>
+      <p class="lead"><b>كلية الذكاء الاصطناعي، خريف 2026 / 2027</b><br>اكتب رقمك الجامعي ويطلعلك كل امتحان فين وإمتى، ورقمك كام في الكشف.</p>
+      <form id="find" autocomplete="off" novalidate>
+        <label class="sr" for="sid">الرقم الجامعي</label>
+        <div>
+          <input id="sid" class="pixel" name="sid" type="text" inputmode="numeric" enterkeyhint="go" maxlength="12" placeholder="رقمك الجامعي" aria-describedby="say">
+          <button class="btn main" id="go">وريني مكاني</button>
+        </div>
+      </form>
+      <p id="say" role="status"></p>
+      <button class="plain" id="manual" type="button">رقمك مش معاك؟ اختار موادك بإيدك</button>
+      <div id="floor" aria-hidden="true"></div>
+    </div>
+    <div id="me" hidden></div>
+  </section>
+
+  <section id="exams" class="band">
+    <div class="wide">
+      <h2 class="pixel">كل الامتحانات</h2>
+      <div class="search">
+        <label class="sr" for="q">دوّر على مادة أو كود أو قاعة</label>
+        <input id="q" type="search" autocomplete="off" placeholder="مادة أو كود أو قاعة، زي Lab7">
+        <button class="btn" id="unq" type="button" hidden>امسح</button>
+      </div>
+      <div class="desk">
+        <div id="calendar"></div>
+        <div id="day"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms" class="band">
+    <div class="wide">
+      <h2 class="pixel">القاعات</h2>
+      <p class="lead">الكبير رقم الغرفة، وتحته اسمها في الجدول. دوس على أي قاعة تشوف امتحاناتها.<span id="yours" hidden> المنوّرة ليك فيها امتحان.</span></p>
+      <div id="directory"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="end">
+  <div class="source">
+    <p>الموقع ده مش رسمي. البيانات من كشوف لجان كلية الذكاء الاصطناعي بجامعة الدلتا بتاريخ <span id="dated"></span>، منقولة من <a href="https://delta-ai-exams.surge.sh/" class="ltr">delta-ai-exams.surge.sh</a>. لو الكلية نزّلت كشف أحدث، امشي على الأحدث.</p>
+    <button class="btn" id="replay" type="button">شغّل الدخلة تاني</button>
+  </div>
+  <p class="by pixel">تصميم وتنفيذ</p>
+  <img id="logo" src="img/logo.jpg" alt="لوجو صاحب الموقع: شخص راسه بتتفكّك لبكسلات" width="640" height="640" draggable="false">
+</footer>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="sheet">
+    <h2 class="pixel" id="picker-title" tabindex="-1" autofocus>اختار موادك</h2>
+    <label class="sr" for="pq">دوّر على مادة</label>
+    <input id="pq" type="search" autocomplete="off" placeholder="اسم المادة أو الكود">
+    <div id="picks"></div>
+    <div class="row"><button class="btn main" id="picked" type="button">تمام</button></div>
+  </div>
+</dialog>
+
+<dialog id="shot" aria-labelledby="shot-title">
+  <div class="sheet">
+    <h2 class="pixel" id="shot-title" tabindex="-1" autofocus>جدولك في صورة</h2>
+    <p id="shot-hint">دوس مطوّل على الصورة واحفظها، وافتحها يوم الامتحان من غير نت.</p>
+    <div id="shot-img"></div>
+    <div class="row"><button class="btn main" id="shot-save" type="button" hidden>نزّلها</button><button class="btn main" id="shot-send" type="button" hidden>ابعتها</button><button class="btn" id="shot-close" type="button">اقفل</button></div>
+  </div>
+</dialog>
+
+<div id="beam" aria-hidden="true"></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<noscript><p class="lead">الموقع محتاج JavaScript عشان يفتح سجلك.</p></noscript>
+
+<script src="js/logo.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/data.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+<!-- When a new version of the page loads over an open one, this puts back what was typed. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
