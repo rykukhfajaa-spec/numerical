@@ -373,7 +373,10 @@
   $('shot-save').addEventListener('click', async () => { try { await save(shot, 'exams.png'); } catch { $('shot-hint').textContent = 'الحفظ ما كملش. دوس مطوّل على الصورة واحفظها.'; } });
   $('shot-send').addEventListener('click', () => navigator.share({ files: [asFile()] }).catch(() => {}));
   $('shot-close').addEventListener('click', () => $('shot').close());
-  for (const d of [picker, $('shot')]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  for (const d of [picker, $('shot')]) {
+    d.querySelector('h2').autofocus = true; // the title takes the focus, so a phone's keyboard does not jump over the list
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  }
 
   // ================================================================ small touches
   document.addEventListener('click', e => { if (e.clientX && e.target.closest('.btn,.cell.on,.tile')) Motion.burst(e.clientX, e.clientY); });
