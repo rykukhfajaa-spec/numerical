@@ -435,8 +435,8 @@ const cntL=n=>n===1?'درس واحد':n===2?'درسين':n<=10?n+' دروس':N(n
 const queue=a=>YT+'watch_videos?video_ids='+a.slice(0,50).join(',');
 const note=ok=>$('sv').textContent=ok?'تقدمك والحاجات اللي حفظتها متخزنين مع الصفحة، وهتلاقيهم على أي جهاز.':'تقدمك محفوظ على الجهاز ده بس.';
 const busy={},again={};
-const push=id=>{if(!db)return;if(busy[id]){again[id]=1;return}busy[id]=1;db.doc('progress/'+id).set({v:done[id]||[]}).then(()=>{busy[id]=0;if(again[id]){again[id]=0;push(id)}}).catch(()=>{busy[id]=0;db=null;note(0)})};
-const keep=(k,on)=>{if(on)saved[k]=1;else delete saved[k];store.set('rose-saved',saved);if(!db)return;const d=db.doc('saved/'+k);(on?d.set({v:1}):d.delete()).catch(()=>{db=null;note(0)})};
+const push=id=>{if(!db)return;if(busy[id]){again[id]=1;return}busy[id]=1;db.doc('progress/'+id).set({v:done[id]||[]}).then(()=>{busy[id]=0;note(1);if(again[id]){again[id]=0;push(id)}}).catch(()=>{busy[id]=0;db=null;note(0)})};
+const keep=(k,on)=>{if(on)saved[k]=1;else delete saved[k];store.set('rose-saved',saved);if(!db)return;const d=db.doc('saved/'+k);(on?d.set({v:1}):d.delete()).then(()=>note(1),()=>{db=null;note(0)})};
 
 // ---------- the rose ----------
 const MX=Math.max(...ST.map(hrs)),rad=h=>Math.sqrt(h/MX);
@@ -587,7 +587,7 @@ const route=jump=>{const h=location.hash.slice(1);if(!byId[h])return;S.st=h;stag
 addEventListener('hashchange',()=>route(true));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&byId[location.hash.slice(1)]){e.preventDefault();route(true)}});
 let lw=0;const ro=new ResizeObserver(()=>{const w=document.documentElement.clientWidth;if(w===lw)return;lw=w;rose();tools();refit&&refit()});ro.observe(document.body);
-const start=s=>{if(s&&s.st)Object.assign(S,s);const h=location.hash.slice(1);if(byId[h])S.st=h;rose();head();stage();tools();planner();certs();lists();libSync();
+const start=s=>{if(s&&s.st)Object.assign(S,s);const h=location.hash.slice(1);if(byId[h])S.st=h;rose();head();stage();tools();planner();certs();lists();libSync();const to=byId[h]?$('stage'):h&&$(h);if(to)requestAnimationFrame(()=>to.scrollIntoView());
   fetch('videos.json').then(r=>r.json()).then(j=>{const t={},p={};for(const x of j){p[x[0]]=x;for(const v of x[5])t[v[0]]=v}vid={p,t};
     const tpo={};for(const s of ST){for(const m of s.main)tpo[m.p]??=s.tp[0];for(const a of s.alt)tpo[a]??=s.tp[0]}
     const seen=new Set();les=[];for(const x of j)for(const v of x[5]){if(seen.has(v[0]))continue;seen.add(v[0]);const r=['l',v[0],(v[3]?v[3]+' | ':'')+v[1],x[2],x[3],tpo[x[0]]||'da',v[2]];r.k='l';r.pl=x[0];r.n=norm(r[2]+' '+x[2]+' '+x[1]);les.push(r)}
@@ -595,7 +595,7 @@ const start=s=>{if(s&&s.st)Object.assign(S,s);const h=location.hash.slice(1);if(
   fetch('library.json').then(r=>r.json()).then(j=>{lib=j;for(const r of lib)r.n=norm(r[2]+' '+r[3]+' '+D.topics[r[5]]);find()}).catch(()=>$('lc').textContent='المكتبة ما حمّلتش. اقفل الصفحة وافتحها تاني.')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));hot?.ready?hot.ready(start):start(hot?.data);
 (async()=>{const d=await window.claude?.use?.('db');if(!d)return;
-  const sub=(c,f)=>d.collection(c).onSnapshot(q=>{if(q.metadata?.fromCache)return;const o={};q.docs.forEach(x=>o[x.id]=x.data().v);db=d;note(1);f(o)},()=>note(0));
+  const sub=(c,f)=>d.collection(c).onSnapshot(q=>{if(q.metadata?.fromCache)return;const o={};q.docs.forEach(x=>o[x.id]=x.data().v);db=d;if(q.docs.length)note(1);f(o)},()=>note(0));
   sub('progress',o=>{for(const s of ST)if(Array.isArray(o[s.id])&&!busy[s.id])done[s.id]=o[s.id];store.set('rose-done',done);rose();head();planner();tabs();playBtn();const s=byId[S.st];s.main.forEach((m,j)=>$('c'+j).innerHTML=cb(s,m));$('mainc').querySelectorAll('input[data-v]').forEach(i=>{i.checked=isDone(s,i.dataset.v);i.closest('li').classList.toggle('ok',i.checked)})});
   sub('saved',o=>{saved=o;store.set('rose-saved',o);if(lib.length)S.md==='s'?find():draw()});
 })().catch(()=>note(0));

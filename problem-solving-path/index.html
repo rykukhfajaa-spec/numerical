@@ -487,8 +487,8 @@ const NM={};for(const l of LV)for(const t of l.topics)for(const p of t.p)NM[p[0]
 const note=ok=>$('sv').textContent=ok?'تقدمك واللي حفظته متخزنين مع الصفحة، وهتلاقيهم على أي جهاز.':'تقدمك محفوظ على الجهاز ده بس.';
 // One write at a time per document: a change that lands during a write goes out after it
 const val={v:()=>[...V],p:()=>P,me:()=>ME},busy={},again={};
-const push=id=>{store.set('gr-'+id,{v:val[id]()});if(!db)return;if(busy[id]){again[id]=1;return}busy[id]=1;db.doc('progress/'+id).set({v:val[id]()}).then(()=>{busy[id]=0;if(again[id]){again[id]=0;push(id)}}).catch(()=>{busy[id]=0;db=null;note(0)})};
-const keep=(k,on)=>{if(on)saved[k]=1;else delete saved[k];store.set('gr-saved',saved);if(!db)return;const d=db.doc('saved/'+k);(on?d.set({v:1}):d.delete()).catch(()=>{db=null;note(0)})};
+const push=id=>{store.set('gr-'+id,{v:val[id]()});if(!db)return;if(busy[id]){again[id]=1;return}busy[id]=1;db.doc('progress/'+id).set({v:val[id]()}).then(()=>{busy[id]=0;note(1);if(again[id]){again[id]=0;push(id)}}).catch(()=>{busy[id]=0;db=null;note(0)})};
+const keep=(k,on)=>{if(on)saved[k]=1;else delete saved[k];store.set('gr-saved',saved);if(!db)return;const d=db.doc('saved/'+k);(on?d.set({v:1}):d.delete()).then(()=>note(1),()=>{db=null;note(0)})};
 
 // ---------- the climb ----------
 const RB=[['Newbie',0,'n'],['Pupil',1200,'p'],['Specialist',1400,'s'],['Expert',1600,'e'],['Candidate Master',1900,'c'],['Master',2100,'m'],['Grandmaster',2400,'g']];
@@ -677,12 +677,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 let lw=0;const ro=new ResizeObserver(()=>{const w=document.documentElement.clientWidth;if(w===lw)return;lw=w;climb();refit&&refit();week();if(BK.length)bank()});ro.observe(document.body);
 const start=s=>{if(s&&s.st)Object.assign(S,s);const h=location.hash.slice(1);if(byId[h])S.st=h;if(!byId[S.st])S.st=LV[ME.r?fit(ME.r):Math.max(0,LV.findIndex(l=>share(l)<1))].id;if(ME.r)$('mr').value=ME.r;
   show();head();pickForm();card();due();ivb();ivl();
+  const to=byId[h]?$('level'):h&&$(h);if(to)requestAnimationFrame(()=>to.scrollIntoView());
   fetch('problems.json').then(r=>r.json()).then(j=>{BK=j;for(const r of j){NM[r[0]]??=r[1];r.n=norm(r[1]+' '+(r[0][0]==='l'?r[3]:r[0].slice(1)))}const d=new Date();if(K.id)card();else deal(d.getFullYear()*372+d.getMonth()*31+d.getDate());due();bankForm();bank()}).catch(()=>{$('bc').textContent='المسائل ما حمّلتش. اقفل الصفحة وافتحها تاني.';card('المسائل ما حمّلتش. اقفل الصفحة وافتحها تاني.')});
   fetch('videos.json').then(r=>r.json()).then(j=>{const p={},seen=new Set(),tp={};for(const x of j)p[x[0]]=x;vid={p};return fetch('library.json').then(r=>r.json()).then(k=>{lib=k;for(const r of lib){r.n=norm(r[2]+' '+r[3]+' '+D.topics[r[5]]);tp[r[1]]=r[5]}
     les=[];for(const x of j)for(const v of x[5]){if(seen.has(v[0]))continue;seen.add(v[0]);const r=['l',v[0],(v[3]?v[3]+' | ':'')+v[1],x[2],x[3],tp[x[0]]||'algo',v[2]];r.k='l';r.pl=x[0];r.n=norm(r[2]+' '+x[2]+' '+x[1]);les.push(r)}alts();find()})}).catch(()=>$('lc').textContent='المكتبة ما حمّلتش. اقفل الصفحة وافتحها تاني.')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));hot?.ready?hot.ready(start):start(hot?.data);
 (async()=>{const d=await window.claude?.use?.('db');if(!d)return;
-  const sub=(c,f)=>d.collection(c).onSnapshot(q=>{if(q.metadata?.fromCache)return;const o={};q.docs.forEach(x=>o[x.id]=x.data().v);db=d;note(1);f(o)},()=>note(0));
+  const sub=(c,f)=>d.collection(c).onSnapshot(q=>{if(q.metadata?.fromCache)return;const o={};q.docs.forEach(x=>o[x.id]=x.data().v);db=d;if(q.docs.length)note(1);f(o)},()=>note(0));
   sub('progress',o=>{if(Array.isArray(o.v)&&!busy.v)V=new Set(o.v);if(o.p&&!busy.p)P=o.p;if(o.me&&!busy.me)ME=o.me;for(const k of['v','p','me'])store.set('gr-'+k,{v:val[k]()});if(ME.r&&document.activeElement!==$('mr'))$('mr').value=ME.r;fresh()});
   sub('saved',o=>{saved=o;store.set('gr-saved',o);if(lib.length)S.md==='s'?find():draw()});
 })().catch(()=>note(0));
