@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وردة البيانات</title>
+<meta name="claude:search" content="مسار كامل لتعلم تحليل البيانات من الصفر بالعربي على شكل وردة نايتنجيل: 12 بتلة لـ12 مرحلة، من Excel وSQL لـPython وPower BI والمشاريع. بتعلّم على كل درس فالبتلة بتتلوّن. فيها دروس يوتيوب مترتبة، ورسومات بتجرّبها بإيدك، وخطة بالتواريخ، وشهادات كورسيرا ويوديمي، وماجستير، ومكتبة بحث.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Vazirmatn:wght@400;500;700&amp;display=swap">
+<style>
+:root{color-scheme:light dark;
+--pink:light-dark(#F7C1CB,#2A0E19);--paper:light-dark(#fff,#1B1015);--soft:light-dark(#FDEDF0,#2B1720);
+--ink:light-dark(#1C1020,#F9EDF0);--mut:light-dark(#5A4350,#CFB6BF);--rule:light-dark(#E8CDD4,#4A2C38);
+--blue:light-dark(#1B5FB0,#4B92DC);--red:light-dark(#C8102E,#EE4763);--onred:light-dark(#fff,#1C070D);
+--deep:light-dark(#0F3A6E,#0A2443);--wine:light-dark(#A80D27,#5E0C1D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:"Aref Ruqaa","Traditional Arabic",serif;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,76px);line-height:1.15}h2{font-size:clamp(34px,5vw,52px)}h3{font-size:26px}h4{margin:0;font-size:16px}
+p,ul,ol,dl,dd,figure{margin:0;padding:0}h2+p{margin-top:12px}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}.lead{font-size:18px;max-width:60ch}.mut{color:var(--mut)}
+.pink{background:var(--pink)}.deep{background:var(--deep);color:#fff}.wine{background:var(--wine);color:#fff}
+.scroll,pre{overflow-x:auto}
+button,select,input,.btn{font:inherit;color:inherit;min-height:44px;border:1.5px solid currentColor;border-radius:4px;background:transparent;padding:6px 16px}
+select{background:var(--paper);border-color:var(--rule);width:100%}input[type=search]{background:var(--paper);border-color:var(--rule);width:100%}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500}
+.go{background:var(--red);border-color:var(--red);color:var(--onred);font-weight:700}
+button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;pointer-events:none}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.deep button[aria-pressed=true]{background:#fff;border-color:#fff;color:#0F3A6E}
+.deep button:hover{background:#fff;border-color:#fff;color:#0F3A6E}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.deep :focus-visible,.wine :focus-visible{outline-color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label>span:first-child:not(.vh){display:block;font-size:14px;color:var(--mut)}
+input[type=range]{accent-color:var(--red);padding:0;width:100%;border:0;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* sticky bar */
+#nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding-inline:max(5vw,16px)}
+#nav>div{display:flex;align-items:center;gap:4px;height:54px}
+#nav .scroll{display:flex;gap:2px;scrollbar-width:none}
+#nav a{flex:none;display:flex;align-items:center;min-height:44px;padding-inline:12px;text-decoration:none;white-space:nowrap;font-size:15px}
+#nav a:hover{text-decoration:underline}#nav svg{width:38px;height:38px;flex:none;display:block}#nav a:first-child{padding:0}
+/* hero */
+.hero{padding-block:clamp(20px,3vw,40px)}
+.hero .in{display:grid;grid-template:"say rose" auto "story rose" auto/minmax(0,4fr) minmax(0,8fr);gap:22px 32px;align-items:end}
+.say{grid-area:say}.rose{grid-area:rose}.story{grid-area:story;align-self:start}
+.say{display:grid;gap:18px;justify-items:start}.say .go{padding:12px 20px;text-align:start;display:grid;gap:0;justify-items:start;max-width:100%}
+.say .go small{font-weight:400;font-size:15px;overflow-wrap:anywhere;display:block}
+#score{font-size:18px}#score b{font-size:30px;line-height:1.2}
+#rose{display:block;width:100%;overflow:visible}
+#rose a{outline:none;cursor:pointer}#rose .hit{fill:transparent}
+#rose .pt,#rose .pr{transition:transform .8s cubic-bezier(.2,.8,.2,1);vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#rose .pt{fill:var(--blue);stroke:var(--pink);stroke-width:2.5}#rose .pr{fill:var(--red);stroke:var(--pink);stroke-width:2.5}
+#rose .hole .pt,#rose .hole .pr{transform:scale(0)!important}
+#rose .ring{fill:none;stroke:var(--ink);stroke-opacity:.22;stroke-width:1}
+#rose .rl{fill:var(--mut);font-size:13px;text-anchor:middle;paint-order:stroke;stroke:var(--pink);stroke-width:5}
+#rose .nm{fill:var(--ink);font:700 19px "Aref Ruqaa",serif;text-anchor:middle}#rose .hr{fill:var(--mut);font-size:13px;text-anchor:middle}
+#rose .ol{fill:none;stroke:var(--ink);stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+#rose a:hover .pt,#rose a:focus-visible .pt{fill:color-mix(in srgb,var(--blue) 78%,var(--ink))}#rose a:focus-visible .nm{text-decoration:underline;text-underline-offset:5px}#rose a:hover .nm,#rose a.on .nm{text-decoration:underline;text-underline-offset:5px}
+.rose figcaption{margin-top:10px;text-align:center;font-size:15px;min-height:28px}
+.story{font-size:15px;max-width:52ch;border-top:1px solid var(--ink);padding-top:12px}
+/* stage */
+#tabs{display:flex;gap:6px;margin-bottom:28px;padding-bottom:6px}
+#tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding-inline:14px;text-decoration:none;border-radius:4px;background:linear-gradient(to left,color-mix(in srgb,var(--red) 32%,var(--soft)) var(--p),var(--soft) var(--p))}
+#tabs a[aria-current]{background:var(--ink);color:var(--paper)}#tabs a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 48px;align-items:start}
+.top>div:first-child{display:grid;gap:18px}
+.can li{padding-block:7px;border-top:1px solid var(--rule)}.can li:last-child{border-bottom:1px solid var(--rule)}
+.fig{background:var(--soft);padding:clamp(14px,2vw,24px);border-radius:4px;display:grid;gap:14px}
+.fig h3{font-size:24px}.fig .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 18px}
+.fig svg{display:block;overflow:visible}.fig .note{font-size:15px}.fig .seg button{padding:6px 11px;font-size:15px}.fig output{font-weight:700}
+svg text{font-family:Vazirmatn,Tahoma,sans-serif;fill:var(--ink)}svg .m{fill:var(--mut)}
+.pics{margin-top:36px;display:grid;gap:12px}
+details{border-top:1.5px solid var(--ink)}details:last-of-type{border-bottom:1.5px solid var(--ink)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:4px 18px;align-items:center;padding-block:14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:11px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);justify-self:center;transition:transform .15s}
+details[open]>summary::after{transform:rotate(225deg)}
+summary .hand{font-size:24px;display:block}summary small{font-size:15px;color:var(--mut)}
+.cnt{text-align:end;font-size:15px;white-space:nowrap}.cnt i{display:block;width:120px;height:8px;background:var(--rule);margin-top:5px;border-radius:4px;overflow:hidden}.cnt i::before{content:"";display:block;height:100%;width:var(--p);background:var(--red)}
+.les{columns:2;column-gap:48px;padding-bottom:16px}
+.les li{break-inside:avoid;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--rule)}
+.les.pl li{grid-template-columns:minmax(0,1fr) auto}
+/* group title inside a lesson list */
+.les .gh{display:block;font:700 19px/1.4 "Aref Ruqaa",serif;padding:16px 0 6px;text-align:right;break-after:avoid;border-top:0}
+.les a{padding-block:9px;text-align:right;text-decoration:none;overflow-wrap:anywhere;line-height:1.5}.les a:hover{text-decoration:underline}
+.les time{font-size:14px;color:var(--mut);padding-inline-start:12px;white-space:nowrap}
+.les li.ok a{color:var(--mut)}
+.tick{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;margin-inline-start:-11px}
+.tick input{appearance:none;width:22px;height:22px;min-height:0;padding:0;border:2px solid var(--ink);border-radius:3px;margin:0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.tick input:checked{background:var(--red);border-color:var(--red)}
+.tick input:checked::after{content:"";width:6px;height:11px;border:solid var(--onred);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.act{padding-bottom:14px}.act button,.act .btn{font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}.trio h3{margin-bottom:8px}
+.trio li{padding-block:6px}.trio li+li{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 48px;margin-top:20px}
+.alts details{border-top:1px solid var(--rule)}.alts details:last-of-type{border-bottom:1px solid var(--rule)}
+.alts .les{columns:1}.alts summary{padding-block:11px}.alts summary b{font-weight:500;display:block;text-align:right}.alts h3{margin-bottom:10px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap}
+/* tables of the sample shop */
+.g{border-collapse:collapse;font-size:14px;line-height:1.4;background:var(--paper);width:100%}
+.g th,.g td{border:1px solid var(--rule);padding:6px 9px;text-align:left;white-space:nowrap}.g th{font-weight:500;color:var(--mut);background:var(--soft)}
+.g .n{text-align:right;font-variant-numeric:tabular-nums}.g tr.off td{color:color-mix(in srgb,var(--mut) 55%,transparent)}.g .hi{background:color-mix(in srgb,var(--red) 20%,var(--paper))}.g .cut{text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;align-items:start}
+/* editor */
+.vs{background:#1E1E1E;color:#D4D4D4;border-radius:6px;overflow:hidden;font:14px/1.75 Consolas,"SF Mono",Menlo,monospace;color-scheme:dark}
+.vs .t{display:flex;background:#252526;font:13px/1 Vazirmatn,sans-serif;align-items:stretch}
+.vs .t b,.vs .t button{flex:none;font-weight:400;padding:0 16px;min-height:44px;display:flex;align-items:center;border:0;border-radius:0;color:#B9B9B9}.vs .t b{background:#1E1E1E;box-shadow:inset 0 2px #0078D4;color:#fff}
+.vs pre{margin:0;padding:12px 0;font:inherit;tab-size:4}.vs .l{display:block;padding:0 16px 0 52px;position:relative;min-width:max-content;border-left:3px solid transparent}
+.vs .l::before{content:attr(data-n);position:absolute;left:0;width:34px;text-align:right;color:#858585}.vs .l.on{background:#3A2B2F;border-color:#EE4763}
+.vs .s{background:#0078D4;color:#fff;font:13px/1 Vazirmatn,sans-serif;padding:7px 14px;display:flex;justify-content:space-between}
+.k{color:#C586C0}.f{color:#DCDCAA}.st{color:#CE9178}.nu{color:#B5CEA8}.c{color:#6A9955}.v{color:#9CDCFE}
+/* tools */
+.kit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 40px;margin-top:22px;align-items:start}
+.deep summary::after{border-color:#fff}.deep .g{background:transparent;color:#fff;font-size:15px}.deep .g th,.deep .g td{border-color:#ffffff40;background:transparent;color:inherit}
+.deep svg text{fill:#fff}
+/* plan */
+.plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 56px;margin-top:20px;align-items:start}
+.plan form{display:grid;gap:14px}.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none;margin:0}
+.end{font-size:clamp(34px,5vw,52px)}
+.gl{display:grid;gap:4px}.gl li{display:grid;grid-template-columns:118px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:15px}
+.gl .tr{height:22px;position:relative;background:linear-gradient(color-mix(in srgb,var(--ink) 25%,transparent) 0 0) center/100% 1px no-repeat}
+.gl .tr i{position:absolute;inset-block:1px;border-radius:3px;background:var(--blue);inset-inline-start:var(--a);width:max(3px,var(--w))}
+.gl time{font-size:14px;white-space:nowrap}
+/* certificates */
+.fil{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-block:20px 10px}.fil label{flex:1 1 180px;max-width:280px}.seg{display:flex;flex-wrap:wrap;gap:6px}
+table.stack{border-collapse:collapse;width:100%}.stack th{text-align:right;font-weight:500;color:var(--mut);font-size:14px;padding:8px 0 8px 18px;border-bottom:1.5px solid var(--ink)}
+.stack td{padding:12px 0 12px 18px;border-bottom:1px solid var(--rule);vertical-align:top}.stack td:first-child small,.stack td:nth-child(2) small{white-space:normal}.stack td:first-child a{font-weight:700;display:block;text-align:right}.stack small{white-space:nowrap;font-size:14px;color:var(--mut);display:block}
+.aid{margin-top:32px;background:var(--pink);padding:clamp(18px,3vw,32px);border-radius:4px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 40px}
+.aid ol{list-style:decimal;padding-inline-start:26px;display:grid;gap:8px}.aid li::marker{font-weight:700;color:var(--red)}
+/* masters */
+.ma{display:grid;gap:0;margin-top:22px}.ma li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:6px 28px;padding-block:14px;border-top:1px solid #ffffff55;align-items:center}
+.ma a{font-weight:700;font-size:17px}.ma small{display:block;font-size:14px}.ma .bar{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.ma .bar i{height:22px;background:#fff;border-radius:4px 0 0 4px;width:calc((100% - 150px)*var(--w));flex:none}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:20px 40px;margin-top:28px}.loc a{font-weight:700}
+/* lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px;margin-top:18px}
+.cols li{padding-block:10px;border-top:1px solid var(--rule)}.cols li a{font-weight:500;display:block;text-align:right}.cols small{font-size:14px;color:var(--mut);display:block}.cols h3{margin-bottom:10px}
+/* library */
+#find{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-block:18px 12px}
+#res{background:var(--paper);border-radius:4px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));column-gap:24px}
+#res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 16px;border-bottom:1px solid var(--rule);align-items:center}
+#res a{font-weight:500;overflow-wrap:anywhere;display:block;text-align:right}#res small{font-size:14px;color:var(--mut);display:block}#res button{min-width:78px;font-size:15px;border-color:var(--rule)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+#pg{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:18px}
+footer{font-size:15px}footer p+p{margin-top:8px}footer .row{margin-bottom:18px}
+/* figures */
+.loop{position:relative;padding-inline-end:44px}.loop li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding-block:9px;align-items:baseline}
+.loop li>b{font:700 21px "Aref Ruqaa",serif;color:var(--red)}.loop svg{position:absolute;left:0;top:0}
+.pill{display:inline-block;padding:5px 14px;border-radius:14px;background:#2F6F8A;color:#fff;font-size:14px;margin-inline-end:6px}.pill.gr{background:#00806A}
+.shelf{display:grid;grid-template-columns:74px minmax(0,1fr);border:1px solid var(--rule);background:var(--paper);font-size:14px}.shelf>*{padding:7px 10px;border-bottom:1px solid var(--rule)}
+.tree{font:14px/1 Consolas,Menlo,monospace}.tree button{border:0;min-height:44px;padding:4px 10px;font:inherit;border-radius:3px;justify-content:flex-start;width:100%;white-space:pre}
+.big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){#rose .nm{font-size:17px}.kit,.plan{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero .in{grid-template:"say" "rose" "story"/minmax(0,1fr)}.les{columns:1}.trio,.aid{grid-template-columns:minmax(0,1fr)}.ma li{grid-template-columns:minmax(0,1fr)}#find{grid-template-columns:1fr 1fr}#find label:first-child{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.g{font-size:13px}.g th,.g td{padding:5px 6px}.vs{font-size:13px}.gl li{grid-template-columns:88px minmax(0,1fr) 78px;font-size:14px}.gl time{font-size:13px}.cnt i{width:84px;margin-inline-start:auto}.loop li{grid-template-columns:66px minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before,.stack td:empty{display:none}.stack td:not(:first-child) small{display:inline;margin-inline-start:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<nav id="nav" aria-label="أقسام الصفحة"><div><a href="#top" aria-label="الوردة، أول الصفحة"><svg id="mini" viewBox="-50 -50 100 100" aria-hidden="true"></svg></a><div class="scroll"><a href="#stage">المراحل</a><a href="#tools">نفس السؤال بـ6 أدوات</a><a href="#plan">خطتك</a><a href="#certs">الشهادات</a><a href="#master">الماجستير</a><a href="#more">تدريب وكتب</a><a href="#library">المكتبة</a></div></div></nav>
+<header class="band pink hero" id="top"><div class="in">
+<div class="say"><h1>وردة البيانات</h1>
+<p class="lead">تحليل البيانات كله في 12 مرحلة، من أول سؤال لحد أول شغل. كل درس تخلّصه، الأحمر بيكبر جوه وردتك.</p>
+<a class="btn go" id="next" target="_blank" rel="noopener" href="#think">ابدأ من هنا</a>
+<p id="score" role="status"></p></div>
+<figure class="rose"><svg id="rose" role="group" aria-label="وردة المراحل: كل بتلة مرحلة، ومساحتها على قد ساعاتها"></svg><figcaption id="hint">دوس على أي بتلة تفتح مرحلتها. مساحة البتلة على قد ساعاتها.</figcaption></figure>
+<p class="story">فلورنس نايتنجيل رسمت وردة زي دي سنة 1858 عشان تقنع المسؤولين. الأزرق فيها كان الجنود اللي ماتوا من أمراض كان ممكن تتمنع.</p>
+</div></header>
+<main>
+<section class="band" id="stage"><div class="in"><div id="tabs" class="scroll" role="navigation" aria-label="المراحل"></div><div id="sbody"></div></div></section>
+<section class="band pink"><div class="in trio" id="trio"></div></section>
+<section class="band" id="altsec"><div class="in"><h2>شرح تاني لنفس المرحلة</h2><p class="lead mut">لو الشرح الأساسي ما دخلش دماغك، بدّله بواحد من دول وعلّم على الأساسي إنه خلص.</p><div class="alts" id="alts"></div><div class="pn" id="pn"></div></div></section>
+<section class="band deep" id="tools"><div class="in"><h2>نفس السؤال بـ6 أدوات</h2><p class="lead">الأداة بتتغيّر والتفكير واحد. غيّر السؤال، وبعدين لفّ على الأدوات.</p>
+<div class="row" id="qs" role="group" aria-label="السؤال" style="margin-top:18px"></div><div class="kit"><div class="vs" dir="ltr"><div class="t scroll" id="kt" role="group" aria-label="الأداة"></div><pre id="kc" tabindex="0" aria-label="الكود"></pre><div class="s"><span id="kl"></span><span dir="rtl" id="kn"></span></div></div><div id="kr"></div></div><details id="kd" style="margin-top:20px;border-color:#ffffff66"><summary><span>جدول الطلبات اللي كل الأدوات شغالة عليه: 8 طلبات من كافيه بتلات فروع</span><span></span></summary><div id="kq" style="padding-bottom:16px"></div></details>
+<p style="margin-top:20px;font-size:15px;max-width:75ch">أكواد SQL وpandas وR، ومعادلات Excel ما عدا GROUPBY، اتشغّلت على نفس الطلبات وطلّعت نفس الأرقام. GROUPBY وDAX وTableau مكتوبين على المرجع وما اتشغّلوش هنا.</p></div></section>
+<section class="band pink" id="plan"><div class="in"><h2>خطتك بالتواريخ</h2><div class="plan"><form id="pf"><label><span>ساعات كل يوم: <output id="phv"></output></span><input type="range" id="ph" min="0.5" max="8" step="0.5"></label><label><span>أيام كل أسبوع: <output id="pdv"></output></span><input type="range" id="pd" min="1" max="7" step="1"></label><label class="chk"><input type="checkbox" id="pp"><span class="tx">ساعة تطبيق قصاد كل ساعة شرح</span></label><label class="chk"><input type="checkbox" id="ps"><span class="tx">أجّل Tableau والمستوى المتقدم لبعد أول شغل</span></label></form><div><p>هتخلص يوم</p><p class="hand end" id="pe"></p><p id="pt" style="margin-block:4px 18px"></p><ul class="gl" id="gl"></ul></div></div></div></section>
+<section class="band" id="certs"><div class="in"><h2>شهادات وكورسات من كورسيرا ويوديمي</h2><p class="lead mut">مش لازم تدفع عشان تتعلم. ادفع لما تعوز شهادة، أو تمارين بتصحيح.</p>
+<div class="fil"><div class="seg" id="cp" role="group" aria-label="المنصة"></div><label><span>المرحلة</span><select id="cs"></select></label><label class="chk" style="flex:0 0 auto"><input type="checkbox" id="ca"><span class="tx">عربي بس</span></label></div>
+<p id="cc" role="status" class="mut"></p><table class="stack"><thead><tr><th>الاسم</th><th>المنصة</th><th>الحجم</th><th>التقييم</th><th>بيغطي</th></tr></thead><tbody id="cb"></tbody></table><button type="button" id="cm" style="margin-top:16px"></button>
+<div class="aid"><div><h3>كورسيرا ببلاش بطلب دعم</h3><p>كل كورس ليه لينك Financial Aid تحت زرار التسجيل.</p></div><ol><li><b>افتح الكورس من المتصفح</b>، مش من التطبيق.</li><li><b>ما تبدأش الفترة التجريبية</b>، عشان بتلغي الطلب.</li><li><b>اكتب 150 كلمة على الأقل</b> عن دخلك وليه محتاج الكورس.</li><li><b>استنى لحد 16 يوم</b>، وبعد القبول معاك 180 يوم تخلّص.</li><li><b>كل كورس بطلب لوحده.</b> الشهادة اللي فيها 9 كورسات محتاجة 9 طلبات.</li></ol></div></div></section>
+<section class="band wine" id="master"><div class="in"><h2>ماجستير الداتا بيبدأ من 9,900 دولار وبيوصل لـ61,712</h2><p class="lead">كله أونلاين. خلّص لحد مرحلة البيزنس الأول، ولو لسه عايز تتعمق، ساعتها الماجستير ليه معنى.</p><ul class="ma" id="ma"></ul><h3 style="margin-top:34px">أقرب لينا</h3><ul class="loc" id="loc"></ul></div></section>
+<section class="band" id="more"><div class="in"><h2>اتدرّب، واقرا، وشوف معسكر كامل</h2><div class="cols" id="cols"></div></div></section>
+<section class="band pink" id="library"><div class="in"><h2>المكتبة كلها</h2><p class="lead">1,934 بلاي ليست وكورس بـ26 لغة، و3,471 درس تقدر تدوّر في عناوينهم واحد واحد.</p>
+<div class="seg" id="md" role="group" aria-label="نوع البحث" style="margin-top:18px"></div>
+<form id="find"><label><span>كلمة من الاسم أو القناة</span><input type="search" id="q" autocomplete="off" placeholder="مثلًا: XLOOKUP أو نموذج النجمة"></label><label><span>اللغة</span><select id="lg"></select></label><label><span>الموضوع</span><select id="tp"></select></label></form>
+<div class="bar2"><p id="lc" role="status">المكتبة بتحمّل…</p><div class="row"><button type="button" id="cpy">انسخ لينكات الصفحة</button><button type="button" id="clr">امسح البحث</button></div></div>
+<ul id="res"></ul><div id="pg"><button type="button" id="pv">السابق</button><span id="pno"></span><button type="button" id="nx">التالي</button></div></div></section>
+</main>
+<footer class="band deep"><div class="in"><div class="row"><a class="btn" id="toPs" href="https://claude.ai/artifact/Mcb8NHCaTHjvjnjWdwmtat" target="_blank" rel="noopener">مسار حل المسائل</a><a class="btn" href="https://claude.ai/artifact/5xKvjBhG7JrhGZTBq1XggQ" target="_blank" rel="noopener">مترو البرمجة</a></div>
+<p id="sv">تقدمك محفوظ على الجهاز ده.</p>
+<p>الدروس ومددها من يوتيوب يوم 27 ديسمبر 2026. من كل بلاي ليست أول 100 درس بس، والباقي على يوتيوب.</p>
+<p>أسعار وتقييمات كورسيرا ويوديمي والماجستير اتجمعت من نتايج بحث في ديسمبر 2026 وبتتغيّر، فراجع موقعهم قبل ما تدفع.</p>
+<p>قصة الوردة: <a href="https://www.historyofinformation.com/detail.php?entryid=3815" target="_blank" rel="noopener">History of Information</a>. شروط دعم كورسيرا: <a href="https://www.coursera.support/s/article/learner-000001455" target="_blank" rel="noopener">مركز المساعدة</a>.</p></div></footer>
+<script>
+{
+const D={
+ "stages":[
+  {"id":"think","name":"تفكير المحلل","short":"التفكير","goal":"قبل أي برنامج: إزاي تحوّل كلام المدير لسؤال الداتا تقدر تجاوبه.","can":["تحوّل جملة زي «المبيعات وحشة» لتلات أسئلة تتقاس","تمشي على خطوات CRISP-DM من السؤال للقرار","تعرف أنواع البيانات والعلاقات بين الجداول"],"main":[{"p":"PLaURcSHgAdEmemg9BIcbglChjG3U4YHqX","t":"عقلية محلل البيانات","by":"Mazen Analytics","lg":"ar","note":"","all":true,"v":[["7lXOeLwpcTk",253],["8esQNEBKcS0",492],["ZQ_mMUeNzsM",569],["UFcl1tAp4po",449]]},{"p":"PLaKH4x6WxzvLqjGIdtoGBwRayrww_RbXF","t":"كيف يفكر محلل البيانات","by":"DA Club - نادي تحليل البيانات","lg":"ar","note":"","all":true,"v":[["J0la335lOEA",62],["z6oKZ4STtsI",540],["oQZmtt-5ks0",269],["GoOSNOAPKJ0",366],["td_twvUSJJM",323]]},{"p":"PLaKH4x6WxzvIpAzdk8HtGYJ7_u9eGB7U9","t":"البيانات: جمعها وتنظيمها","by":"DA Club - نادي تحليل البيانات","lg":"ar","note":"","all":true,"v":[["EIZQkuu5mtk",847],["LajHEtXMOaQ",1268],["Rz97-q6qEC0",674],["xoe1SNvP13E",1071],["qDsW7_gw60g",947]]},{"p":"PLXlHqMRg9lAYsZ5niWc6Y5jn3GgJd-5Ph","t":"دليل فهم البيانات","by":"Mohamed Al Assaal - اتعلم مع العسال","lg":"ar","note":"","all":true,"v":[["_TJIDVok71I",622],["SsmJQy5rY7w",420],["IwDscPMmc_c",568]]}],"alt":["PLWd4nYaF_Vx6AGQEfIbJ75iCGlNzKOGbf","PLonOrMR73lKhrg82xRPIp6RuKJT-h5sQM","PLWd4nYaF_Vx65cPZF_I2OpWERatzh5Gdj","PLCVy8dqNAIgnrGoeg9_JHyncFWjpn-mbH","PLTjLGiOXebDpTFuth7R-fG_geYZaUa3Dd"],"project":"اختار محل بتشتري منه. اكتب 5 أسئلة صاحبه محتاج إجابتها، وجنب كل سؤال الأعمدة اللي لازم تكون موجودة عشان تجاوب.","done":["تفرّق بين الوصف والتشخيص والتوقع والتوصية بمثال لكل واحد","ترسم جدولين بينهم علاقة واحد لمتعدد من دماغك","تسأل «هتعمل إيه بالإجابة؟» قبل ما تفتح أي ملف"],"teach":"احكي قصة مدير سأل سؤال غامض، وورّي إزاي بقى جدول، وبعدين بقى قرار.","tp":["da"]},
+  {"id":"excel","name":"Excel","short":"Excel","goal":"تنضّف وتحسب وتلخّص وتطلّع داشبورد، كله من ملف واحد.","can":["XLOOKUP وSUMIFS وIF من غير ما تدوّر عليهم","Pivot Table في أقل من دقيقة","Power Query ينضّف الملف كل مرة بزرار واحد","داشبورد فيه Slicers وTimeline"],"main":[{"p":"PLX7gALGQvxQMNbo5l17pbf9peUT6npncF","t":"Excel من الصفر للاحتراف","by":"Khaled Shaaban | Learn Excel & Power BI","lg":"ar","note":"","all":true,"v":[["WzWfsSz9N8M",272],["yOmpZIzUc-o",369],["jObiTj86F9w",363],["6_DG1LlgOOM",335],["1Omr_6vcf_U",302],["_gUYA-cSDPc",297],["JwM7SDUbfeY",327],["r0dj4S5kXsA",250],["plC9JlLPvhk",326],["UIsWpiaI3Kw",284],["YVibx-Jmm_U",311],["qGF_RGcFNho",238],["prPvMs3S_Vo",325],["q58mvYyscog",298],["Cz8KqiS_UMI",420],["UlyAf50Sr38",309],["cxOe0k7XFg4",471],["uP9FO5Dxm74",526],["xb3cQiz5LKI",413],["wiTXK87D9Ds",594],["dL3Di2MP9jI",258],["yj-PsxgsDz0",254],["bvMGd_5-4I0",233],["F8w71p7sQpA",421],["sEpn05z18gw",713],["yNPD2W0XIN4",592],["PpGTfMuV7AU",680],["fgXD4XDO1dk",540],["hT6X8obo05s",848],["1Yy6CqS4LR8",676],["ClGCKi4dGOY",218],["pu5tqlAO9a8",214],["BO7L-VyP9FA",183],["XwkA3VivOaQ",255],["96criezR36o",289],["n31wP2ZcgS8",193],["cNpDeKGy4To",266],["C7mXy0_LiqA",286],["gPu_1SAKOqU",274],["ZKZnsCNKWX0",182],["4hF2aplIBu0",177],["np2VRXQs-4g",286],["EwXDmODq6TE",199],["XhOJFOCIOEI",199],["Qra14xOBPTU",317],["SBYRrvBpH4Y",244],["vpus0OFGFuY",350],["fn6TIG3F8NQ",342],["ezVup7XoO_g",335],["KsEwLfpwUvQ",405],["dm1npybgRFE",272],["i5MwY2qK-oo",554],["gLgvolJMU-c",444],["tmMOFMOyqBg",419],["fnVvWZySJGM",514],["RiR9k39G-CE",334],["rrNep3x65Qg",303]]},{"p":"PLJxaQ_vE5X8tWmA5GYY025FdOQ9l6YfpA","t":"Power Query كامل","by":"مدرسة تحليل البيانات","lg":"ar","note":"","all":false,"v":[["9LEZp80xLvw",698],["yqwcnRYtWOA",507],["3H41bJ0HYb0",1184],["yS_9utfRciA",864],["bvtIdzvZBf8",419],["cTtGBUYX7jg",584],["Q3e4N6aJqiQ",1048],["2NRnPixn2ng",907],["bWVr-_goAOQ",466],["39EeI4HPe_o",362],["RMtDLFS3mPE",509],["7y-_ONTZlJQ",730],["Pe1pbfarfA8",751],["Gw-vfaYNKd0",551],["mamBcj2o8hg",1361],["_0G-dYNqeag",1762],["7Y3XPxvujnc",1702],["x-MWUqA15P8",848],["hx4H95ctGP4",2090],["5Suu3szYWQ8",834],["XEpGa7_DflM",1950],["C2KEhXwlhGU",1832],["dbE_qGLRzN8",1561],["UvJaVm3WSWs",2700]]}],"alt":["PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-","PLJxaQ_vE5X8sjEvqj2GB8rSwDoFfB6l8k","PLJxaQ_vE5X8vyKYG0MVzUCrneoynCUmVl","PLJxaQ_vE5X8uZJXZwprWB2Gn47GU03I2C","PLlzIpiCueEAqtIefAezZPTroYqj6sfh9_","PLX7gALGQvxQPMVb2eTW4jid8YakbrFmaz","PLWhZIEvfbbd-DEzlq9PumjrqlJH2GwJqL","PLD2RSKx8Yjjm7rAgU6yrqnlppE5mRq2AL","PLmejDGrsgFyCZ4YC5s8mgdQztj7zt5to5","PLmHVyfmcRKyyKV86N7i0q9TfYNN8bBjX-","PLrRPvpgDmw0lcTfXZV1AYEkeslJJcWNKw","PLlKpQrBME6xLDnoK7OovAVVsGNV55MS3K","PLUaB-1hjhk8Hyd5NiPQ9CND82vNodlFF5"],"project":"خد ملف مبيعات من Maven Data Playground. نضّفه بـPower Query، واعمل 3 جداول Pivot، وطلّع داشبورد في صفحة واحدة.","done":["ملف متبهدل بيتنضّف بـRefresh من غير ما تلمسه","أي سؤال «كام لكل» بتجاوبه بـPivot في دقيقة","تشرح الفرق بين XLOOKUP وINDEX مع MATCH"],"teach":"اعمل نفس التقرير مرتين والساعة قدام المشاهد: مرة نسخ ولصق، ومرة Power Query.","tp":["xl"]},
+  {"id":"stats","name":"الإحصاء","short":"الإحصاء","goal":"تعرف إمتى الرقم حقيقي وإمتى مجرد صدفة.","can":["تختار بين المتوسط والوسيط وتقول ليه","تقرا الانتشار والتوزيع والقيم الشاذة","تعمل فترة ثقة واختبار فرضيات","تفرّق بين الارتباط والسببية"],"main":[{"p":"PLJxaQ_vE5X8vfRkwwSKS6TU8FKUxL7sS1","t":"الإحصاء لتحليل البيانات: تمهيد","by":"مدرسة تحليل البيانات","lg":"ar","note":"","all":false,"v":[["lFUm8Tm4TjY",1861],["n7ZzifkOwzY",1449],["G-cN_BYEQOE",953]]},{"p":"PLtsZ69x5q-X_MJj_iwBwpJaLg_C6JGiWW","t":"الإحصاء الوصفية والاحتمالات","by":"Elgouhary AI","lg":"ar","note":"","all":false,"v":[["_GSPXbWeVrc",274],["r9o0f2cdVd0",690],["m1VikP_5RmU",480],["SNlTiMQJLKg",531],["TbtfuekmLv8",616],["8QLuoLEV0Ys",678],["325r6eqUklw",526],["iNrWPwCSG3w",623],["N0_syniObQo",712],["KdhSPAzX1zc",690],["phlNG1MQ2wk",664],["-qKlaPoyr9s",362],["GvzCfFpF2PY",725],["418PSs3x7GA",585],["An4MrejuWEQ",560],["B-co-CAA_3k",331],["Td_i5B8Lq6k",676],["r2u5xZI0FOg",500],["FVw6--J0Rqg",673],["RjnowUJf_Pw",477],["Gy_6P5AlOFM",587],["SkiOh-eWoI0",389],["egC8Nu8G6cY",654],["8uBz_6MujB8",400],["awD6bU-duEg",789],["VemWEIy56Ak",815],["ErZTlLtmxPM",1166],["kmVxzpDRZyc",690],["C5zCq5oelIg",767],["1n-vK8yIq4g",630],["atUhCMUNUW8",902],["Pf-5TeVwVm4",468],["kMIV8pY_xyo",580],["Yw-hwCJ6FZw",661],["xnvaA6VHUiU",400],["3gd0ApyAvhE",519]]},{"p":"PLtsZ69x5q-X9usunWeDQe6wOGIPUSZrdA","t":"الإحصاء الاستدلالية","by":"Elgouhary AI","lg":"ar","note":"","all":false,"v":[["Yjrl0y4CpxE",268],["Rebh3tnGULo",467],["10gw9KNwujg",524],["pfr3ECD-hm4",381],["4QvQiDob_5Q",403],["v0cDVHtsin4",439],["VwNT0Yy1wgs",334],["Cx_9sFdC4a4",424],["MvKataK_RYo",599],["gPuwVQl89hg",345],["bGJpq6n2-Xc",535],["XH-Y5qE7-pE",342],["E6wGm1_wHG8",318],["TAqmfsAhb5s",881],["EBUb-Xb3x5w",732],["jMCMx0GLDmw",650],["UlR6JCG-Rg4",614],["3fdd4icK93U",627],["SotTiMTOtn4",496],["nkfLfGv8UWE",418],["_208dwvjVqk",556],["RUcYLmJocRE",631],["sA0eXDymJQc",383],["4KR-wvY949k",528],["HeFAaLmFqcc",458],["0QsswkRQjdc",478],["2YlWFisAxyI",673],["L4ORN235bnU",477],["g9vH6MxagU0",665],["47dwfRBpzAs",543],["o8Y8i9P2dsU",496],["hUfxaM_nTqY",743],["aRhlkHWkfd8",527],["YtGC5L-huKU",491],["3D8OzPO2WCY",932],["Xe8n8dES-sI",432],["sxbR0wbRH3c",638],["y02P-R8XLtY",579],["O_gkEt3q2go",760],["y2SB-66VymM",704],["dFpLd5VVXoo",487],["rhU2emyg-Go",639],["fEk9oM92lDo",670],["jsHVhi8jhmM",670],["a36gjqWGzqg",409]]}],"alt":["PLWd4nYaF_Vx7keNcSQ5B8IXe6scV5DSkg","PLxIvc-MGOs6gW9SgkmoxE5w9vQkID1_r-","PLxIvc-MGOs6ilU3FPyJr3T-VkufZy2NGi","PL5zwAWCFLn1uBTmik_yc18I0XGwnfb4h3","PLWhZIEvfbbd-6xsqpjiQmB4OTNRVrgDzQ","PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9","PLTNMv857s9WVStKLco6ZBOsfSGXzJ1L0f","PLTNMv857s9WU729gegxdW2e4wto2wEP4S","PLqzoL9-eJTNBZDG8jaNuhap1C9q6VHyVa","PLeo1K3hjS3uuKaU2nBDwr6zrSOTzNCs0l"],"project":"هات أسعار شقق أو درجات دفعة. احسب المتوسط والوسيط والانحراف المعياري، وارسم التوزيع، واكتب 5 سطور: الأرقام دي بتقول إيه؟","done":["تشرح الـp-value لحد مش دارس من غير ما تغلط","تقول إمتى المتوسط بيضلل","تختار الاختبار المناسب لمقارنة مجموعتين"],"teach":"خمس أصحاب ومرتباتهم، ودخل عليهم مليونير: المتوسط جراله إيه، والوسيط جراله إيه؟","tp":["stat"]},
+  {"id":"sql","name":"SQL","short":"SQL","goal":"تسأل قاعدة البيانات بنفسك، من غير ما تستنى حد يبعتلك ملف.","can":["JOIN بأنواعه من غير ما الصفوف تتكرر غلط","GROUP BY وHAVING والدوال التجميعية","CTE وSubquery وWindow Functions","تجاوب أسئلة انترفيو متوسطة"],"main":[{"p":"PLvsVwFBrUFQqjbfWjBh6N5I9YarRtl69x","t":"دورة SQL على MySQL","by":"akwad dev- اكواد ديف","lg":"ar","note":"","all":true,"v":[["f-1Ch5mY1Mc",689],["nLN2fLpOjf8",513],["vhvkYJNrGBI",571],["6ckd2Yn5HfY",949],["9GWENA5EZpA",170],["tGZ8M-cXr5s",726],["NXRrdB75K-U",631],["xToyY3Z1YsA",548],["SrbqQtkjoe4",1231],["KPqdSAtZPdM",1335],["ovqOKycDZUM",1040],["jW4dUJZY37g",635],["rFCrAIAj1Hs",337],["jNg6i9dhelA",335],["Xbd8xkBFukw",276],["5I1UZ5uWyDo",510],["qC7nn6UolDo",318],["Dty8nFKqnMY",397],["BHD2ePhcbwI",370],["IU4gAZo0XgU",1659]]},{"p":"PLvsVwFBrUFQqQDLssCnLqs8qUDkyCNiwT","t":"PostgreSQL: المستوى المتوسط","by":"akwad dev- اكواد ديف","lg":"ar","note":"","all":true,"v":[["FeoG9eOGxkA",1161],["vY4Tp9UOAyE",217],["LPqLMGdoYDY",866]]},{"p":"PLaURcSHgAdEkp0K8HXCT4_z5h8R9NYfUl","t":"SQL لتحليل البيانات","by":"Mazen Analytics","lg":"ar","note":"","all":true,"v":[["lBqBjjjG5kE",2824],["0vyXvLDHskM",10868]]},{"p":"PLVHw59G2jUp0","t":"SQL للداشبورد: 12 سؤال من المدير","by":"Just Technic - Abdelsalam Elrizougi","lg":"ar","note":"","all":false,"v":[["RylcZvgiHhw",37],["AUQ1yv_vabo",34],["riuz0I6N5kk",31],["RnmSMu-4NTg",31],["kWv-8WdrI08",29],["GXKF8EVodxw",37],["PDUCEi-daeA",21],["s4O65REuwBI",28],["JDP19ywc_yY",28],["GI6rfqyrwbs",27],["s3SYFcBbOZs",27],["oSLef3GTxLE",28]]}],"alt":["PLaKH4x6WxzvIXwTEPFdS2OkowWyBDlZyq","PLOAujaaRDl5Q","PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9","PLvsVwFBrUFQplD5VLJEntt7DUHSV8Jjij","PLnAO4OG62xYbavlDk2dsfnK1LfOcWK9Hp","PLkzDzmo9y3VHDFKp7LuXd-FwbefvTL5o0","PL37D52B7714788190","PLNcg_FV9n7qZDdRInCl7wfOO8yZqYX5hO","PL_CkpxkuPiT9s28QkBMvhaS4rVI9J2UG0","PLavw5C92dz9Ef4E-1Zi9KfCTXS_IN8gXZ","PLavw5C92dz9Hxz0YhttDniNgKejQlPoAn","PLmejDGrsgFyAN92fGoXP7Q4xS5q_021xh","PLBTZqjSKn0IeKBQDjLmzisazhqQy4iGkb"],"project":"على أي قاعدة بيانات مبيعات: أعلى 5 عملاء، ونمو كل شهر عن اللي قبله، والمنتجات اللي ما اتباعتش خالص.","done":["تعرف ليه الصفوف زادت بعد LEFT JOIN","تحسب النمو الشهري بـLAG","تخلص 50 سؤال على خطة SQL 50 أو DataLemur"],"teach":"ليه SQL بيتكتب بترتيب وبيتنفّذ بترتيب تاني؟","tp":["sql"]},
+  {"id":"python","name":"Python","short":"Python","goal":"تخلّي الكمبيوتر يعمل الشغل المتكرر مكانك.","can":["متغيرات وشروط ولوب ودوال","تختار بين list وdict وset","تقرا ملفات وتكتبها وتمسك الأخطاء","NumPy للحساب على أعمدة كاملة مرة واحدة"],"main":[{"p":"PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs","t":"بايثون: من الدرس 1 لـ93","by":"Elzero Web School","lg":"ar","note":"سيبنا الـOOP وFlask وSQLite للمبرمجين. ارجع لهم وقت ما تحتاجهم.","all":false,"v":[["mvZHDpCHphk",714],["02a5T6ktx8M",440],["xiMHoMVWdI4",558],["YsENRLNaYug",424],["zlkIcCHj3Dg",251],["43lT7k0Zws0",393],["hQnZxqp3Q0Y",453],["U0307lBCiDk",407],["cr2Nk2E0f5A",616],["7I_fUo5mO-U",349],["j0Wktr70Cgw",397],["PEp4oqzthnw",592],["HmDLsnLgt0M",635],["doDJDkUOEJQ",862],["kgb96E9ogUw",808],["jbV9d9H-udY",211],["m_OUIywn_XE",615],["nn4qN90A7X4",919],["x7fFnKVAzDI",360],["prv7cVm2dxE",530],["EpZH9JozUzA",665],["b5cFjJ278Vk",490],["pP0QJbJalik",456],["gwKxpFG_h_8",395],["MDR7c5ozo7I",472],["PSc6QX4Py7k",358],["N06_D5wWobg",462],["o8pr--y5vuU",625],["rs9eebZpcaE",261],["BQ7jFrysbQU",665],["oNLaNJrU8r8",242],["rgOdxQa830Q",340],["eDmGoHk1Y8k",384],["zN6ZYGSBKbM",350],["mvyEHxIX_lE",340],["bBxO141Jq6I",391],["j26DuY69HYA",589],["2EY1CCnByK4",452],["jQVMF7kEzvI",573],["S6dhvob-4DM",446],["v8ZehXS3XF0",542],["W6KsrqVvg2E",390],["1E7z7r61b2s",438],["MpO84gVARdE",514],["FGnMK1y9TkE",463],["r9MaqQ0Iis0",882],["A0oBGPSUbeI",355],["9rU2fImqSR4",663],["jRGJjckgSlA",580],["7NIcsmfHIrg",475],["4YolrVX6f1Q",334],["9JJDDKj_tGA",342],["x_GyjV2Nb6k",608],["KtjJxOr5sp0",318],["zTLmupb3cKg",387],["Izwd_n-Ufqo",387],["CCMKMBGUxkc",660],["61i7VvPLVns",575],["BNXasw_j4sY",305],["pMeKs94OrxQ",304],["7o58LMti2po",392],["VQHLn1wuDBw",404],["zFVdMyr6CIo",1022],["oNp5wwu9S7c",329],["6TFJs9uzEjI",668],["9ZU9FQQbOYE",321],["FBcElrNaiZQ",414],["wwe40Ngpp3A",267],["-PfCcZ2Q_MI",332],["2ed3aomFliA",653],["XRw7mArOyok",518],["JvbLI0z8t8c",379],["0Zmdu7OgVl0",587],["bgV0RHfRhB4",365],["nS-uled9biI",333],["z7g9gCYYLiU",452],["tyOULB29Hs8",380],["aA96q7oBdVk",537],["NH7Qd1_IGqM",604],["Qa6p-eQ7k0U",275],["MwBk42xwjjA",395],["QNN3w7Na7HA",367],["BnBJVh1DBGw",295],["ZVCPwfyAcBE",370],["WQk_j8KMExY",310],["Z1gwFze9e94",460],["mwmyhIzfkl4",469],["6skfWbMu9MY",327],["YvqKqam_3zY",311],["5umR9zAidoc",400],["LBf_8txij3I",564],["RjkKwZ-p7YU",624],["U2ePyJsiVdw",302]]},{"p":"PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs","t":"NumPy: من الدرس 142 لـ149","by":"Elzero Web School","lg":"ar","note":"","all":false,"v":[["AFIaWjcUgW8",305],["vGJxavinB9M",596],["5rkKhsdJ0UU",356],["koMDndoAvCc",591],["EJ_TW1qiFI0",439],["630vRn-VzsM",584],["QbHFEo-YAPU",545],["6gmakP7c_UQ",710]]}],"alt":["PLWd4nYaF_Vx7v0j71H6eikLAxioj8y9FT","PLaURcSHgAdEmvciul17DOHLJXT3gyMznM","PLtsZ69x5q-X9MDCL9JoxmS4joPN_fJu5A","PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ","PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7","PLUaB-1hjhk8GHKfndKjyDMHPg_HlQ4vpK"],"project":"سكريبت يقرا 12 ملف مبيعات، ملف لكل شهر، ويطلّع ملف واحد فيه ملخص السنة.","done":["تكتب دالة ترجّع أعلى قيمة في dict من غير بحث","تقرا رسالة الخطأ من آخر سطر وتعرف تصلحها","تحوّل خطوات عملتها بإيدك في Excel لسكريبت"],"teach":"شغل ساعة في Excel يخلص في 10 سطور بايثون. صوّر الاتنين جنب بعض.","tp":["py"]},
+  {"id":"pandas","name":"pandas وتنضيف الداتا","short":"pandas","goal":"تنضّف وتستكشف داتا كبيرة بكود تقدر تشغّله تاني بكرة.","can":["تقرا أي ملف وتعرف مشاكله في 5 سطور","تعالج الناقص والمكرر والأنواع الغلط","groupby وmerge وpivot_table","تحليل استكشافي كامل: متغير، ومتغيرين، وأكتر"],"main":[{"p":"PLWd4nYaF_Vx7Db9uFWf_Df-UrP8ArF4L_","t":"بايثون لتحليل البيانات: الدورة المصغرة","by":"Mustafa Othman","lg":"ar","note":"","all":false,"v":[["oCXfRe86dbA",692],["y90nYQErHGc",411],["YBUoQR0r6aw",1274],["tzN5nlRF20s",1452],["RS1kWxyQf3M",1002],["vg8oM0AvBOU",502]]},{"p":"PLtsZ69x5q-X_e0vImh616wxWoC6UAJY65","t":"مكتبة Pandas","by":"Elgouhary AI","lg":"ar","note":"","all":false,"v":[["2HNVVhQiZsk",1034],["1O9WcHaMTsw",792],["yjPxaassGdc",943]]},{"p":"PLaKH4x6WxzvKlFM-rZa-ZQ7uQ49lbRmRb","t":"الإحصاء الوصفية بالبايثون","by":"DA Club - نادي تحليل البيانات","lg":"ar","note":"","all":true,"v":[["3Wu67Axay4A",515],["g2fQqXf3rFE",877],["zTW04RmESbY",1229],["tSu8T1TnSOs",934],["778EAvoY86Y",1018],["xIakyEIYpkE",623],["TPKekNMnw3s",672],["K0yMZPI-nEY",2168],["6RBytqgKuFE",672],["thxjw482g-4",991]]},{"p":"PL5zwAWCFLn1si9EScxEkfQkDhx1i4YW4s","t":"تنظيف البيانات","by":"Mohamad Dames - محمد دامس","lg":"ar","note":"","all":true,"v":[["OsibFp7ZJUw",357],["KOjT_hS_7oE",914],["Tb42xb3QTUE",781],["rZd2QpIPXxk",1213],["1H7e7zcHKRE",1265],["60pw86hn6us",1335]]},{"p":"PLaKH4x6WxzvLRDWdyrsw5CtKTwALq-cSo","t":"تحليل مبيعات شركة دولية","by":"DA Club - نادي تحليل البيانات","lg":"ar","note":"","all":true,"v":[["k29k9370yR8",1613],["RxFMmDcgyZE",1624],["Jom-1yL8NHw",493],["XMMx63SigwY",1026],["a8EJzWpdoyM",550],["mXLdZn5RG3M",498],["MYBAM_eEuEw",743],["xJ1aeqrrjbA",965]]}],"alt":["PLaURcSHgAdEkvo351JwYR5qATxvYnAzZG","PLWhZIEvfbbd8yKB9sXU35QAuEA2MsDtiq","PLWhZIEvfbbd8TAKwB-38TdEEZmg4obgjb","PLCVy8dqNAIgmh-cfbtTPEnw3Je6KJQ9RI","PLvsVwFBrUFQoMuwrcmPzMRLROMqDCOaYS","PLrooD4hY1QqCCAbHdQTJ-BpVFQlCu_Pg1","PLaURcSHgAdEkOSYy5SuIQyGvbV3Xk-46Q","PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS","PLeo1K3hjS3uuASpe-1LjfG5f14Bnozjwy","PL5-da3qGB5ICCsgW1MxlZ0Hq8LL5U3u9y","PLUaB-1hjhk8GZOuylZqLz-Qt9RIdZZMBE","PLUaB-1hjhk8G-xVXA5FxT2cLNzd87GInr"],"project":"خد داتا متبهدلة من Kaggle ونضّفها، وبعدين اكتب 5 ملاحظات، كل ملاحظة برسمة واحدة وجملة واحدة.","done":["تقول شلت كام صف وليه","تعمل نفس الـPivot بـgroupby وبـpivot_table","النوتبوك بتاعك يشتغل من الأول للآخر عند حد غيرك"],"teach":"نضّف ملف متبهدل على الهوا، وقول بصوت عالي ليه شلت كل صف.","tp":["pd"]},
+  {"id":"viz","name":"عرض البيانات","short":"العرض","goal":"تختار الرسمة اللي بتقول الإجابة من أول نظرة.","can":["تختار الرسمة من السؤال، مش من شكلها","تكتب العنوان على شكل نتيجة","تشيل كل حاجة مش بتساعد القارئ","تكشف الرسمة اللي بتكدب"],"main":[{"p":"PLaURcSHgAdEnxez8OxP2c2T3b-oZzXMJ2","t":"إزاي تختار الرسمة الصح","by":"Mazen Analytics","lg":"ar","note":"","all":true,"v":[["gGilGlX2-HM",2559]]},{"p":"PLJxaQ_vE5X8umRs9n46EhCd8XHNaGqwrQ","t":"عرض البيانات في Excel","by":"مدرسة تحليل البيانات","lg":"ar","note":"","all":true,"v":[["VYtH7Jp8pXk",446],["6IKLLFFBoKY",989],["h9BLgjzDjSg",2039],["wBo_t6jQuY4",1290],["4sJkeDePO7M",828]]},{"p":"PLXlHqMRg9lAYbWgsyZ9FI970nlvvaYG_S","t":"رسوم Excel غير المعتادة","by":"Mohamed Al Assaal - اتعلم مع العسال","lg":"ar","note":"","all":true,"v":[["vdaYgkWbQog",377],["aklqlx4x0N0",427],["u08swSivQrM",548],["xZztgHEXmGk",613],["LbcjmiONPro",223]]},{"p":"PLhBhgortqAciTstz-L3zALzsjhtcQiKPc","t":"شرح كتاب The Big Book of Dashboards","by":"Amr Osama Abdellatif","lg":"ar","note":"","all":true,"v":[["DXPNTHBCr_0",837],["x3GL7-_afSE",2543],["_Sn78q0qzGg",1405],["RLfLmX1ybis",1668]]}],"alt":["PLwEff2aXpeWuz9fJrQLxmr5pnyoaESIka","PLmejDGrsgFyAVLmTfQc0tJIy1sdDpL2AK","PLkZ_g9Y7eszJPSIjEr3MuqlJlYQB5HcPh","PLmHVyfmcRKyw08u-MZm4ROnB3J0gRlsop","PL-osiE80TeTvipOqomVEeZ1HRrcEvtZB_","PLeo1K3hjS3uu4Lr8_kro2AqaO6CFYgKOl","PLQVvvaa0QuDfefDfXb9Yf0la1fPDKluPF"],"project":"هات رسمة وحشة من خبر أو تقرير وأعد رسمها، واكتب تحتها 3 تغييرات عملتها وليه.","done":["تبرّر ليه أعمدة مش دايرة","حد يفهم رسمتك في 5 ثواني من غير شرح","تلاقي المحور المقصوص في أي رسمة"],"teach":"نفس الأرقام برسمتين بيقولوا قصتين عكس بعض.","tp":["viz"]},
+  {"id":"powerbi","name":"Power BI وDAX","short":"Power BI","goal":"تبني موديل صح، وتقرير بيتحدّث لوحده كل يوم.","can":["Power Query جوه Power BI","موديل Star Schema بعلاقات سليمة","CALCULATE والـfilter context","تقرير بصفحات وتنقّل وTooltip ومقارنة بالسنة اللي فاتت"],"main":[{"p":"PL-qR2lCbzf-qKcSx6v7IVz30G5A711xKA","t":"Power BI من الألف إلى الياء","by":"Fouad Zawadi","lg":"ar","note":"","all":true,"v":[["DlaAWLez_6s",72],["Eo4WjatHpmQ",212],["eyAuUxaezy8",172],["75kIDZ9IogE",262],["Olpz96--cr0",802],["9ivkB2ZTaaY",364],["tG7Jn33PX4w",458],["k1ejnK50fSM",192],["3EbWFkBcL0Q",357],["rtgQMY-lleI",339],["xFm7wiKLkik",340],["qZFA_4c4jgk",331],["ZqYVNnJcxqA",350],["U7Z8E-OK4UQ",371],["-pLpGPDEtvA",130],["2HNAKtIg0cs",104],["eKCsobjvfD4",224],["s0L16ovN4lE",135],["yzEvHtV0Q84",117],["uokTjdlYrV0",547],["wQw24YSVjq0",148],["0IUUfCY5iXY",267],["bsKuOjQOj-8",360],["pmaESaeGehA",216],["h0H0nXLt7RQ",220],["88zcWeYp2JI",109],["vempQQSh9sE",204],["PMmw5hUJmQM",331],["sisTfrk7NhM",265],["0EFdiLjvM6c",389],["ec6qMhY6OYQ",167],["TXLjzwIRY_s",310],["QV-u03ZY_AQ",94],["ZPapOpbKRGA",107],["Kk4f2eOIKsE",533],["bKEUl9T2Bxw",445],["8DHPrKQEorY",464],["dlm40HKrGKM",194],["kRlFl-r2jAs",178],["gsthZl_Q2oE",633],["qtfYOfliK8M",238],["1BoXhlbkAV8",212],["roGx7Coa_XA",391],["Q7d9SPExI48",599],["OB4rf12cqgc",353],["VGy4WxU_Upc",437],["axomUrR5zHA",624],["71rJG9gckOc",302],["x8T9Sj-223g",488],["QDNMpve6gpE",190],["KLwbjJX6qZE",470],["PCPtLu_3PaA",261],["ddFeMtqU5Zg",724],["G39_6JW5zFY",284],["i77p290yOZA",170],["GmprhycXJxE",162],["W4GftpoV8VE",210],["Vk1lmpcDTI4",153],["J_8804Pje4Q",687],["SVjoEfl51tY",380],["lOwoGDZ_eBs",418],["78fL4izIReo",209],["yJ6rt9S6LkQ",686],["dDGw8LuRIRA",207],["a655NuZciHk",313],["zQHYUZ4qV38",431],["o6WNmSmPpKg",250],["cnr5_kPJegU",234],["OhwOu_MQxCE",265],["ieHUz71Rr4E",232],["StlpYMho0iw",631],["jEauL_OMfLQ",130],["msk0m9yvGHQ",235]]},{"p":"PLDxgMymnPItA","t":"DAX من الصفر","by":"Just Technic - Abdelsalam Elrizougi","lg":"ar","note":"","all":false,"v":[["GV-HWjEh14o",463],["9dameVr9PC8",351],["QR07IuQ_abA",373],["Az1lepUfQ5s",424],["TEcQHl_OR8Q",374],["5AWQxmTHIX4",412],["pyfWIspgSoA",403]]}],"alt":["PLX7gALGQvxQO7VibyE8dtSZ3nDDM_J3LE","PLXlHqMRg9lAZPJ5loaPck60I91kAwMhT3","PLSMOx-rSLcw8","PLJxaQ_vE5X8v-33Tkw10RstcnNEJfiIQR","PLeVH5Jsy8Yg16C6eUbYBJ3U-qCEPsKg5X","PL5zwAWCFLn1tbqlPw68Mi-XrNsAEj-gRD","PLWhZIEvfbbd-1hmtkMRRzGZpnm1wV7IVe","PLQc5NCWN0ZtRq1aoiROthxhsIhnf_v06A","PLmejDGrsgFyBsZlhRBdJQb9dQWQTTYPdC","PLU6II7MW-aiKPaF8_QFjwXnIozG2h_ENO","PLs93rgE5erT42qkfbTlTNEszYZCfQKe0d","PLcwrIWK7WBcToAJA_Y6eY0hvCXM9S3p_-","PLPTMjo-PnaJk","PL_CkpxkuPiT-erQVENjmjmCuXkwdeQkp0","PLUaB-1hjhk8HqnmK0gQhfmIdCbxwoAoys"],"project":"تقرير مبيعات من 3 صفحات: ملخص، ومنتجات، وعملاء. ومعاه مقارنة بالسنة اللي فاتت وزرار ينقلك بين الصفحات.","done":["ترسم الـStar Schema قبل ما تفتح البرنامج","تشرح CALCULATE بيغيّر إيه بالظبط","تعرف ليه الإجمالي ساعات مش مجموع الصفوف"],"teach":"ليه جدول واحد كبير بيبوّظ التقرير؟ ارسم النجمة قدام المشاهد.","tp":["pbi"]},
+  {"id":"tableau","name":"Tableau وLooker Studio","short":"Tableau","goal":"أداة تانية بتتطلب في إعلانات شغل كتير. لو مستعجل عدّيها وارجع لها بعد أول مشروع.","can":["تفرّق بين Dimension وMeasure، وDiscrete وContinuous","Parameters وSets وActions","LOD Expressions","تنشر على Tableau Public بلينك في الـCV"],"main":[{"p":"PLhBhgortqAcishOd4LcUjff4YAYT3Ocl8","t":"Tableau بالعربي","by":"Amr Osama Abdellatif","lg":"ar","note":"","all":true,"v":[["RgVH4uyVRgM",686],["CKycj6E82BI",1119],["M3jtrZoo77A",1186],["1WpTZRWry6U",1744],["60n76zWwPYE",407],["edHA491NElk",745],["QEWFmPqGkBQ",145],["Cd3pk8kFljY",398],["4iz_Rwi2KQs",497],["X8yhj09Qr54",386],["M9PbHUFNjXQ",541],["Wxk-Fr2AfEs",252],["XZ-5zwpATm8",317],["ziPHCiG6d0U",578],["CYZBqpzl7U0",1036],["dso00Grnstc",550],["5fwX3QMzk5o",606],["PM1nO3g-hPQ",456],["gAUuEZW0Bjk",865],["aYFsFK8P_CA",1592],["14hF9dw3PaU",285],["QUE84m39AOw",778],["tWz-dbVUJ5Q",525],["QVmZm5c19VE",678],["9PQhd0Jzf2I",687],["Ocu0qi-3cNM",497],["F0MfQxfk-Qs",803],["5zHpHyLAY4A",411],["BrlHzJCi-Dw",360],["141VxqfUwrg",819],["RzfaZCH3ckM",849],["pCCF9OuhwVw",502],["LV-Y8wXyb7c",458],["0GdLZVApR6Q",201],["9OdYjAuUt3w",727],["EUjiPggnm3M",284],["iEVCoy1lXVk",529]]}],"alt":["PL3dysV3w8Oxm7Duu_sNSWLEx4vK5z3bVK","PLQc5NCWN0ZtRqZbNZePcERwvMjdsThMGA","PLaURcSHgAdEl-_Jr1XRlXjqiKPjX5m6-6","PLhBhgortqAcgbNdfCjeha1tqcGqVlA-7S","PLNcg_FV9n7qZJqrKcUUCWCWPYCrlcVm9v","PLaFfQroTgZnxnJZtssbJ4XRoqkCwSnO05","PL_CkpxkuPiT_sRLeU_5JSArjc0P1lGU2_","PLkZ_g9Y7eszIxB_9OKBne-9X4Xc9U0KVl","PLUaB-1hjhk8GwbqoVmo_5zuhOa0Tcl3xC"],"project":"أعد بناء تقرير Power BI بتاعك في Tableau وانشره على Tableau Public.","done":["تعمل نفس الرسمة بـSet وبـParameter","تكتب FIXED وتشرح نتيجتها","عندك داشبورد منشور بلينك"],"teach":"Power BI ولا Tableau؟ ابنِ نفس الصفحة بالاتنين وسيب المشاهد يختار.","tp":["tab"]},
+  {"id":"business","name":"البيزنس واختبار A/B","short":"البيزنس","goal":"تفهم المؤشرات، وتعرف التغيير اللي الشركة عملته نفع ولا لأ.","can":["تختار مؤشر واحد مهم لكل قرار","تقسّم العملاء بطريقة RFM","تصمّم اختبار A/B وتحسب حجم العينة","ترد على أسئلة الـProduct Case"],"main":[{"p":"PLWd4nYaF_Vx5b-pXkdN2onyzrc37gdOWr","t":"تحليل البيانات التسويقية","by":"Mustafa Othman","lg":"ar","note":"","all":true,"v":[["OhvKhu4yK4c",1356],["kelucM6NdQw",3313],["xk8A09Wo9Qs",3530],["0xjskrkJMR8",2929],["63-ETk4O6oM",6094],["Rjb2EmFVvs4",4752],["h6sjQD_deHM",2291],["76J3gaVR_9c",3449],["qgnGZ5Bm_dY",2987]]},{"p":"PLY1Fi4XflWSvgsaD9eXng6N5kxcMtcxGK","t":"A/B Testing بالإنجليزي","by":"Emma Ding","lg":"en","note":"","all":true,"v":[["VpTlNRUcIDo",699],["JEAsoUrX6KQ",230],["X8u6kr4fxXc",996],["6uw0A3aKwMc",709],["VuKIN9S8Ivs",819],["SuXc5ckvlJ8",673],["dLwH1kp03kE",713],["VvcFb4lP2vQ",644],["FKPec6RoJOg",458],["Ilw_voD95Fs",527],["IH2YdosJEZM",511],["VOuP3mNDQZ0",654]]}],"alt":["PLQ6yhhBbbdNo","PLY1Fi4XflWSvtu963rZpfH6WeX54vSrDW","PLaFfQroTgZnyTZLIfNvIEpik79E_W7Mq1"],"project":"خد داتا طلبات متجر واعمل تقسيم RFM، واكتب لكل شريحة عرض مختلف، وقول هتقيس نجاحه إزاي.","done":["تحسب التحويل عند كل خطوة في الـFunnel","تقول النتيجة مهمة ولا صدفة وتثبت","تقفل كل تحليل بتوصية يقدر حد ينفّذها"],"teach":"زرارين بلونين مختلفين: إزاي تثبت بالأرقام مين الأحسن؟","tp":["ab","da"]},
+  {"id":"advanced","name":"المستوى المتقدم","short":"المتقدم","goal":"تتوقع وتصنّف، وتبني مخزن بيانات، وتستعمل الذكاء الاصطناعي من غير ما تصدّقه على طول.","can":["Regression وClassification وClustering","تقيّم الموديل صح","تفهم السلاسل الزمنية","تبني Data Warehouse بتلات طبقات"],"main":[{"p":"PLWd4nYaF_Vx4HGYayT6v_fljXudc844L-","t":"مبادئ تعلم الآلة","by":"Mustafa Othman","lg":"ar","note":"","all":false,"v":[["VMEdv7Jt09A",766],["yEqfEsebKF4",3180],["LGmrkWEdFow",341],["ZkSHBE9qrmI",949],["ZuIAaYojJd8",1132],["SMlhi87qm1Q",391],["BIMPccFYkJ8",881],["3QCYJ8z6lsU",422],["tgis53QyJms",2656]]},{"p":"PLWd4nYaF_Vx6EQZAyuh8F_eEsPhqNZ75K","t":"خوارزميات تعلم الآلة","by":"Mustafa Othman","lg":"ar","note":"","all":true,"v":[["MZF38J7LfNQ",1220],["vxe9X-8CjWo",1565],["WIovJ0_9XJ8",2726],["mNibx1WUoe8",624],["88VPt9ePRj8",626],["ZcmTTR97_wQ",414],["40SamdcOZbM",1902],["Xjj9aIdzaTE",174],["y8yQNdyYO6Y",1707],["ZehK8msMqus",1334],["1fY81gBH6ic",1862],["1OYT5JABS6Y",651],["3Ey0tQfQpsM",1546],["gBYTW9YolKU",1404]]},{"p":"PLaURcSHgAdEkvo351JwYR5qATxvYnAzZG","t":"السلاسل الزمنية للمحلل","by":"Mazen Analytics","lg":"ar","note":"","all":false,"v":[["r8uC6hC9HZU",3303]]},{"p":"PLaURcSHgAdEn5CqybrxsFF2S293NW3COK","t":"الذكاء الاصطناعي لتحليل البيانات","by":"Mazen Analytics","lg":"ar","note":"","all":true,"v":[["TPqOK2HSRu4",3292],["3_VDsTylOi4",581],["8YYYzgKEQgU",1746],["gVCNSfk-4N0",1816],["Cp3Wpj6yVas",646]]},{"p":"PLNcg_FV9n7qaUWeyUkPfiVtMbKlrfMqA8","t":"Data Warehouse من الصفر بالإنجليزي","by":"Data with Baraa","lg":"en","note":"","all":false,"v":[["N9bzvre_jss",415],["Jep7nVN4dB0",672],["CfM3aVtK7JM",604],["shUMovyA1cs",1530],["5266en9bae0",1038],["V0zc5Y_THZc",2261],["04BdYu_3WRY",5882],["9bxTdAwuStI",3289],["6cJ5Ji8zSDg",3074],["2jGhQpbzHes",5016]]}],"alt":["PLtsZ69x5q-X9j44MdSX-NGuOhGXOY0aqH","PLonOrMR73lKjOjsRwlH5OkRiVMN8x9x-8","PLTCyMRVDTpS7OkWPoiUnKIY8J7YW9Eq4q","PL1DUmTEdeA6LKTMW3wrlT3GiFMCL_r_Sn","PLINNxDC2S2cU","PLrooD4hY1QqAK5pbBpcthLuMa-cXnXJLE","PLxNoJq6k39G_R3AA108CLE8w6n_CCCmDf","PL_CkpxkuPiT_Wlxnjr7VOsMNV0IaCi4yY","PLoROMvodv4rPP6braWoRt5UCXYZ71GZIQ","PLvcbYUQ5t0UHOLnBzl46_Q6QKtFgfMGc3","PLqzoL9-eJTNBDdKgJgJzaQcY6OXmsXAHU","PLy4OcwImJzBLJzLYxpxaPUmCWp8j1esvT"],"project":"موديل يتوقع مين من العملاء هيسيب الخدمة، ومعاه صفحة واحدة للمدير: مين معرّض، ونعمل إيه؟","done":["تشرح Precision وRecall بمثال من الشارع","تعرف إمتى مش محتاج موديل أصلًا","تراجع كود الذكاء الاصطناعي سطر سطر قبل ما تشغّله"],"teach":"خلي الذكاء الاصطناعي يحلل ملف، وبعدين اكشف غلطة وقع فيها.","tp":["ml","ts","de","r","ai"]},
+  {"id":"career","name":"المشاريع والشغل","short":"الشغل","goal":"تحوّل اللي اتعلمته لشغل حد يقدر يفتحه ويشوفه.","can":["3 مشاريع كاملة من السؤال للتوصية","بورتفوليو بلينك واحد","CV بيتكلم بالأرقام","انترفيو SQL ومهمة منزلية من غير توتر"],"main":[{"p":"PLJxaQ_vE5X8sZBGvPOsHPZStRq5O8FJNW","t":"مشاريع كاملة في تحليل البيانات","by":"مدرسة تحليل البيانات","lg":"ar","note":"","all":true,"v":[["HfQmHklPE7Y",4162],["JcH2R2fGysU",3370],["KOQc9_2k_4s",3057],["WACDK5C5XnU",3649],["k12vkQ61b4E",6105],["eAceEDnfcPw",3061],["t930FH9aVLs",2735]]},{"p":"PLaURcSHgAdEknQ5GQfGc_e7XyAP_DmcKa","t":"مشروع حقيقي من مواقع العمل الحر","by":"Mazen Analytics","lg":"ar","note":"","all":true,"v":[["WXAPqpHJz7w",3962],["01yligg4vyk",4081],["uZ9mgXAGv5U",408]]},{"p":"PLonOrMR73lKioTOpG3KS-4JQuufJqga0P","t":"مشاريع SQL وPower BI","by":"داتا ساينس بالعربي .. Data Science","lg":"ar","note":"","all":true,"v":[["dTcDM5G6Zr8",1935],["kBYhQWcJu8A",3581],["g5u50TbYmfo",2080],["TZ1oH6vNBYQ",1801]]},{"p":"PLQc5NCWN0ZtRTB6VeZwfSV_NFDzrWirwD","t":"البورتفوليو","by":"ElSearshgy - السيرشجى","lg":"ar","note":"","all":false,"v":[["oqj-wxDKIac",1602]]}],"alt":["PLWd4nYaF_Vx7M4EDJzkiIgAvj3ZdJpSzM","PLonOrMR73lKj2DO_xSrdNngXmTCoVUYiT","PLaKH4x6WxzvJcI-vCNOoSGhw-PCRRKls-","PLaKH4x6WxzvL69gvgQ-fpn3uj90oE5G32","PLaKH4x6WxzvLUP2qRZ5Yo2xoMNveMbZCV","PLaKH4x6WxzvJ6U2TvWRo9kOAXkL9X_yX1","PLaURcSHgAdEkjSxC280WTOVVYltJdUAaz","PLykteEDEkhSFE1-AYN9o0hFB3jJdS4ik4","PLUaB-1hjhk8H48Pj32z4GZgGWyylqv85f","PLNcg_FV9n7qZ4Ym8ZriYT6WF8TaC2e_R7","PLodYDTuHA29aWHT5lVILqoI_cZWBXloHr","PLunlGNVWDAabWhgYxuaeVES_20YZ8Ycp2","PLodYDTuHA29ZN3MWM4oepW6_CAQGOr1rS","PLUaB-1hjhk8HT06GYlgmi494El50gzlYq","PLUaB-1hjhk8Fm_xpyeN4292wgE542Jy17","PLBTZqjSKn0Ie9n9VxTxx5Mk8-ychkXMa3"],"project":"اختار مشكلة من حياتك أو شغل حد تعرفه. اعمل المشروع من جمع الداتا للتوصية، وانشره بلينك.","done":["3 مشاريع كل واحد ليه README فيه السؤال والنتيجة","تحكي أي مشروع في دقيقتين","قدمت على 10 شغلانات وعدّلت الـCV بعد كل رد"],"teach":"افتح مشروعك وامشِ فيه بترتيب القرارات، مش بترتيب الكود.","tp":["da"]}
+ ],
+ "boot":[
+  "PLfekvRM0SYxA",
+  "PLonOrMR73lKiRTVZ65tKXwczwi09qzlUt",
+  "PLonOrMR73lKiUfkHRnEY_5bfFWBwzYlOH",
+  "PLonOrMR73lKgPVnqExnRXJbOdQocfUuKx",
+  "PL0fIPx1eA7Lv-s7kBMDcwSfNnfCU13lIH",
+  "PLX7gALGQvxQPB7S-hvlY-oIR0ZFTqKbnu",
+  "PLQc5NCWN0ZtRTB6VeZwfSV_NFDzrWirwD",
+  "PLPaiHNgCIICcrg-I2DQwBflXAmrSReoQD",
+  "PLUaB-1hjhk8FE_XZ87vPPSfHqb6OcM0cF",
+  "PL_CkpxkuPiT-RJ7zBfHVWwgltEWIVwrwb"
+ ],
+ "out":[
+  ["Google Data Analytics","Coursera","Google","en","9 كورسات، حوالي 6 شهور",4.8,183369,3964597,"think excel stats sql viz","https://www.coursera.org/professional-certificates/google-data-analytics",""],
+  ["شهادة Google Data Analytics بالعربي","Coursera","Google","ar","8 كورسات",4.7,0,0,"think excel stats sql viz","https://www.coursera.org/professional-certificates/google-data-analytics-arabic",""],
+  ["IBM Data Analyst","Coursera","IBM","en","11 كورس، حوالي 4 شهور",4.6,100053,610706,"excel sql python pandas viz","https://www.coursera.org/professional-certificates/ibm-data-analyst",""],
+  ["Meta Data Analyst","Coursera","Meta","en","5 كورسات، حوالي 5 شهور",4.7,873,48938,"excel stats sql python tableau","https://www.coursera.org/professional-certificates/meta-data-analyst",""],
+  ["Microsoft Power BI Data Analyst","Coursera","Microsoft","en","8 كورسات، حوالي 5 شهور",4.6,9700,0,"excel powerbi","https://www.coursera.org/professional-certificates/microsoft-power-bi-data-analyst","بيجهّزك لامتحان PL-300، ومعاه خصم 50% على الامتحان."],
+  ["Tableau Business Intelligence Analyst","Coursera","Tableau","en","8 كورسات، لحد 8 شهور",4.7,1190,76386,"viz tableau business","https://www.coursera.org/professional-certificates/tableau-business-intelligence-analyst",""],
+  ["Excel Skills for Business","Coursera","Macquarie University","en","4 كورسات، حوالي 3 شهور",4.9,63806,737583,"excel","https://www.coursera.org/specializations/excel",""],
+  ["Google Advanced Data Analytics","Coursera","Google","en","7 كورسات، أقل من 6 شهور",4.8,13176,0,"stats python business advanced","https://www.coursera.org/professional-certificates/google-advanced-data-analytics",""],
+  ["Google Business Intelligence","Coursera","Google","en","بعد شهادة تحليل البيانات",4.8,10000,0,"sql tableau business","https://www.coursera.org/learn/foundations-of-business-intelligence","اللينك بيفتح أول كورس."],
+  ["Python for Everybody","Coursera","University of Michigan","en","5 كورسات",4.8,281000,2050000,"python","https://www.coursera.org/specializations/python",""],
+  ["Complete Data Analyst Bootcamp","Udemy","365 Careers","en","21.5 ساعة",4.6,25302,0,"stats python pandas viz","https://www.udemy.com/course/the-data-analyst-course-complete-data-analyst-bootcamp/",""],
+  ["Data Analytics Masters: Basics to Advanced","Udemy","","en","70 ساعة",4.5,4200,0,"excel stats sql python powerbi","https://www.udemy.com/course/data-analytics-masters-basics-to-advanced/",""],
+  ["Data Analyst Bootcamp: SQL, Python, Power BI","Udemy","","en","حوالي 98 ساعة",null,0,0,"sql python powerbi career","https://www.udemy.com/course/data-analyst-bootcamp-sql-python-power-bi-real-projects/",""],
+  ["Complete Data Analyst Bootcamp","Udemy","Krish Naik","en","من الأساس للمتقدم",null,0,0,"python stats sql powerbi","https://www.udemy.com/course/complete-data-analyst-bootcamp-from-basics-to-advanced/",""],
+  ["Microsoft Excel: Beginner to Advanced","Udemy","Kyle Pew","en","حوالي 23 ساعة",4.7,550491,1852964,"excel","https://www.udemy.com/course/microsoft-excel-2013-from-beginner-to-advanced-and-beyond/",""],
+  ["Excel BI: Power Query, Power Pivot, DAX","Udemy","Maven Analytics","en","",4.7,29832,0,"excel powerbi","https://www.udemy.com/course/microsoft-excel-power-query-power-pivot-dax/","محتاج ويندوز."],
+  ["Power BI Desktop for Business Intelligence","Udemy","Maven Analytics","en","حوالي 17 ساعة",4.7,200000,0,"powerbi","https://www.udemy.com/course/microsoft-power-bi-up-running-with-power-bi-desktop/",""],
+  ["Advanced DAX for Data Analysis","Udemy","Maven Analytics","en","11.5 ساعة",4.7,15800,0,"powerbi","https://www.udemy.com/course/advanced-dax-for-power-bi/",""],
+  ["PL-300 Exam Prep","Udemy","","en","",null,0,0,"powerbi","https://www.udemy.com/course/microsoft-power-bi-certification-da-100-exam-prep/",""],
+  ["The Complete SQL Bootcamp","Udemy","Jose Portilla","en","",4.7,260000,0,"sql","https://www.udemy.com/course/the-complete-sql-bootcamp/",""],
+  ["SQL for Data Analytics and BI (MySQL)","Udemy","365 Careers","en","12 ساعة",4.6,65800,283439,"sql","https://www.udemy.com/course/sql-mysql-for-data-analytics-and-business-intelligence/",""],
+  ["Advanced SQL Querying Techniques","Udemy","Maven Analytics","en","8.5 ساعة",4.7,8824,0,"sql","https://www.udemy.com/course/sql-advanced-queries/",""],
+  ["Statistics for Data Science and Business Analysis","Udemy","365 Careers","en","حوالي 5 ساعات",4.5,50550,0,"stats","https://www.udemy.com/course/statistics-for-data-science-and-business-analysis/",""],
+  ["Tableau A-Z","Udemy","","en","",4.7,107638,0,"tableau","https://www.udemy.com/course/tableau10/",""],
+  ["Tableau Advanced Training","Udemy","","en","10 ساعات",4.6,18418,0,"tableau","https://www.udemy.com/course/tableau-2018-advanced/",""],
+  ["معسكر تحليل البيانات","Udemy","","ar","",4.7,16,1711,"excel sql python powerbi","https://www.udemy.com/course/data-analysis-bootcamp/","التقييم من 16 واحد بس."],
+  ["ماستركلاس Excel وSQL وPower BI وPython","Udemy","","ar","",4.1,37,0,"excel sql python powerbi","https://www.udemy.com/course/data-analysis-masterclass-excel-sql-powerbi-python/","التقييم من 37 واحد بس."],
+  ["تحليل البيانات ببايثون من الألف للياء","Udemy","","ar","",null,0,0,"python pandas","https://www.udemy.com/course/data-analysis-with-python-a-to-z-arabic/",""],
+  ["أساسيات التحليل في Excel وPower BI","Udemy","","ar","",null,0,0,"excel powerbi","https://www.udemy.com/course/fundamentals-of-data-analysis-in-excel-and-power-bi/",""],
+  ["Kaggle Learn","مجاني","Kaggle","en","3 لـ5 ساعات للكورس",null,0,0,"sql python pandas viz advanced","https://www.kaggle.com/learn","شهادات مجانية، والتطبيق جوه المتصفح."],
+  ["Data Analysis with Python","مجاني","freeCodeCamp","en","5 مشاريع",null,0,0,"python pandas career","https://www.freecodecamp.org/news/python-curriculum-is-live/","شهادة مجانية بعد المشاريع."],
+  ["دليل امتحان PL-300 بالعربي","مجاني","Microsoft Learn","ar","4 أقسام",null,0,0,"powerbi","https://learn.microsoft.com/ar-sa/credentials/certifications/resources/study-guides/pl-300","المذاكرة مجانية، والامتحان حوالي 165 دولار."],
+  ["فيديوهات التحضير لـPL-300","مجاني","Microsoft","en","",null,0,0,"powerbi","https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-pl-300-prepare-the-data",""],
+  ["مهارة تك","مجاني","معهد تكنولوجيا المعلومات","ar","كورسات قصيرة بشهادة",null,0,0,"excel sql python powerbi","https://maharatech.gov.eg","منصة حكومية مصرية."],
+  ["كورسات تحليل البيانات المجانية على Udemy","مجاني","Udemy","en","قايمة متجددة",null,0,0,"think excel sql python","https://www.udemy.com/topic/data-analysis/free/","من غير شهادة إتمام في أغلب المجاني."]
+ ],
+ "ma":[
+  ["برنامج MicroMasters في الإحصاء وعلم البيانات","MITx على edX",1350,1500,"مش ماجستير كامل. برنامج دراسات عليا ممكن جامعات تحسبه ساعات","مفتوح لأي حد","https://www.edx.org/masters/micromasters/mitx-statistics-and-data-science"],
+  ["MS Data Analytics","Eastern University",9900,9900,"أونلاين، 30 ساعة معتمدة، حوالي 10 شهور","بكالوريوس","https://www.eastern.edu/academics/graduate-programs/ms-data-analytics"],
+  ["MS Data Science","University of Texas at Austin",10000,10000,"أونلاين، 10 كورسات، 30 ساعة معتمدة","بكالوريوس وخلفية رياضة وبرمجة","https://cdso.utexas.edu/msds"],
+  ["ماجستير التحليلات OMSA","Georgia Tech",11880,12960,"أونلاين، 12 كورس، 36 ساعة معتمدة، غير الرسوم الإدارية","بكالوريوس بمعدل 3.0، ومن غير GRE","https://pe.gatech.edu/degrees/analytics"],
+  ["MS Data Science","University of Colorado Boulder على Coursera",15750,15750,"أونلاين، 30 ساعة معتمدة، والدفع كل ترم","بتثبت نفسك في كورسات البداية","https://www.colorado.edu/program/data-science/coursera/finances"],
+  ["ماجستير علم البيانات التطبيقي MADS","University of Michigan",46284,61712,"أونلاين، 38 ساعة معتمدة","بكالوريوس وخلفية إحصاء وبايثون","https://www.si.umich.edu/programs/master-applied-data-science"]
+ ],
+ "local":[
+  ["ماجستير المعلوماتية","جامعة النيل، مصر","36 ساعة معتمدة، وفيه كورسات تعلم آلة وبيانات ضخمة.","https://www.nu.edu.eg/postgraduate-programs/master-science-informatics"],
+  ["الماجستير المهني في المعلوماتية","جامعة النيل، مصر","مسار مهني للي بيشتغل.","https://nu.edu.eg/professional-development/computer-science-ai/professional-masters-informatics"],
+  ["ماجستير علوم البيانات","الجامعة السعودية الإلكترونية","سنتين و36 ساعة معتمدة، للمقيمين في السعودية.","https://seu.edu.sa/ar/programs/master-of-science-in-data-science/"],
+  ["منحة التسع شهور","معهد تكنولوجيا المعلومات ITI، مصر","مش ماجستير، بس تفرّغ كامل. دفعة 47 بدأت أكتوبر 2026، والتقديم كان في يوليو.","https://mcit.gov.eg/en/Human_Capacity/ITI/9_Month_Scholarship_Program"]
+ ],
+ "pr":[
+  ["داتا تشتغل عليها",[["Maven Data Playground","ملفات نضيفة ومعاها أسئلة جاهزة","https://mavenanalytics.io/data-playground"],["Kaggle","أكبر مكان لداتا حقيقية ونوتبوكات","https://www.kaggle.com/datasets"],["الجهاز المركزي للتعبئة والإحصاء","تعداد مصر من المصدر","https://censusinfo.capmas.gov.eg"]]],
+  ["مسائل SQL",[["SQL 50 على LeetCode","50 سؤال مترتبين","https://leetcode.com/studyplan/top-sql-50/"],["DataLemur","أسئلة انترفيو شركات","https://datalemur.com/questions"],["8 Week SQL Challenge","8 دراسات حالة كاملة","https://8weeksqlchallenge.com"],["SQLBolt","دروس وتمارين في المتصفح","https://sqlbolt.com"],["SQLZoo","تمارين متدرجة","https://sqlzoo.net"]]],
+  ["كتب مجانية من أصحابها",[["Python for Data Analysis","كتاب مؤلف pandas نفسه، الطبعة التالتة","https://wesmckinney.com/book/"],["Fundamentals of Data Visualization","إزاي ترسم صح، ومن غير كود","https://clauswilke.com/dataviz/"],["OpenIntro Statistics","إحصاء من الصفر بتمارين","https://www.openintro.org/book/os/"],["R for Data Science","R الحديثة، وليه ترجمة عربي","https://r4ds.hadley.nz/"]]]
+ ],
+ "prac":{"think":[["Kaggle Datasets","https://www.kaggle.com/datasets","اكتب 5 أسئلة قبل ما تنزّل أي ملف"]],"excel":[["Maven Data Playground","https://mavenanalytics.io/data-playground","ملفات ومعاها أسئلتها"]],"stats":[["OpenIntro Statistics","https://www.openintro.org/book/os/","كتاب مجاني وتمارين آخر كل فصل"]],"sql":[["SQLBolt","https://sqlbolt.com","ابدأ بيه"],["LeetCode SQL 50","https://leetcode.com/studyplan/top-sql-50/","بعد درس الـJOIN"],["8 Week SQL Challenge","https://8weeksqlchallenge.com","لآخر المرحلة"]],"python":[["Kaggle Learn: Python","https://www.kaggle.com/learn/python","حوالي 5 ساعات وشهادة مجانية"]],"pandas":[["Kaggle Learn: Pandas","https://www.kaggle.com/learn/pandas","حوالي 4 ساعات"],["Python for Data Analysis","https://wesmckinney.com/book/","الكتاب كامل ومجاني"]],"viz":[["Fundamentals of Data Visualization","https://clauswilke.com/dataviz/","كتاب كامل ومجاني"]],"powerbi":[["PL-300 Study Guide","https://learn.microsoft.com/ar-sa/credentials/certifications/resources/study-guides/pl-300","بالعربي، راجع بيه اللي ناقصك"]],"tableau":[["Tableau Training","https://www.tableau.com/learn/training","فيديوهات رسمية مجانية"]],"business":[["8 Week SQL Challenge","https://8weeksqlchallenge.com","حالة Foodie-Fi للاشتراكات، وClique Bait للـFunnel"]],"advanced":[["Kaggle Learn: Intro to ML","https://www.kaggle.com/learn/intro-to-machine-learning","حوالي 3 ساعات"]],"career":[["Maven Data Playground","https://mavenanalytics.io/data-playground","داتا تنفع أول مشروع"]]},
+ "topics":{"da":"تحليل بيانات شامل","xl":"Excel وSheets","stat":"إحصاء واحتمالات","sql":"SQL وقواعد بيانات","py":"Python","pd":"pandas وتنضيف","viz":"عرض البيانات","pbi":"Power BI وDAX","tab":"Tableau وLooker","ab":"بيزنس وتجارب","ai":"تحليل بالذكاء الاصطناعي","ts":"سلاسل زمنية","ml":"تعلم آلة وعلم بيانات","de":"هندسة بيانات","r":"لغة R"},
+ "langs":{"en":"إنجليزي","ar":"عربي","hi":"هندي","vi":"فيتنامي","ta":"تاميل","pt_BR":"برتغالي","te":"تيلوجو","id":"إندونيسي","bn":"بنغالي","it":"إيطالي","ml":"مالايالام","mr":"ماراثي","pl":"بولندي","de":"ألماني","tr":"تركي","si":"سنهالي","ko":"كوري","ur":"أردو","fr":"فرنساوي","th":"تايلاندي","kn":"كانادا","ne":"نيبالي","my":"بورمي","he":"عبري","es":"إسباني","zh":"صيني"}
+};
+// ---------- small helpers ----------
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=n=>n.toLocaleString('en-US');
+const pct=(x,d=0)=>(x*100).toFixed(d)+'%';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The sample shop used in every picture
+const SALES=[[1,'03-01','Maadi','Coffee',3,40],[2,'03-01','Dokki','Tea',2,20],[3,'03-02','Maadi','Croissant',1,35],[4,'03-02','Tanta','Coffee',4,40],[5,'03-03','Dokki','Coffee',2,40],[6,'03-03','Tanta','Tea',5,20],[7,'03-04','Maadi','Coffee',2,40],[8,'03-04','Dokki','Croissant',3,35]];
+const BR=['Maadi','Dokki','Tanta'],IT=['Coffee','Tea','Croissant'],AR={Maadi:'المعادي',Dokki:'الدقي',Tanta:'طنطا',Coffee:'القهوة',Tea:'الشاي',Croissant:'الكرواسون'};
+const amt=r=>r[4]*r[5],sum=(a,f=x=>x)=>a.reduce((t,x)=>t+f(x),0);
+const COLS=['id','date','branch','item','qty','price'],num=v=>typeof v==='number';
+const grid=(head,rows,{off=()=>0,hi=()=>0,cut=()=>0}={})=>`<div class="scroll" dir="ltr"><table class="g"><thead><tr>${head.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${off(r,i)?'off':''}">${r.map((v,j)=>`<td class="${num(v)?'n ':''}${hi(r,i,j)?'hi ':''}${cut(r,i,j)?'cut':''}">${v===null?'NaN':E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// Colours code the way VS Code Dark+ does
+const KW=new Set('select from where group by having order desc asc as and or over case when then else end if in for not is null none true false import def return print evaluate var rows columns sort fixed'.split(' '));
+const hl=s=>s.replace(/(--[^\n]*|#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b\d[\d.]*\b)|([A-Za-z_]\w*)(\s*\()?|([&<>])/g,(m,c,st,nu,w,p,x)=>c?`<i class="c" style="font-style:normal">${E(c)}</i>`:st?`<span class="st">${E(st)}</span>`:nu?`<span class="nu">${nu}</span>`:w?`<span class="${KW.has(w.toLowerCase())?'k':p?'f':'v'}">${w}</span>${p||''}`:E(x));
+const lines=(code,on=[])=>code.split('\n').map((l,i)=>`<span class="l${on.includes(i)?' on':''}" data-n="${i+1}">${hl(l)||' '}</span>`).join('');
+const vs=(file,code,on)=>`<div class="vs" dir="ltr"><div class="t"><b>${file}</b></div><pre tabindex="0" aria-label="كود ${file}">${lines(code,on)}</pre></div>`;
+const svg=(w,h,label,body)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" direction="ltr" role="img" aria-label="${E(label)}">${body}</svg>`;
+// Arabic runs right to left, so its anchors swap: 'start' always means the left edge here
+const T=(x,y,s,a='middle',c='',size=14)=>{const r=/[\u0621-\u064a]/.test(s);return `<text x="${x}" y="${y}" text-anchor="${r&&a!=='middle'?a==='start'?'end':'start':a}"${r?' direction="rtl"':''} font-size="${size}" class="${c}">${E(s)}</text>`};
+const bar=(x,y,w,h,f,r=4)=>w<=0?'':`<path d="M${x} ${y}h${Math.max(0,w-r)}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-Math.max(0,w-r)}z" fill="${f}"/>`; // grows to the right, round data end
+const col=(x,y0,w,h,f,r=4)=>h<=0?'':`<path d="M${x} ${y0}v${-Math.max(0,h-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${Math.max(0,h-r)}z" fill="${f}"/>`; // grows upwards
+const sel=(id,label,opts,v)=>`<label><span>${label}</span><select id="${id}">${opts.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const rng=(id,label,min,max,step,v)=>`<label><span>${label}: <output id="${id}v"></output></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+const btns=(id,label,a,on)=>`<div class="seg" id="${id}" role="group" aria-label="${label}">${a.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${t}</button>`).join('')}</div>`;
+const press=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);fn(i)}};
+
+// ---------- one picture you can play with per stage ----------
+const F={};
+F.think=el=>{
+  const NM=['السؤال','الداتا','التنضيف','التحليل','القرار'],Q=[
+    ['المبيعات وحشة الشهر ده',['أنهي فرع نزل، وبكام في المية عن الشهر اللي فات؟','جدول الطلبات: التاريخ، الفرع، المنتج، الكمية، السعر','وحّد أسماء الفروع، وشيل الطلبات المكررة','مبيعات كل فرع، شهر قدام شهر','فرع واحد هو السبب؟ حد يراجع مخزونه الأسبوع ده']],
+    ['العملاء مش بيرجعوا',['كام في المية من اللي اشتروا في يناير اشتروا تاني خلال 90 يوم؟','رقم العميل، وتاريخ كل طلب، وقيمته','ادمج الحسابات المكررة لنفس العميل','نسبة الرجوع، لكل شهر أول شراء','اللي طلبه اتأخر مش بيرجع؟ صلّح التوصيل قبل ما تصرف على إعلانات']],
+    ['الإعلانات مش جايبة همها',['كل 100 جنيه في كل حملة بترجّع كام جنيه مبيعات؟','مصاريف كل حملة، والطلبات اللي جت منها','اربط كل طلب بحملته، وشيل الطلبات الملغية','العائد على الإنفاق، من أعلى حملة لأقل حملة','وقّف أضعف حملتين، وانقل فلوسهم لأقوى حملة أسبوعين، وقيس تاني']]];
+  el.innerHTML=`<h3>كلام المدير بيتحوّل لقرار</h3><p class="note">اختار جملة واتفرج عليها وهي بتتترجم.</p>${btns('tq','جملة المدير',Q.map(q=>q[0]),0)}<ol class="loop" id="to"></ol>`;
+  const wire=()=>{const o=$('to'),l=o.querySelectorAll('li'),mid=e=>e.offsetTop+e.offsetHeight/2,a=mid(l[0]),b=mid(l[4]);o.querySelector('svg')?.remove();
+    o.insertAdjacentHTML('beforeend',svg(40,o.offsetHeight,'',`<path d="M38 ${b}C-6 ${b} -6 ${a} 30 ${a}" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M24 ${a-8}l10 8-10 8" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`))};
+  const up=i=>{$('to').innerHTML=NM.map((n,j)=>`<li><b>${n}</b><span>${Q[i][1][j]}</span></li>`).join('');wire()};
+  up(0);press('tq',up);return wire};
+
+F.excel=el=>{
+  const all=[['','الكل']],o=a=>all.concat(a.map(x=>[x,x]));
+  el.innerHTML=`<h3>SUMIFS بتجمع إيه بالظبط؟</h3><div class="ctl">${sel('xb','الفرع',o(BR),'Maadi')}${sel('xi','الصنف',o(IT),'')}</div><div id="xo"></div>`;
+  const up=()=>{const b=$('xb').value,i=$('xi').value,ok=r=>(!b||r[2]===b)&&(!i||r[3]===i),s=sum(SALES.filter(ok),amt);
+    const f=b||i?`=SUMIFS(F2:F9${b?`, B2:B9, "${b}"`:''}${i?`, C2:C9, "${i}"`:''})`:'=SUM(F2:F9)';
+    const rows=SALES.map((r,k)=>[k+2,r[1],r[2],r[3],r[4],r[5],amt(r)]);
+    $('xo').innerHTML=`<div dir="ltr" style="display:flex;border:1px solid var(--rule);border-bottom:0;background:var(--paper)"><b style="padding:8px 12px;border-right:1px solid var(--rule);color:var(--mut)">fx</b><code style="padding:8px 12px;font-size:15px">${E(f)}</code></div>${grid(['','A','B','C','D','E','F'],[[1,'date','branch','item','qty','price','total'],...rows],{off:(r,k)=>k&&!ok(SALES[k-1]),hi:(r,k,j)=>k&&j===6&&ok(SALES[k-1])})}<p style="margin-top:12px">النتيجة <b class="big">${N(s)}</b> جنيه من ${SALES.filter(ok).length} صفوف</p>`};
+  up();$('xb').onchange=$('xi').onchange=up};
+
+F.stats=el=>{
+  const P=[['أحمد',6],['منى',8],['كريم',10],['سارة',12],['نور',14]];
+  el.innerHTML=`<h3>المتوسط بيتجنن، والوسيط هادي</h3><p class="note">زوّد مرتب الضيف وشوف مين فيهم بيتحرك.</p>${rng('sx','مرتب الضيف بالألف جنيه',6,120,1,60)}<div id="so"></div><p id="st" class="note" role="status"></p>`;
+  const up=()=>{const x=+$('sx').value,a=[...P,['الضيف',x]],v=a.map(r=>r[1]).sort((p,q)=>p-q),mean=sum(v)/6,med=(v[2]+v[3])/2,w=$('so').clientWidth||300,L=54,R=34,rh=30,top=30,H=top+rh*6+34,X=n=>L+(w-L-R)*n/120;
+    $('sxv').textContent=x;
+    const mk=(n,c,t,y,dy)=>`<line x1="${X(n)}" x2="${X(n)}" y1="${top-8}" y2="${top+rh*6+4}" stroke="${c}" stroke-width="2"/>${T(Math.min(w-60,X(n)),y,t,'middle','',14)}`;
+    $('so').innerHTML=svg(w,H,`المتوسط ${mean.toFixed(1)} والوسيط ${med} ألف`,a.map((r,i)=>T(L-8,top+rh*i+16,r[0],'end')+bar(L,top+rh*i+2,Math.max(5,X(r[1])-L),18,i===5?'var(--red)':'var(--blue)')+T(X(r[1])+6,top+rh*i+16,r[1],'start','m',13)).join('')+mk(mean,'var(--ink)',`المتوسط ${mean.toFixed(1)}`,14)+mk(med,'var(--mut)',`الوسيط ${med}`,top+rh*6+22));
+    $('st').textContent=mean-med<4?'الاتنين قريبين من بعض، فأي واحد فيهم يوصف المجموعة.':`المتوسط بيقول إن الواحد فيهم بياخد ${mean.toFixed(1)} ألف، وخمسة من ستة بياخدوا أقل من كده. هنا تستعمل الوسيط.`};
+  up();$('sx').oninput=up;return up};
+
+F.sql=el=>{
+  const code=`SELECT branch, SUM(qty * price) AS total\nFROM sales\nWHERE item = 'Coffee'\nGROUP BY branch\nHAVING SUM(qty * price) >= 100\nORDER BY total DESC;`;
+  const cof=r=>r[3]==='Coffee',g=[['Maadi',200],['Dokki',80],['Tanta',160]],ST=[
+    ['FROM',1,'بيجيب الجدول كله: 8 صفوف.',()=>grid(COLS,SALES)],
+    ['WHERE',2,'بيشيل أي صف مش قهوة. فضل 4 صفوف.',()=>grid(COLS,SALES,{off:r=>!cof(r),hi:(r,i,j)=>j===3&&cof(r)})],
+    ['GROUP BY',3,'بيلم صفوف كل فرع في صف واحد.',()=>grid(['branch','SUM(qty * price)'],g)],
+    ['HAVING',4,'بيشيل المجموعات اللي أقل من 100. الدقي خرج.',()=>grid(['branch','SUM(qty * price)'],g,{off:r=>r[1]<100,hi:(r,i,j)=>j===1&&r[1]>=100})],
+    ['SELECT',0,'دلوقتي بس بيختار الأعمدة ويسمّيها. عشان كده total مش معروفة جوه WHERE.',()=>grid(['branch','total'],g.filter(r=>r[1]>=100))],
+    ['ORDER BY',5,'آخر حاجة: الترتيب من الكبير للصغير.',()=>grid(['branch','total'],[['Maadi',200],['Tanta',160]],{hi:(r,i,j)=>j===1})]];
+  el.innerHTML=`<h3>بيتكتب بترتيب، وبيتنفّذ بترتيب تاني</h3><p class="note">دوس على الخطوات بترتيب التنفيذ.</p><div dir="ltr">${btns('qx','خطوات التنفيذ',ST.map(s=>s[0]),1)}</div><div id="qo" style="display:grid;gap:14px"></div>`;
+  const up=i=>$('qo').innerHTML=vs('top_branches.sql',code,[ST[i][1]])+`<p role="status">${ST[i][2]}</p>`+ST[i][3]();
+  up(1);press('qx',up)};
+
+F.python=el=>{
+  const code=`totals = {}\nfor branch, qty, price in sales:\n    totals[branch] = totals.get(branch, 0) + qty * price\nprint(totals)`;
+  el.innerHTML=`<h3>اللوب بيعد مكانك</h3><p class="note">حرّك المؤشر: كل خطوة صف واحد من الجدول.</p>${rng('pi','الصف',0,8,1,3)}<div id="po" style="display:grid;gap:14px"></div>`;
+  const up=()=>{const n=+$('pi').value,d={};SALES.slice(0,n).forEach(r=>d[r[2]]=(d[r[2]]||0)+amt(r));const r=SALES[n-1],w=$('po').clientWidth||300,L=62;$('piv').textContent=n?`${n} من 8`:'لسه ما بدأش';
+    $('po').innerHTML=vs('totals.py',code,n===0?[0]:n===8?[1,2,3]:[1,2])+`<p role="status">${n?`<bdi dir="ltr">${r[2]}: ${r[4]} × ${r[5]} = ${amt(r)}</bdi>، اتجمعت على اللي قبلها.`:'القاموس فاضي، ومستني أول صف.'}</p>`+svg(w,96,'مجموع كل فرع لحد الخطوة دي',BR.map((b,i)=>T(0,i*32+20,b,'start')+bar(L,i*32+5,(w-L-46)*(d[b]||0)/260,20,r&&r[2]===b?'var(--red)':'var(--blue)')+T(L+(w-L-46)*(d[b]||0)/260+7,i*32+20,b in d?d[b]:'مش موجود لسه','start',b in d?'':'m')).join(''))};
+  up();$('pi').oninput=up;return up};
+
+F.pandas=el=>{
+  const code=`df["branch"] = df["branch"].str.strip().str.title()\ndf["price"] = df["price"].str.replace(" EGP", "").astype(int)\ndf = df.drop_duplicates()\ndf["qty"] = df["qty"].fillna(df["qty"].median())`;
+  const S=[
+    ['الملف زي ما وصل',[['Maadi',3,'40'],['maadi ',2,'40 EGP'],['Dokki',2,'20'],['Dokki',2,'20'],['Tanta',null,'20'],['Tanta',4,'40 EGP']],(r,i,j)=>[1,1.2,5.2,4.1,3,3.2,3.1].includes(i+j/10),'اسم مكتوب بطريقتين، وسعر جواه كلام، وصف متكرر، وكمية ناقصة.'],
+    ['1 الأسماء',[['Maadi',3,'40'],['Maadi',2,'40 EGP'],['Dokki',2,'20'],['Dokki',2,'20'],['Tanta',null,'20'],['Tanta',4,'40 EGP']],(r,i,j)=>i===1&&!j,'المسافة الزيادة راحت، والاسم اتوحّد. من غير الخطوة دي المعادي كانت هتطلع فرعين.'],
+    ['2 السعر',[['Maadi',3,40],['Maadi',2,40],['Dokki',2,20],['Dokki',2,20],['Tanta',null,20],['Tanta',4,40]],(r,i,j)=>j===2,'السعر بقى رقم، فتقدر تضربه وتجمعه.'],
+    ['3 المكرر',[['Maadi',3,40],['Maadi',2,40],['Dokki',2,20],['Tanta',null,20],['Tanta',4,40]],(r,i)=>i===2,'صف الدقي المتكرر اتشال. اتأكد الأول إنه مكرر بجد، مش طلبين شبه بعض.'],
+    ['4 الناقص',[['Maadi',3,40],['Maadi',2,40],['Dokki',2,20],['Tanta',2.5,20],['Tanta',4,40]],(r,i,j)=>i===3&&j===1,'الناقص اتملى بالوسيط 2.5. وده قرار منك، فاكتبه في التقرير.']];
+  el.innerHTML=`<h3>الملف المتبهدل بينضف سطر سطر</h3>${btns('dx','خطوات التنضيف',S.map(s=>s[0]),0)}<div id="do" style="display:grid;gap:14px"></div>`;
+  const up=i=>$('do').innerHTML=vs('clean.py',code,i?[i-1]:[])+grid(['branch','qty','price'],S[i][1],{hi:S[i][2]})+`<p role="status">${S[i][3]}</p>`;
+  up(0);press('dx',up)};
+
+F.viz=el=>{
+  el.innerHTML=`<h3>نفس الأرقام، وقصتين عكس بعض</h3><p class="note">رجّع بداية المحور لصفر واتفرج على الكدبة وهي بتختفي.</p>${rng('vb','المحور بيبدأ من',0,220,10,200)}<div id="vo"></div><p id="vt" role="status"></p>`;
+  const up=()=>{const b=+$('vb').value,w=$('vo').clientWidth||300,H=250,y0=H-28,t=34,V=[['Dokki',225],['Maadi',235],['Tanta',260]],Y=v=>(y0-t)*(v-b)/(260-b),cw=Math.min(92,(w-30)/4),gap=(w-3*cw)/4;$('vbv').textContent=b;
+    $('vo').innerHTML=svg(w,H,'مبيعات كل فرع بالجنيه',V.map((r,i)=>{const x=gap+i*(cw+gap);return col(x,y0,cw,Y(r[1]),i===2?'var(--red)':'var(--blue)')+T(x+cw/2,y0-Y(r[1])-8,r[1],'middle','',16)+T(x+cw/2,H-8,AR[r[0]])}).join('')+`<line x1="0" x2="${w}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1"/>`);
+    const eye=(260-b)/(225-b);$('vt').innerHTML=`طنطا أعلى من الدقي بـ<b>${pct(260/225-1)}</b> بس. ${b?`العين شايفة عمود طنطا قد الدقي <b>${eye.toFixed(1)} مرة</b>.`:'والعين شايفة الفرق ده بالظبط، لأن المحور بيبدأ من صفر.'}`};
+  up();$('vb').oninput=up;return up};
+
+F.powerbi=el=>{
+  const o=a=>[['','من غير فلتر'],...a.map(x=>[x,x])];
+  const dax=`Total = SUMX(Sales, Sales[qty] * Sales[price])\nAll Branches = CALCULATE([Total], REMOVEFILTERS(Branch))\nShare = DIVIDE([Total], [All Branches])`;
+  el.innerHTML=`<h3>الفلتر بيمشي من البُعد لجدول المبيعات</h3><div class="ctl">${sel('bb','فلتر Branch',o(BR),'Maadi')}${sel('bi','فلتر Item',o(IT),'')}</div><div id="bo" style="display:grid;gap:14px"></div>`;
+  const up=()=>{const b=$('bb').value,i=$('bi').value,w=$('bo').clientWidth||300,ok=r=>(!b||r[2]===b)&&(!i||r[3]===i),tot=sum(SALES.filter(ok),amt),all=sum(SALES.filter(r=>!i||r[3]===i),amt),bw=Math.min(150,(w-24)/3),H=214,cx=[bw/2,w/2,w-bw/2],on=[b,'',i],nm=['Branch','Date','Item'],sub=[b||'3 فروع','4 أيام',i||'3 أصناف'];
+    $('bo').innerHTML=svg(w,H,'نموذج النجمة: جدول المبيعات في النص والأبعاد حواليه',nm.map((n,k)=>{const c=on[k]?'var(--red)':'var(--mut)',x2=w/2+(k-1)*Math.min(70,w/7);return `<path d="M${cx[k]} 62C${cx[k]} 104 ${x2} 92 ${x2} 138" fill="none" stroke="${c}" stroke-width="${on[k]?4:1.5}"/><path d="M${x2-6} 131l6 9 6-9" fill="none" stroke="${c}" stroke-width="${on[k]?4:1.5}"/><rect x="${cx[k]-bw/2+1}" y="4" width="${bw-2}" height="58" rx="4" fill="var(--paper)" stroke="${c}" stroke-width="${on[k]?3:1.5}"/>${T(cx[k],28,n,'middle','',16)}${T(cx[k],50,sub[k],'middle','m',13)}`}).join('')+`<rect x="${w/2-Math.min(w/2-2,150)}" y="142" width="${Math.min(w-4,300)}" height="66" rx="4" fill="var(--blue)"/><text x="${w/2}" y="170" text-anchor="middle" font-size="18" style="fill:light-dark(#fff,#071423);font-weight:700">Sales</text><text x="${w/2}" y="194" text-anchor="middle" direction="rtl" font-size="14" style="fill:light-dark(#fff,#071423)">${SALES.filter(ok).length} صفوف من 8 عدّوا من الفلتر</text>`)+vs('measures.dax',dax)+grid(['Total','All Branches','Share'],[[tot,all,all?pct(tot/all,1):'']],{hi:(r,q,j)=>j===2})+`<p role="status">${b?`CALCULATE شالت فلتر الفرع بس، فـ<bdi>All Branches</bdi> فضلت ${N(all)}، ونصيب ${AR[b]} ${pct(tot/all,1)}.`:'اختار فرع، وشوف الرقمين بيبعدوا عن بعض إزاي.'}</p>`};
+  up();$('bb').onchange=$('bi').onchange=up;return up};
+
+F.tableau=el=>{
+  el.innerHTML=`<h3>FIXED بيثبّت الحساب مهما قسّمت</h3><p class="note">زوّد تفصيل في الصفوف وراقب العمودين.</p>${btns('lv','تفصيل الصفوف',['branch','branch + item'],1)}<div id="lo" style="display:grid;gap:14px"></div>`;
+  const up=i=>{const rows=[];for(const b of BR){const bt=sum(SALES.filter(r=>r[2]===b),amt);if(!i)rows.push([b,bt,bt]);else for(const t of IT){const s=sum(SALES.filter(r=>r[2]===b&&r[3]===t),amt);if(s)rows.push([b,t,s,bt])}}
+    const w=$('lo').clientWidth||300,L=i?128:62,rh=30,H=rows.length*rh+6,X=v=>(w-L-46)*v/260;
+    $('lo').innerHTML=`<div class="shelf" dir="ltr"><span>Columns</span><div><span class="pill gr">SUM(total)</span></div><span>Rows</span><div><span class="pill">branch</span>${i?'<span class="pill">item</span>':''}</div></div><code dir="ltr" style="font-size:14px">{ FIXED [branch] : SUM([qty] * [price]) }</code>`+svg(w,H,'المبيعات مقارنة بإجمالي الفرع',rows.map((r,k)=>{const s=r[r.length-2],f=r[r.length-1],y=k*rh;return T(0,y+20,i?`${r[0]}, ${r[1]}`:r[0],'start')+`<rect x="${L}" y="${y+5}" width="${X(f)}" height="20" fill="none" stroke="var(--mut)" stroke-width="1.5"/>`+bar(L,y+5,X(s),20,'var(--blue)')+T(L+X(f)+7,y+20,pct(s/f),'start')}).join(''))+`<p role="status">الأزرق هو SUM والإطار هو FIXED. ${i?'لما قسّمت الفرع أصناف، الأزرق صغر والإطار فضل إجمالي الفرع كله. وده بيطلّع نسبة كل صنف من فرعه.':'طول ما الصفوف فروع بس، الاتنين متساويين.'}</p>`};
+  up(1);press('lv',up);return()=>up(+$('lv').querySelector('[aria-pressed=true]').dataset.i)};
+
+// two-proportion z-test; erfc from Numerical Recipes (fractional error below 1.2e-7)
+const erfc=x=>{const z=Math.abs(x),t=1/(1+z/2),r=t*Math.exp(-(z**2)-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r};
+F.business=el=>{
+  el.innerHTML=`<h3>زرار B أحسن بجد، ولا صدفة؟</h3><div class="ctl">${rng('an','زوار كل نسخة',500,20000,500,5000)}${rng('aa','نسبة الشراء في A',1,15,.5,5)}${rng('ab','نسبة الشراء في B',1,15,.5,6)}</div><div id="ao"></div><p id="at" role="status"></p>`;
+  const up=()=>{const n=+$('an').value,a=+$('aa').value/100,b=+$('ab').value/100,w=$('ao').clientWidth||300,p=(a+b)/2,se=Math.sqrt(2*p*(1-p)/n),z=(b-a)/se,pv=erfc(Math.abs(z)/Math.SQRT2),sa=Math.sqrt(a*(1-a)/n),sb=Math.sqrt(b*(1-b)/n),lo=Math.max(0,Math.min(a-4*sa,b-4*sb)),hi=Math.max(a+4*sa,b+4*sb),H=210,y0=H-28,X=v=>8+(w-16)*(v-lo)/(hi-lo),pk=1/Math.min(sa,sb);
+    $('anv').textContent=N(n);$('aav').textContent=pct(a,1);$('abv').textContent=pct(b,1);
+    const cv=(m,s)=>{let d=`M${X(lo)} ${y0}`;for(let i=0;i<=120;i++){const v=lo+(hi-lo)*i/120;d+=`L${X(v).toFixed(1)} ${(y0-(y0-44)*Math.exp(-(((v-m)/s)**2)/2)/s/pk).toFixed(1)}`}return d+`L${X(hi)} ${y0}Z`};
+    const near=Math.abs(X(a)-X(b))<64,ya=y0-(y0-44)/sa/pk-8,yb=y0-(y0-44)/sb/pk-8-(near?20:0),tick=[0,.25,.5,.75,1].map(k=>lo+(hi-lo)*k);
+    $('ao').innerHTML=svg(w,H,'توزيع نسبة الشراء المتوقعة لكل نسخة',`<path d="${cv(a,sa)}" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)" stroke-width="2"/><path d="${cv(b,sb)}" fill="var(--red)" fill-opacity=".35" stroke="var(--red)" stroke-width="2"/><line x1="0" x2="${w}" y1="${y0}" y2="${y0}" stroke="var(--ink)"/>${T(Math.max(30,Math.min(w-30,X(a))),ya,'A '+pct(a,1),'middle','',15)}${T(Math.max(30,Math.min(w-30,X(b))),yb,'B '+pct(b,1),'middle','',15)}${tick.map((v,i)=>T(X(v),H-8,pct(v,1),i?i===4?'end':'middle':'start','m',13)).join('')}`);
+    $('at').innerHTML=`<b class="big">p = ${pv<.0001?'أقل من 0.0001':pv.toFixed(pv<.001?4:3)}</b><br>`+(a===b?'النسبتين زي بعض، فمفيش فرق تختبره.':pv<.05?`فرق بالحجم ده صعب ييجي بالصدفة. B ${b>a?'أعلى':'أقل'} من A بـ${pct(Math.abs(b/a-1))}.`:'الفرق ده ممكن ييجي بالصدفة. كبّر عدد الزوار قبل ما تقرر.')};
+  up();for(const i of['an','aa','ab'])$(i).oninput=up;return up};
+
+F.advanced=el=>{
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,nz=Array.from({length:48},()=>rnd()+rnd()+rnd()-1.5),SH=[-8,-10,-4,0,3,6,10,8,2,-1,-4,-2];
+  el.innerHTML=`<h3>المبيعات = اتجاه + موسم + ضوضاء</h3><div class="ctl">${rng('ms','قوة الموسم',0,3,.25,1.5)}${rng('mn','قوة الضوضاء',0,12,1,4)}</div><div id="mo"></div><p class="note">أرقام متولّدة للشرح: 48 شهر، وبعدهم توقع سنة بالخط المتقطع. زوّد الضوضاء وشوف التوقع بيفقد ثقته إزاي.</p>`;
+  const up=()=>{const S=+$('ms').value,Z=+$('mn').value,w=$('mo').clientWidth||300,y=nz.map((z,i)=>60+i*.9+S*SH[i%12]+Z*z);$('msv').textContent=S;$('mnv').textContent=Z;
+    const tr=y.map((_,i)=>i<6||i>41?null:(y[i-6]/2+y[i+6]/2+sum(y.slice(i-5,i+6)))/12),raw=Array.from({length:12},(_,m)=>{const a=y.map((v,i)=>tr[i]===null||i%12!==m?null:v-tr[i]).filter(v=>v!==null);return sum(a)/a.length}),mu=sum(raw)/12,se=raw.map(v=>v-mu),res=y.map((v,i)=>tr[i]===null?null:v-tr[i]-se[i%12]);
+    const k=tr.map((v,i)=>[i,v]).filter(p=>p[1]!==null),mx=sum(k,p=>p[0])/k.length,my=sum(k,p=>p[1])/k.length,sl=sum(k,p=>(p[0]-mx)*(p[1]-my))/sum(k,p=>(p[0]-mx)**2),fc=Array.from({length:12},(_,j)=>my+sl*(48+j-mx)+se[j]),r=res.filter(v=>v!==null),sd=Math.sqrt(sum(r,v=>v**2)/r.length);
+    const L=54,X=i=>L+(w-L-6)*i/59,pn=(t,a,top,h,lo,hi,c,o=0)=>{const Y=v=>top+h-(h-6)*(v-lo)/(hi-lo||1);let d='',m=1;a.forEach((v,i)=>{if(v===null){m=1;return}d+=(m?'M':'L')+X(i+o).toFixed(1)+' '+Y(v).toFixed(1);m=0});return[`<line x1="${L}" x2="${w}" y1="${top+h}" y2="${top+h}" stroke="var(--rule)"/>${T(0,top+h/2+5,t,'start')}<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`,Y]};
+    const b=[...y,...fc.map(v=>v+2*sd),...fc.map(v=>v-2*sd)],lo=Math.min(...b),hi=Math.max(...b),[main,Y]=pn('المبيعات',y,4,120,lo,hi,'var(--blue)'),amp=Math.max(4,...se.map(Math.abs),...r.map(Math.abs));
+    const band='M'+fc.map((v,j)=>X(48+j)+' '+Y(v+2*sd)).join('L')+'L'+fc.map((v,j)=>X(48+j)+' '+Y(v-2*sd)).reverse().join('L')+'Z';
+    $('mo').innerHTML=svg(w,352,'تفكيك السلسلة الزمنية لاتجاه وموسم وباقي',`${sd>.05?`<path d="${band}" fill="var(--red)" fill-opacity=".2"/>`:''}${main}<path d="M${X(47)} ${Y(y[47])}L${fc.map((v,j)=>X(48+j)+' '+Y(v)).join('L')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="5 4"/>${pn('الاتجاه',tr,140,52,60,108,'var(--ink)')[0]}${pn('الموسم',y.map((_,i)=>se[i%12]),206,52,-amp,amp,'var(--blue)')[0]}${pn('الباقي',res,272,52,-amp,amp,'var(--mut)')[0]}${[0,1,2,3].map(q=>T(X(q*12+6),346,'سنة '+(q+1),'middle','m',13)).join('')}${T(X(53.5),346,'التوقع','middle','',13)}`)};
+  up();$('ms').oninput=$('mn').oninput=up;return up};
+
+F.career=el=>{
+  const RM=`# اسم المشروع\n\n## السؤال\nجملة واحدة: مين محتاج الإجابة، وهيعمل بيها إيه.\n\n## النتيجة\nأهم رقم، وأهم توصية. قبل أي تفاصيل.\n\n![الداشبورد](report/dashboard.png)\n\n## الداتا\nجت منين، وكام صف، وأهم مشكلة لقيتها فيها.\n\n## إزاي اتعمل\n1. تنضيف: notebooks/02_clean_explore.ipynb\n2. أسئلة SQL: sql/01_questions.sql\n3. داشبورد: report/dashboard.pbix\n\n## اللي ما قدرتش أجاوبه\nوالداتا اللي محتاجها عشان أجاوبه.`;
+  const TR=[['sales-dashboard/','اسم الريبو بيقول المشروع عن إيه، من غير كلمة project1.'],['├─ README.md',''],['├─ data/raw/','الملف زي ما نزل، وعمرك ما تعدّل فيه. لو كبير، حط لينك المصدر بس.'],['├─ data/clean/','الناتج بعد التنضيف. لازم يتولّد من الكود، مش بإيدك.'],['├─ sql/01_questions.sql','كل استعلام فوقه تعليق فيه السؤال بالعربي أو الإنجليزي.'],['├─ notebooks/02_clean_explore.ipynb','كل خلية فوقها جملة: عملت إيه وليه. شغّله من الأول للآخر قبل ما ترفعه.'],['├─ report/dashboard.pbix','ملف Power BI نفسه، للي عايز يفتحه.'],['└─ report/dashboard.png','صورة الداشبورد. دي أول حاجة هتتشاف، فحطها في أول الـREADME.']];
+  el.innerHTML=`<h3>شكل المشروع اللي يتبعت في CV</h3><p class="note">دوس على أي ملف.</p><div class="tree" id="rt" dir="ltr">${TR.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===1}">${t[0]}</button>`).join('')}</div><div id="ro"></div>`;
+  const up=i=>{$('ro').innerHTML=i===1?`<pre class="g" style="padding:12px;margin:0;white-space:pre-wrap;font:14px/1.7 Vazirmatn,sans-serif;border:1px solid var(--rule)">${E(RM)}</pre><button type="button" id="rc" style="margin-top:12px">انسخ القالب</button>`:`<p role="status">${TR[i][1]}</p>`;
+    if(i===1)$('rc').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(RM);b.textContent='اتنسخ'}catch{b.textContent='النسخ ما اشتغلش، حدّده بإيدك'}}};
+  up(1);press('rt',up)};
+// ---------- state ----------
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const ST=D.stages,byId=Object.fromEntries(ST.map(s=>[s.id,s])),YT='https://www.youtube.com/';
+const S={st:'think',q:0,tool:0,md:'p',s:'',lg:'',tp:'',pg:0,cp:'',cs:'',ca:false,all:false},PER=24;
+let done=store.get('rose-done'),saved=store.get('rose-saved'),plan={h:2,d:5,p:true,s:false,...store.get('rose-plan')},vid=null,lib=[],les=[],hits=[],db=null;
+const vs_=s=>s.main.flatMap(m=>m.v),isDone=(s,v)=>(done[s.id]||[]).includes(v);
+const hrs=s=>sum(vs_(s),v=>v[1])/3600,dh=s=>sum(vs_(s).filter(v=>isDone(s,v[0])),v=>v[1])/3600,dn=s=>vs_(s).filter(v=>isDone(s,v[0])).length;
+const H=x=>x>=10?Math.round(x):+x.toFixed(1),mins=t=>t<60?'أقل من دقيقة':t>=5400?H(t/3600)+' ساعة':Math.round(t/60)+' د';
+const cntL=n=>n===1?'درس واحد':n===2?'درسين':n<=10?n+' دروس':N(n)+' درس',cntH=x=>{const h=H(x);return h===1?'ساعة':h===2?'ساعتين':h>2&&h<=10&&Number.isInteger(h)?h+' ساعات':h+' ساعة'};
+const queue=a=>YT+'watch_videos?video_ids='+a.slice(0,50).join(',');
+const note=ok=>$('sv').textContent=ok?'تقدمك والحاجات اللي حفظتها متخزنين مع الصفحة، وهتلاقيهم على أي جهاز.':'تقدمك محفوظ على الجهاز ده بس.';
+const busy={},again={};
+const push=id=>{if(!db)return;if(busy[id]){again[id]=1;return}busy[id]=1;db.doc('progress/'+id).set({v:done[id]||[]}).then(()=>{busy[id]=0;if(again[id]){again[id]=0;push(id)}}).catch(()=>{busy[id]=0;db=null;note(0)})};
+const keep=(k,on)=>{if(on)saved[k]=1;else delete saved[k];store.set('rose-saved',saved);if(!db)return;const d=db.doc('saved/'+k);(on?d.set({v:1}):d.delete()).catch(()=>{db=null;note(0)})};
+
+// ---------- the rose ----------
+const MX=Math.max(...ST.map(hrs)),rad=h=>Math.sqrt(h/MX);
+const sector=(r,a,b)=>{const p=t=>[(r*Math.sin(t)).toFixed(2),(-r*Math.cos(t)).toFixed(2)];return `M0 0L${p(a)}A${r} ${r} 0 0 1 ${p(b)}Z`},SL=Math.PI/6;
+let grown=calm;
+function rose(){
+  const v=$('rose'),w=v.clientWidth;if(!w)return;
+  const wide=w>560,R=Math.min(290,w/2-(wide?88:58)),h=2*R+(wide?112:88),cx=w/2,cy=h/2;
+  v.setAttribute('viewBox',`${-cx} ${-cy} ${w} ${h}`);v.style.height=h+'px';
+  const rings=[5,10,15].map(t=>`<circle class="ring" r="${(R*rad(t)).toFixed(1)}"/>${T(Math.sin(SL/2)*R*rad(t),-Math.cos(SL/2)*R*rad(t)+5,wide?t+(t===15?' ساعة':' ساعات'):t,'middle','rl',13)}`).join('');
+  v.innerHTML=rings+ST.map((s,i)=>{const a=i*SL,m=a+SL/2,d=dh(s),lr=R+(wide?34:26),x=Math.sin(m)*(lr+(wide?22:12)*Math.abs(Math.sin(m))),y=-Math.cos(m)*lr;
+    return `<a href="#${s.id}" data-i="${i}" class="${s.id===S.st?'on':''}${grown?'':' hole'}" aria-label="${E(s.name)}: ${H(hrs(s))} ساعة، خلصت ${dn(s)} من ${vs_(s).length} درس"><path class="hit" d="${sector(R+(wide?70:50),a,a+SL)}"/><path class="pt" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(hrs(s)).toFixed(4)})"/><path class="pr" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(d).toFixed(4)})"/><text class="nm" x="${x.toFixed(1)}" y="${(y+1).toFixed(1)}">${E(s.short)}</text><text class="hr" x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}">${E(H(hrs(s))+' ساعة')}</text></a>`}).join('')+(c=>`<path class="ol" d="${sector(R,c*SL,c*SL+SL)}" transform="scale(${rad(hrs(ST[c])).toFixed(4)})"/>`)(ST.findIndex(s=>s.id===S.st));
+  $('mini').innerHTML=ST.map((s,i)=>`<path d="${sector(48,i*SL,i*SL+SL)}" transform="scale(${rad(hrs(s)).toFixed(3)})" fill="var(--pink)"/><path d="${sector(48,i*SL,i*SL+SL)}" transform="scale(${rad(dh(s)).toFixed(3)})" fill="var(--red)"/>`).join('');
+  if(!grown){grown=true;requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll('.hole').forEach((a,i)=>setTimeout(()=>a.classList.remove('hole'),i*45))))}
+}
+const tell=i=>{const s=ST[i];$('hint').textContent=`${s.name}: ${cntH(hrs(s))}، خلصت ${dn(s)} من ${cntL(vs_(s).length)}`};
+$('rose').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)tell(a.dataset.i)});$('rose').addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)tell(a.dataset.i)});
+const title=id=>vid&&vid.t[id]?vid.t[id][1]:'',grp=id=>vid&&vid.t[id]&&vid.t[id][3]||'';
+const grouped=(a,g,f)=>a.map((v,i)=>(g(v)&&(!i||g(a[i-1])!==g(v))?`<li class="gh" dir="auto">${E(g(v))}</li>`:'')+f(v)).join('');
+function head(){
+  let n=null;for(const s of ST){for(const m of s.main){const v=m.v.find(v=>!isDone(s,v[0]));if(v){n=[s,m,v];break}}if(n)break}
+  const all=sum(ST,s=>vs_(s).length),d=sum(ST,dn),b=$('next');
+  if(n){b.href=`${YT}watch?v=${n[2][0]}&list=${n[1].p}`;b.innerHTML=`${d?'كمّل من هنا':'ابدأ من هنا'}<small>${E(n[0].name)}: ${E(title(n[2][0])||n[1].t)}، ${mins(n[2][1])}</small>`}else{b.href='#career';b.removeAttribute('target');b.textContent='وردتك كملت. ابدأ اشرحها.'}
+  $('score').innerHTML=!d?`قدامك ${cntL(all)}، يعني ${cntH(sum(ST,hrs))}.`:`<b>${N(d)}</b> من ${cntL(all)}، و<b>${H(sum(ST,dh))}</b> من ${cntH(sum(ST,hrs))}`;
+}
+
+// ---------- the open stage ----------
+let refit=null;
+const lesson=(s,m,v)=>`<li class="${isDone(s,v[0])?'ok':''}"><label class="tick"><input type="checkbox" data-v="${v[0]}"${isDone(s,v[0])?' checked':''}><span class="vh">خلصت: ${E(title(v[0]))}</span></label><a href="${YT}watch?v=${v[0]}&amp;list=${m.p}" target="_blank" rel="noopener" dir="auto">${E(title(v[0])||'درس من '+m.t)}</a><time>${mins(v[1])}</time></li>`;
+const tabs=()=>$('tabs').innerHTML=ST.map(s=>`<a href="#${s.id}"${s.id===S.st?' aria-current="true"':''} style="--p:${(100*dn(s)/vs_(s).length).toFixed(1)}%">${E(s.short)}</a>`).join('');
+const cb=(s,m)=>{const d=m.v.filter(v=>isDone(s,v[0])).length;return `<b>${d}</b> من ${m.v.length}<i style="--p:${100*d/m.v.length}%"></i>`};
+function stage(){
+  const s=byId[S.st],i=ST.indexOf(s),open=s.main.findIndex(m=>m.v.some(v=>!isDone(s,v[0]))),paid=D.out.filter(o=>o[8].split(' ').includes(s.id)).length;
+  tabs();
+  $('sbody').innerHTML=`<div class="top"><div><h2>${E(s.name)}</h2><p class="lead">${E(s.goal)}</p><ul class="can" aria-label="هتطلع منها بإيه">${s.can.map(c=>`<li>${E(c)}</li>`).join('')}</ul><div class="row"><a class="btn go" id="play" target="_blank" rel="noopener">شغّل اللي عليه الدور</a><button type="button" data-lib="${s.tp.join(' ')}">كل مصادرها من المكتبة</button>${paid?`<button type="button" data-cert="${s.id}">شهادات ليها (${paid})</button>`:''}</div></div><div class="fig" id="fig"></div></div>
+  <div class="pics" id="mainc">${s.main.map((m,j)=>`<details data-m="${j}"${j===Math.max(0,open)?' open':''}><summary><span><span class="hand">${E(m.t)}</span><small><bdi>${E(m.by)}</bdi>، ${cntL(m.v.length)}، ${cntH(sum(m.v,v=>v[1])/3600)}${m.lg==='ar'?'':'، '+D.langs[m.lg]}</small></span><span class="cnt" id="c${j}">${cb(s,m)}</span></summary>${m.note?`<p class="mut" style="padding-bottom:12px">${E(m.note)}</p>`:''}<div class="row act"><button type="button" data-all="${j}">علّم الكل إنه خلص</button><a class="btn" href="${YT}playlist?list=${m.p}" target="_blank" rel="noopener">البلاي ليست على يوتيوب</a></div><ul class="les">${grouped(m.v,v=>grp(v[0]),v=>lesson(s,m,v))}</ul></details>`).join('')}</div>`;
+  refit=F[s.id]($('fig'))||null;playBtn();
+  const pr=D.prac[s.id]||[];
+  $('trio').innerHTML=`<div><h3>طبّق</h3><p>${E(s.project)}</p>${pr.length?`<ul style="margin-top:12px">${pr.map(p=>`<li><a href="${E(p[1])}" target="_blank" rel="noopener"><bdi>${E(p[0])}</bdi></a> ${E(p[2])}</li>`).join('')}</ul>`:''}</div><div><h3>خلصت المرحلة لما</h3><ul>${s.done.map(d=>`<li>${E(d)}</li>`).join('')}</ul></div><div><h3>اشرحها انت</h3><p>${E(s.teach)}</p></div>`;
+  alts();
+  const a=ST[i-1],b=ST[i+1];$('pn').innerHTML=(a?`<a class="btn" href="#${a.id}">اللي قبلها: ${E(a.short)}</a>`:'<span></span>')+(b?`<a class="btn go" href="#${b.id}">اللي بعدها: ${E(b.short)}</a>`:'<a class="btn go" href="#top">ارجع للوردة</a>');
+}
+const playBtn=()=>{const s=byId[S.st],a=vs_(s).map(v=>v[0]),l=a.filter(v=>!isDone(s,v)),b=$('play');b.href=queue(l.length?l:a);b.textContent=l.length?`شغّل اللي عليه الدور${l.length>50?' (أول 50)':''}`:'شغّل المرحلة من الأول'};
+function alts(){
+  const s=byId[S.st],box=$('alts');if(!vid){box.innerHTML='<p>بيحمّل…</p>';return}
+  const g=[['بالعربي',s.alt.filter(p=>vid.p[p][3]==='ar')],['بلغات تانية',s.alt.filter(p=>vid.p[p][3]!=='ar')]];
+  box.innerHTML=g.filter(x=>x[1].length).map(([t,a])=>`<div><h3>${t}</h3>${a.map(p=>{const x=vid.p[p];return `<details data-p="${p}"><summary><span><b dir="auto">${E(x[1])}</b><small><bdi>${E(x[2])}</bdi>، ${cntL(x[4])}${x[4]>x[5].length?'':'، '+cntH(sum(x[5],v=>v[2])/3600)}${x[3]==='ar'||x[3]==='en'?'':'، '+D.langs[x[3]]}</small></span><span></span></summary></details>`}).join('')}</div>`).join('');
+}
+$('alts').addEventListener('toggle',e=>{const d=e.target;if(!d.open||d.children.length>1)return;const x=vid.p[d.dataset.p];d.insertAdjacentHTML('beforeend',`<div class="row act"><a class="btn" href="${YT}playlist?list=${x[0]}" target="_blank" rel="noopener">البلاي ليست على يوتيوب</a></div><ul class="les pl">${grouped(x[5],v=>v[3],v=>`<li><a href="${YT}watch?v=${v[0]}&amp;list=${x[0]}" target="_blank" rel="noopener" dir="auto">${E(v[1])}</a><time>${mins(v[2])}</time></li>`)}</ul>`)},true);
+const changed=id=>{store.set('rose-done',done);push(id);rose();head();tabs();planner();playBtn()};
+$('sbody').addEventListener('change',e=>{const v=e.target.dataset.v;if(!v)return;const s=byId[S.st],a=new Set(done[s.id]||[]);e.target.checked?a.add(v):a.delete(v);done[s.id]=[...a];e.target.closest('li').classList.toggle('ok',e.target.checked);s.main.forEach((m,j)=>$('c'+j).innerHTML=cb(s,m));changed(s.id)});
+$('sbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=byId[S.st];
+  if(b.dataset.all){const m=s.main[b.dataset.all],a=new Set(done[s.id]||[]),on=m.v.some(v=>!a.has(v[0]));m.v.forEach(v=>on?a.add(v[0]):a.delete(v[0]));done[s.id]=[...a];const d=b.closest('details');d.querySelectorAll('input[data-v]').forEach(i=>{i.checked=on;i.closest('li').classList.toggle('ok',on)});$('c'+b.dataset.all).innerHTML=cb(s,m);b.textContent=on?'رجّعه زي ما كان':'علّم الكل إنه خلص';changed(s.id)}
+  if(b.dataset.lib){Object.assign(S,{md:'p',s:'',lg:'',tp:b.dataset.lib,pg:0});libSync();find();$('library').scrollIntoView()}
+  if(b.dataset.cert){Object.assign(S,{cp:'',cs:b.dataset.cert,ca:false});certs();$('certs').scrollIntoView()}});
+
+// ---------- one question, six tools ----------
+const QS=[['مبيعات كل فرع، من الأعلى للأقل',{
+  Excel:'// Microsoft 365\n=GROUPBY(B2:B9, F2:F9, SUM, 0, 0, -2)\n\n// Any version, one branch per cell\n=SUMIFS(F2:F9, B2:B9, "Tanta")',
+  SQL:'SELECT branch, SUM(qty * price) AS total\nFROM sales\nGROUP BY branch\nORDER BY total DESC;',
+  pandas:'(sales\n    .assign(total=sales.qty * sales.price)\n    .groupby("branch")["total"]\n    .sum()\n    .sort_values(ascending=False))',
+  R:'sales |>\n  group_by(branch) |>\n  summarise(total = sum(qty * price)) |>\n  arrange(desc(total))',
+  DAX:'EVALUATE\nSUMMARIZECOLUMNS(\n    sales[branch],\n    "Total", SUMX(sales, sales[qty] * sales[price])\n)\nORDER BY [Total] DESC',
+  Tableau:'Rows:     [branch]\nColumns:  SUM([qty] * [price])\nSort:     [branch] descending by SUM([qty] * [price])'}],
+ ['كام طلب قهوة بـ100 جنيه أو أكتر؟',{
+  Excel:'=SUMPRODUCT((C2:C9="Coffee") * (D2:D9*E2:E9 >= 100))',
+  SQL:"SELECT COUNT(*) AS orders\nFROM sales\nWHERE item = 'Coffee'\n  AND qty * price >= 100;",
+  pandas:'len(sales.query("item == \'Coffee\' and qty * price >= 100"))',
+  R:'sales |>\n  filter(item == "Coffee", qty * price >= 100) |>\n  nrow()',
+  DAX:'Big Coffee Orders =\nCOUNTROWS(\n    FILTER(\n        sales,\n        sales[item] = "Coffee"\n            && sales[qty] * sales[price] >= 100\n    )\n)',
+  Tableau:'SUM(\n  IF [item] = "Coffee" AND [qty] * [price] >= 100\n  THEN 1 ELSE 0 END\n)'}],
+ ['الإجمالي المتجمّع يوم ورا يوم',{
+  Excel:'// H2 holds the day, then fill down\n=SUMPRODUCT((A$2:A$9 <= H2) * D$2:D$9 * E$2:E$9)',
+  SQL:'SELECT date,\n       SUM(SUM(qty * price)) OVER (ORDER BY date) AS running\nFROM sales\nGROUP BY date\nORDER BY date;',
+  pandas:'(sales\n    .assign(total=sales.qty * sales.price)\n    .groupby("date")["total"]\n    .sum()\n    .cumsum())',
+  R:'sales |>\n  group_by(date) |>\n  summarise(total = sum(qty * price)) |>\n  mutate(running = cumsum(total))',
+  DAX:'Running Total =\nCALCULATE(\n    SUMX(sales, sales[qty] * sales[price]),\n    FILTER(\n        ALL(sales[date]),\n        sales[date] <= MAX(sales[date])\n    )\n)',
+  Tableau:'RUNNING_SUM(SUM([qty] * [price]))\n// Compute using: date'}]];
+const TL=['Excel','SQL','pandas','R','DAX','Tableau'],EXT=['cafe.xlsx','cafe.sql','cafe.py','cafe.R','cafe.dax','cafe.twb'],WH=['ملف صغير وسؤال سريع','الداتا في قاعدة بيانات','تنضيف وتكرار وملايين الصفوف','إحصاء وأبحاث','تقرير Power BI بيتحدّث لوحده','استكشاف بالسحب والرسم'];
+function tools(){
+  $('qs').innerHTML=QS.map((q,i)=>`<button type="button" data-q="${i}" aria-pressed="${i===S.q}">${q[0]}</button>`).join('');
+  $('kt').innerHTML=EXT.map((f,i)=>i===S.tool?`<b>${f}</b>`:`<button type="button" data-t="${i}">${f}</button>`).join('');
+  $('kc').innerHTML=lines(QS[S.q][1][TL[S.tool]]);$('kl').textContent=TL[S.tool];$('kn').textContent=WH[S.tool];
+  const w=$('kr').clientWidth||300,A=[['Tanta',260],['Maadi',235],['Dokki',225]],R=[['03-01',160],['03-02',355],['03-03',535],['03-04',720]];
+  $('kr').innerHTML=S.q===0?grid(['branch','total'],A)+'<div style="height:16px"></div>'+svg(w,108,'مبيعات كل فرع',A.map((r,i)=>T(0,i*36+22,r[0],'start')+bar(60,i*36+6,(w-110)*r[1]/260,22,'#fff')+T(60+(w-110)*r[1]/260+8,i*36+22,r[1],'start')).join('')):
+   S.q===1?`<p class="big" style="font-size:88px">2</p><p>الطلب رقم 1 بـ120 جنيه، والطلب رقم 4 بـ160 جنيه.</p>`:
+   grid(['date','running'],R)+'<div style="height:16px"></div>'+svg(w,170,'الإجمالي المتجمع',`<path d="M${R.map((r,i)=>`${24+(w-60)*i/3} ${140-118*r[1]/720}`).join('L')}" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="0" x2="${w}" y1="140" y2="140" stroke="#ffffff66"/>`+R.map((r,i)=>`<circle cx="${24+(w-60)*i/3}" cy="${140-118*r[1]/720}" r="5" fill="#fff"/>`+T(24+(w-60)*i/3,128-118*r[1]/720,r[1],'middle','',15)+T(24+(w-60)*i/3,162,r[0],'middle','',14)).join(''));
+}
+$('kq').innerHTML=grid(['A: date','B: branch','C: item','D: qty','E: price','F: total'],SALES.map(r=>['2026-'+r[1],...r.slice(2),amt(r)]));
+$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)S.q=+b.dataset.q;if(b.dataset.t)S.tool=+b.dataset.t;tools()});
+
+// ---------- the plan ----------
+const day=(d,o)=>d.toLocaleDateString('ar-EG-u-nu-latn',o||{day:'numeric',month:'long'});
+function planner(){
+  $('ph').value=plan.h;$('pd').value=plan.d;$('pp').checked=plan.p;$('ps').checked=plan.s;$('phv').textContent=plan.h;$('pdv').textContent=plan.d;
+  const now=new Date(),rate=plan.h*plan.d/7,at=h=>{const d=new Date(now);d.setDate(d.getDate()+Math.ceil(h/rate));return d};
+  const L=ST.filter(s=>!(plan.s&&(s.id==='tableau'||s.id==='advanced'))).map(s=>[s,(hrs(s)-dh(s))*(plan.p?2:1)]),tot=sum(L,x=>x[1]);let t=0;
+  $('pe').textContent=tot>.01?day(at(tot),{day:'numeric',month:'long',year:'numeric'}):'النهارده';
+  $('pt').textContent=tot>.01?`فاضل ${cntH(tot)}${plan.p?'، نصهم تطبيق':''}، يعني ${N(Math.ceil(tot/plan.h))} يوم شغل بالمعدل ده.`:'خلصت كل المراحل اللي في الخطة.';
+  $('gl').innerHTML=L.map(([s,h])=>{const a=t;t+=h;return `<li><a href="#${s.id}">${E(s.short)}</a><span class="tr">${h>.01?`<i style="--a:${(100*a/tot).toFixed(2)}%;--w:${(100*h/tot).toFixed(2)}%"></i>`:''}</span><time>${h>.01?day(at(t)):'خلصت'}</time></li>`}).join('');
+}
+$('pf').addEventListener('input',()=>{plan={h:+$('ph').value,d:+$('pd').value,p:$('pp').checked,s:$('ps').checked};store.set('rose-plan',plan);planner()});$('pf').onsubmit=e=>e.preventDefault();
+
+// ---------- certificates, masters, lists ----------
+function certs(){
+  $('cp').innerHTML=[['','الكل'],['Coursera','كورسيرا'],['Udemy','يوديمي'],['مجاني','مجاني']].map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${S.cp===k}">${t}</button>`).join('');$('cs').value=S.cs;$('ca').checked=S.ca;
+  const a=D.out.filter(o=>(!S.cp||o[1]===S.cp)&&(!S.cs||o[8].split(' ').includes(S.cs))&&(!S.ca||o[3]==='ar'));
+  $('cc').textContent=a.length?`${a.length} نتيجة`:'مفيش حاجة بالاختيارات دي. شيل فلتر منهم.';
+  $('cm').hidden=S.all||a.length<=12;$('cm').textContent=`وريني الـ${a.length-10} الباقيين`;
+  $('cb').innerHTML=(S.all||a.length<=12?a:a.slice(0,10)).map(o=>`<tr><td data-l="الاسم"><a href="${E(o[9])}" target="_blank" rel="noopener" dir="auto">${E(o[0])}</a>${o[10]?`<small>${E(o[10])}</small>`:''}</td><td data-l="المنصة">${o[1]==='مجاني'?'مجاني':o[1]}${o[2]?`<small><bdi>${E(o[2])}</bdi></small>`:''}</td><td data-l="الحجم">${E(o[4])}${o[3]==='ar'?'<small>بالعربي</small>':''}</td><td data-l="التقييم">${o[5]?`<b>${o[5]}</b>${o[6]?`<small>من ${N(o[6])}</small>`:''}`:''}</td><td data-l="بيغطي">${o[8].split(' ').map(k=>E(byId[k].short)).join('، ')}</td></tr>`).join('');
+}
+$('cm').onclick=()=>{S.all=true;certs()};$('cp').onclick=e=>{const b=e.target.closest('button');if(b){S.cp=b.dataset.c;certs()}};$('cs').onchange=e=>{S.cs=e.target.value;certs()};$('ca').onchange=e=>{S.ca=e.target.checked;certs()};
+$('cs').innerHTML='<option value="">كل المراحل</option>'+ST.map(s=>`<option value="${s.id}">${E(s.name)}</option>`).join('');
+const TOP=Math.max(...D.ma.map(m=>m[3]));
+$('ma').innerHTML=D.ma.map(m=>`<li><div><a href="${E(m[6])}" target="_blank" rel="noopener">${E(m[0])}</a><small>${E(m[1])}</small></div><div class="bar"><i style="--w:${(m[3]/TOP).toFixed(3)}"></i><bdi dir="ltr">$${m[2]===m[3]?N(m[3]):N(m[2])+' – $'+N(m[3])}</bdi></div><small>${E(m[4])}. القبول: ${E(m[5])}.</small></li>`).join('');
+$('loc').innerHTML=D.local.map(l=>`<li><a href="${E(l[3])}" target="_blank" rel="noopener">${E(l[0])}</a><p>${E(l[1])}</p><p>${E(l[2])}</p></li>`).join('');
+function lists(){
+  const bt=vid?D.boot.map(p=>vid.p[p]).map(x=>`<li><a href="${YT}playlist?list=${x[0]}" target="_blank" rel="noopener" dir="auto">${E(x[1])}</a><small><bdi>${E(x[2])}</bdi>، ${cntL(x[4])}، ${cntH(sum(x[5],v=>v[2])/3600)}${x[3]==='ar'?'':'، '+D.langs[x[3]]}</small></li>`).join(''):'<li>بيحمّل…</li>';
+  $('cols').innerHTML=D.pr.map(([t,a])=>`<div><h3>${E(t)}</h3><ul>${a.map(p=>`<li><a href="${E(p[2])}" target="_blank" rel="noopener" dir="${/[\u0621-\u064a]/.test(p[0])?'rtl':'ltr'}">${E(p[0])}</a><small>${E(p[1])}</small></li>`).join('')}</ul></div>`).join('')+`<div style="grid-column:1/-1"><h3>معسكرات كاملة من مكان واحد</h3><p class="mut" style="margin-bottom:10px">لو بترتاح لمدرّس واحد من الأول للآخر، اختار واحد من دول بدل المسار.</p><ul class="cols" style="gap:0 48px;margin:0">${bt}</ul></div>`;
+}
+
+// ---------- the library ----------
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u0652]/g,'');
+const url=r=>r.k==='l'?`${YT}watch?v=${r[1]}&list=${r.pl}`:YT+(r[0]==='p'?'playlist?list=':r[0]==='v'?'watch?v=':'')+r[1];
+function find(){
+  const w=norm(S.s).split(/\s+/).filter(Boolean),tp=S.tp?S.tp.split(' '):null,src=S.md==='l'?les:S.md==='s'?lib.concat(les).filter(r=>saved[r[0]+r[1]]):lib;
+  hits=src.filter(r=>(!S.lg||r[4]===S.lg)&&(!tp||tp.includes(r[5]))&&w.every(x=>r.n.includes(x)));draw()}
+function draw(){
+  const P=Math.max(1,Math.ceil(hits.length/PER));S.pg=Math.min(S.pg,P-1);
+  $('md').innerHTML=[['p','بلاي ليستات وكورسات'],['l','دروس من جوه الكورسات'],['s','اللي حفظته']].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${S.md===k}">${t}</button>`).join('');
+  $('lc').textContent=hits.length?`${N(hits.length)} نتيجة`:S.md==='s'&&!Object.keys(saved).length?'لسه ما حفظتش حاجة. دوس احفظ جنب أي نتيجة.':'مفيش نتايج. جرّب كلمة تانية أو امسح البحث.';
+  $('res').innerHTML=hits.slice(S.pg*PER,(S.pg+1)*PER).map(r=>{const k=r[0]+r[1];return `<li><div><a href="${E(url(r))}" target="_blank" rel="noopener" dir="auto">${E(r[2])}</a><small>${[r[3]&&`<bdi>${E(r[3])}</bdi>`,D.langs[r[4]],D.topics[r[5]],r[0]==='p'&&r[6]?N(r[6])+' فيديو':'',r[0]==='l'?mins(r[6]):'',r[0]==='v'?'فيديو واحد':''].filter(Boolean).join('، ')}</small></div><button type="button" data-k="${E(k)}" aria-pressed="${!!saved[k]}">${saved[k]?'محفوظ':'احفظ'}</button></li>`}).join('');
+  $('pno').textContent=`${N(S.pg+1)} من ${N(P)}`;$('pv').disabled=!S.pg;$('nx').disabled=S.pg>=P-1;
+}
+$('lg').innerHTML='<option value="">كل اللغات</option>'+Object.entries(D.langs).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('');
+$('tp').innerHTML='<option value="">كل المواضيع</option><option id="mix" hidden></option>'+Object.entries(D.topics).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('');
+const libSync=()=>{$('q').value=S.s;$('lg').value=S.lg;const m=$('mix');m.hidden=!S.tp.includes(' ');if(!m.hidden){m.value=S.tp;m.textContent=S.tp.split(' ').map(x=>D.topics[x]).join(' + ')}$('tp').value=S.tp;if(!S.tp)$('tp').selectedIndex=0};
+let tm;$('q').oninput=e=>{S.s=e.target.value;S.pg=0;clearTimeout(tm);tm=setTimeout(find,150)};
+$('lg').onchange=e=>{S.lg=e.target.value;S.pg=0;find()};$('tp').onchange=e=>{S.tp=e.target.value;S.pg=0;find()};$('find').onsubmit=e=>e.preventDefault();
+$('md').onclick=e=>{const b=e.target.closest('button');if(b){S.md=b.dataset.m;S.pg=0;find()}};
+$('clr').onclick=()=>{Object.assign(S,{s:'',lg:'',tp:'',pg:0});libSync();find()};
+const go=n=>{S.pg+=n;draw();$('find').scrollIntoView()};$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+$('cpy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(hits.slice(S.pg*PER,(S.pg+1)*PER).map(r=>r[2]+'\n'+url(r)).join('\n\n'));b.textContent='اتنسخت'}catch{b.textContent='النسخ ما اشتغلش'}setTimeout(()=>b.textContent='انسخ لينكات الصفحة',1800)};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,on=!saved[k];keep(k,on);b.setAttribute('aria-pressed',on);b.textContent=on?'محفوظ':'احفظ'};
+
+// ---------- start ----------
+const route=jump=>{const h=location.hash.slice(1);if(!byId[h])return;S.st=h;stage();rose();if(jump)$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})};
+addEventListener('hashchange',()=>route(true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&byId[location.hash.slice(1)]){e.preventDefault();route(true)}});
+let lw=0;const ro=new ResizeObserver(()=>{const w=document.documentElement.clientWidth;if(w===lw)return;lw=w;rose();tools();refit&&refit()});ro.observe(document.body);
+const start=s=>{if(s&&s.st)Object.assign(S,s);const h=location.hash.slice(1);if(byId[h])S.st=h;rose();head();stage();tools();planner();certs();lists();libSync();
+  fetch('videos.json').then(r=>r.json()).then(j=>{const t={},p={};for(const x of j){p[x[0]]=x;for(const v of x[5])t[v[0]]=v}vid={p,t};
+    const tpo={};for(const s of ST){for(const m of s.main)tpo[m.p]??=s.tp[0];for(const a of s.alt)tpo[a]??=s.tp[0]}
+    const seen=new Set();les=[];for(const x of j)for(const v of x[5]){if(seen.has(v[0]))continue;seen.add(v[0]);const r=['l',v[0],(v[3]?v[3]+' | ':'')+v[1],x[2],x[3],tpo[x[0]]||'da',v[2]];r.k='l';r.pl=x[0];r.n=norm(r[2]+' '+x[2]+' '+x[1]);les.push(r)}
+    head();stage();lists();if(S.md!=='p')find()}).catch(()=>{$('alts').innerHTML='<p>قايمة الدروس ما حمّلتش. اقفل الصفحة وافتحها تاني.</p>'});
+  fetch('library.json').then(r=>r.json()).then(j=>{lib=j;for(const r of lib)r.n=norm(r[2]+' '+r[3]+' '+D.topics[r[5]]);find()}).catch(()=>$('lc').textContent='المكتبة ما حمّلتش. اقفل الصفحة وافتحها تاني.')};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{const d=await window.claude?.use?.('db');if(!d)return;
+  const sub=(c,f)=>d.collection(c).onSnapshot(q=>{if(q.metadata?.fromCache)return;const o={};q.docs.forEach(x=>o[x.id]=x.data().v);db=d;note(1);f(o)},()=>note(0));
+  sub('progress',o=>{for(const s of ST)if(Array.isArray(o[s.id])&&!busy[s.id])done[s.id]=o[s.id];store.set('rose-done',done);rose();head();planner();tabs();playBtn();const s=byId[S.st];s.main.forEach((m,j)=>$('c'+j).innerHTML=cb(s,m));$('mainc').querySelectorAll('input[data-v]').forEach(i=>{i.checked=isDone(s,i.dataset.v);i.closest('li').classList.toggle('ok',i.checked)})});
+  sub('saved',o=>{saved=o;store.set('rose-saved',o);if(lib.length)S.md==='s'?find():draw()});
+})().catch(()=>note(0));
+}
+</script></body></html>
