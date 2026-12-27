@@ -430,8 +430,8 @@ const S={st:'think',q:0,tool:0,md:'p',s:'',lg:'',tp:'',pg:0,cp:'',cs:'',ca:false
 let done=store.get('rose-done'),saved=store.get('rose-saved'),plan={h:2,d:5,p:true,s:false,...store.get('rose-plan')},vid=null,lib=[],les=[],hits=[],db=null;
 const vs_=s=>s.main.flatMap(m=>m.v),isDone=(s,v)=>(done[s.id]||[]).includes(v);
 const hrs=s=>sum(vs_(s),v=>v[1])/3600,dh=s=>sum(vs_(s).filter(v=>isDone(s,v[0])),v=>v[1])/3600,dn=s=>vs_(s).filter(v=>isDone(s,v[0])).length;
-const H=x=>x>=10?Math.round(x):+x.toFixed(1),mins=t=>t<60?'أقل من دقيقة':t>=5400?H(t/3600)+' ساعة':Math.round(t/60)+' د';
-const cntL=n=>n===1?'درس واحد':n===2?'درسين':n<=10?n+' دروس':N(n)+' درس',cntH=x=>{const h=H(x);return h===1?'ساعة':h===2?'ساعتين':h>2&&h<=10&&Number.isInteger(h)?h+' ساعات':h+' ساعة'};
+const H=x=>x>=10?Math.round(x):+x.toFixed(1),mins=t=>t<60?'أقل من دقيقة':t>=5400?H(t/3600)+'\u00a0ساعة':Math.round(t/60)+'\u00a0د';
+const cntL=n=>n===1?'درس واحد':n===2?'درسين':n<=10?n+'\u00a0دروس':N(n)+'\u00a0درس',cntH=x=>{const h=H(x);return h===1?'ساعة':h===2?'ساعتين':h>2&&h<=10&&Number.isInteger(h)?h+'\u00a0ساعات':h+'\u00a0ساعة'};
 const queue=a=>YT+'watch_videos?video_ids='+a.slice(0,50).join(',');
 const note=ok=>$('sv').textContent=ok?'تقدمك والحاجات اللي حفظتها متخزنين مع الصفحة، وهتلاقيهم على أي جهاز.':'تقدمك محفوظ على الجهاز ده بس.';
 const busy={},again={};
@@ -448,7 +448,7 @@ function rose(){
   v.setAttribute('viewBox',`${-cx} ${-cy} ${w} ${h}`);v.style.height=h+'px';
   const rings=[5,10,15].map(t=>`<circle class="ring" r="${(R*rad(t)).toFixed(1)}"/>${T(Math.sin(SL/2)*R*rad(t),-Math.cos(SL/2)*R*rad(t)+5,wide?t+(t===15?' ساعة':' ساعات'):t,'middle','rl',13)}`).join('');
   v.innerHTML=rings+ST.map((s,i)=>{const a=i*SL,m=a+SL/2,d=dh(s),lr=R+(wide?34:26),x=Math.sin(m)*(lr+(wide?22:12)*Math.abs(Math.sin(m))),y=-Math.cos(m)*lr;
-    return `<a href="#${s.id}" data-i="${i}" class="${s.id===S.st?'on':''}${grown?'':' hole'}" aria-label="${E(s.name)}: ${H(hrs(s))} ساعة، خلصت ${dn(s)} من ${vs_(s).length} درس"><path class="hit" d="${sector(R+(wide?70:50),a,a+SL)}"/><path class="pt" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(hrs(s)).toFixed(4)})"/><path class="pr" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(d).toFixed(4)})"/><text class="nm" x="${x.toFixed(1)}" y="${(y+1).toFixed(1)}">${E(s.short)}</text><text class="hr" x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}">${E(H(hrs(s))+' ساعة')}</text></a>`}).join('')+(c=>`<path class="ol" d="${sector(R,c*SL,c*SL+SL)}" transform="scale(${rad(hrs(ST[c])).toFixed(4)})"/>`)(ST.findIndex(s=>s.id===S.st));
+    return `<a href="#${s.id}" data-i="${i}" class="${s.id===S.st?'on':''}${grown?'':' hole'}" aria-label="${E(s.name)}: ${H(hrs(s))} ساعة، خلصت ${dn(s)} من ${vs_(s).length} درس"><path class="hit" d="${sector(R+(wide?70:50),a,a+SL)}"/><path class="pt" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(hrs(s)).toFixed(4)})"/><path class="pr" d="${sector(R,a,a+SL)}" style="transform:scale(${rad(d).toFixed(4)})"/><text class="nm" x="${x.toFixed(1)}" y="${(y+1).toFixed(1)}">${E(s.short)}</text><text class="hr" x="${x.toFixed(1)}" y="${(y+18).toFixed(1)}">${E(H(hrs(s))+'\u00a0ساعة')}</text></a>`}).join('')+(c=>`<path class="ol" d="${sector(R,c*SL,c*SL+SL)}" transform="scale(${rad(hrs(ST[c])).toFixed(4)})"/>`)(ST.findIndex(s=>s.id===S.st));
   $('mini').innerHTML=ST.map((s,i)=>`<path d="${sector(48,i*SL,i*SL+SL)}" transform="scale(${rad(hrs(s)).toFixed(3)})" fill="var(--pink)"/><path d="${sector(48,i*SL,i*SL+SL)}" transform="scale(${rad(dh(s)).toFixed(3)})" fill="var(--red)"/>`).join('');
   if(!grown){grown=true;requestAnimationFrame(()=>requestAnimationFrame(()=>v.querySelectorAll('.hole').forEach((a,i)=>setTimeout(()=>a.classList.remove('hole'),i*45))))}
 }
@@ -568,7 +568,7 @@ function draw(){
   const P=Math.max(1,Math.ceil(hits.length/PER));S.pg=Math.min(S.pg,P-1);
   $('md').innerHTML=[['p','بلاي ليستات وكورسات'],['l','دروس من جوه الكورسات'],['s','اللي حفظته']].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${S.md===k}">${t}</button>`).join('');
   $('lc').textContent=hits.length?`${N(hits.length)} نتيجة`:S.md==='s'&&!Object.keys(saved).length?'لسه ما حفظتش حاجة. دوس احفظ جنب أي نتيجة.':'مفيش نتايج. جرّب كلمة تانية أو امسح البحث.';
-  $('res').innerHTML=hits.slice(S.pg*PER,(S.pg+1)*PER).map(r=>{const k=r[0]+r[1];return `<li><div><a href="${E(url(r))}" target="_blank" rel="noopener" dir="auto">${E(r[2])}</a><small>${[r[3]&&`<bdi>${E(r[3])}</bdi>`,D.langs[r[4]],D.topics[r[5]],r[0]==='p'&&r[6]?N(r[6])+' فيديو':'',r[0]==='l'?mins(r[6]):'',r[0]==='v'?'فيديو واحد':''].filter(Boolean).join('، ')}</small></div><button type="button" data-k="${E(k)}" aria-pressed="${!!saved[k]}">${saved[k]?'محفوظ':'احفظ'}</button></li>`}).join('');
+  $('res').innerHTML=hits.slice(S.pg*PER,(S.pg+1)*PER).map(r=>{const k=r[0]+r[1];return `<li><div><a href="${E(url(r))}" target="_blank" rel="noopener" dir="auto">${E(r[2])}</a><small>${[r[3]&&`<bdi>${E(r[3])}</bdi>`,D.langs[r[4]],D.topics[r[5]],r[0]==='p'&&r[6]?(r[6]===1?'فيديو واحد':r[6]===2?'فيديوهين':r[6]<11?r[6]+'\u00a0فيديوهات':N(r[6])+'\u00a0فيديو'):'',r[0]==='l'?mins(r[6]):'',r[0]==='v'?'فيديو واحد':''].filter(Boolean).join('، ')}</small></div><button type="button" data-k="${E(k)}" aria-pressed="${!!saved[k]}">${saved[k]?'محفوظ':'احفظ'}</button></li>`}).join('');
   $('pno').textContent=`${N(S.pg+1)} من ${N(P)}`;$('pv').disabled=!S.pg;$('nx').disabled=S.pg>=P-1;
 }
 $('lg').innerHTML='<option value="">كل اللغات</option>'+Object.entries(D.langs).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('');
