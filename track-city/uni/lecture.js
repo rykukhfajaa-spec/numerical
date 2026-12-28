@@ -1,7 +1,7 @@
 /* One lecture from its door to its summary: who may go in, the slides, the attendance stamp, then the practice. */
-import { h, $, rich, icon, full, short, hour, mins, count, far, num, esc } from './ui.js';
+import { h, $, rich, icon, full, short, hour, mins, count, num } from './ui.js';
 import * as K from './store.js';
-import { today, plus } from './engine.js';
+import { today } from './engine.js';
 import { player } from './slides.js';
 import { bench } from './editor.js';
 import { panel, whenReady } from './teacher.js';
@@ -22,12 +22,12 @@ export const lecture = async ({ c, n, go }) => {
 const cover = (C, D, n, S) => { const l = D.lec[n - 1], L = S && S.lec[n - 1], w = L ? (today(Date.now()) < L.d ? 'بدري عن معادها، فحضورك كامل.' : L.missed ? 'معادها عدّى، فالحضور بيتحسب تعويض بنص الدرجة.' : Date.now() <= S.quiz[n - 1].shut ? 'في معادها، فحضورك كامل.' : 'عدّى نص ساعة على البداية، فالحضور متأخر.') : 'تجربة من غير تسجيل، فمش هتتحسب.'; return h('article', { class: 'slide cover1' }, h('p', { class: 'no1' }, h('span', {}, 'محاضرة'), h('b', {}, String(n))), h('h1', { tabindex: '-1' }, l.t), h('ul', { class: 'goals' }, l.goal.map(g => h('li', { html: rich(g) }))), h('p', { class: 'mini' }, `${count(l.s.length, 'سلايد', 'سلايدين', 'سلايدات', 'سلايد')}، وبعدهم تطبيق بإيدك. ${w}`)); };
 
 const hall = ({ c, n, C, S, D, go, key }) => {
-  const real = !!S, was = K.log.map[key] || {}, save = x => real && K.log.set(key, { ...(K.log.map[key] || {}), ...x }), title = `محاضرة ${n}`; let ended = false;
+  let P0 = null; const real = !!S, was = K.log.map[key] || {}, save = x => real && K.log.set(key, { ...(K.log.map[key] || {}), ...x }), title = `محاضرة ${n}`; let ended = false;
   const T = panel(C.name, `محاضرة ${n}: ${D.lec[n - 1].t}`, `${c}-l${n}`);
   const finish = score => { const box = h('div', {}); const el = h('article', { class: 'slide last' }, h('h1', { tabindex: '-1' }, 'المحاضرة خلصت'), box); el.fill = () => { const { hits, asked } = score(), H = S && S.hw.find(x => x.after === n), now = real ? K.stand(c) : null, l = now && now.lec[n - 1]; box.replaceChildren(stamp(l ? l.how : 'try', Date.now(), 'hit'), asked ? h('p', { class: 'big1' }, `جاوبت ${hits} من ${asked} صح على الطاير`) : '', H ? h('p', {}, `نزل اسايمنت ${H.n}: ${H.t}. آخر معاد ${full(now.hw[H.n - 1].due)}.`) : '', h('p', {}, real ? 'فاضل تطبق بإيدك: التمارين والفيديوهات في الملخص.' : 'عجبتك؟ سجّل المادة وتكمّل من غير ما تعيدها.')); }; return el; };
   const P = player({ D, n, title, start: was.in && !was.at ? was.s || 0 : 0, cover: cover(C, D, n, S), finish: s => { const f = finish(s); P0 = f; return f; }, teacher: T,
     onSlide: i => { if (i === 0) return; const l = K.log.map[key] || {}; save({ in: l.in || Date.now(), s: i }); }, onDone: r => { if (!ended) { ended = true; save({ at: Date.now(), n: r.hits, of: r.asked }); if (real) { K.report(); K.visit(`${C.short}: محاضرة ${n}`, `${c}-l${n}`); } } P0.fill(); }, close: done => { if (done === true) go(real ? `#${c}-l${n}` : `#start-${c}`, true); else go('#today'); } });
-  let P0 = null; P.el.append(T.el); whenReady(() => { const b = $('[data-teacher]', P.el); if (b) b.hidden = false; });
+  P.el.append(T.el); whenReady(() => { const b = $('[data-teacher]', P.el); if (b) b.hidden = false; });
   return { el: P.el, room: true, stop: () => { P.stop(); T.stop(); } };
 };
 

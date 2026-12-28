@@ -1,5 +1,5 @@
 /* The lecture hall: draws each kind of slide and walks through it piece by piece, the way a lecturer does. */
-import { h, $, $$, esc, rich, codeBox, paint, linesOf, terminal, grid, scribble, icon, calm } from './ui.js';
+import { h, $, $$, esc, rich, codeBox, paint, terminal, grid, scribble, icon, calm } from './ui.js';
 import { walk } from './editor.js';
 import { view } from './questions.js';
 

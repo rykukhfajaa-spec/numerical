@@ -1,7 +1,7 @@
 /* The registration form: he fills bubbles, and the whole term draws itself beside them. Also the same form for changing days later. */
-import { h, $, $$, bubble, fill, ask, icon, DAYS, WEEK, full, short, hour, mins, hours, weeks, lects, count, num, calm } from './ui.js';
+import { h, $, $$, bubble, fill, DAYS, WEEK, full, short, hour, weeks, lects, count, num, calm } from './ui.js';
 import * as K from './store.js';
-import { term, today, plus, date, sat, look, moved, iso, sessions } from './engine.js';
+import { term, today, plus, date, sat, moved } from './engine.js';
 import { seat, sign } from './exam.js';
 
 const INITIAL = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'], INKS = ['a', 'b', 'c'];

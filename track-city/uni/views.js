@@ -1,13 +1,13 @@
 /* The student's pages: today, the timetable, the courses, the marks, the notebook of mistakes, the lab, the assistant's office and the rules. */
-import { h, $, $$, rich, bubble, fill, ask, icon, scribble, full, short, hour, days, mins, hours, weeks, ques, lects, marks as mk, count, far, num, calm, DAYS } from './ui.js';
+import { h, $, $$, rich, bubble, fill, ask, icon, scribble, full, short, hour, mins, weeks, ques, marks as mk, count, far, num, DAYS } from './ui.js';
 import * as K from './store.js';
-import { today, plus, date, gap, turn, todo, sessions, needed, grade, GRADES, WEIGHT, NEED, EXCUSES, GRACE, calendar, again, at, sat, POINTS } from './engine.js';
+import { today, plus, date, turn, todo, sessions, needed, grade, GRADES, WEIGHT, NEED, EXCUSES, GRACE, calendar, again, at, sat } from './engine.js';
 import { termSheet, legend, inkOf, idCard } from './forms.js';
-import { nameOf, sign } from './exam.js';
-import { stamp } from './lecture.js';
+import { nameOf } from './exam.js';
+
 import { view, mark } from './questions.js';
 import { bench } from './editor.js';
-import { query } from './run.js';
+
 import * as T from './teacher.js';
 
 const link = (t, href, cls = 'btn') => h('a', { class: cls, href }, t), yt = v => 'https://www.youtube.com/watch?v=' + v[0];
@@ -64,7 +64,7 @@ export const timetable = ({ redraw }) => {
   const card = S => {
     const C = K.C(S.c), used = (S.e.off || []).length, next = S.lec.find(l => !l.done && l.d >= t);
     return h('div', { class: 'admin' }, h('h3', {}, many() ? h('i', { class: `dot ink-${inkOf(S.c)} lec` }) : null, C.name), h('p', {}, `${S.e.days.map(d => DAYS[d]).join(' و')} الساعة ${hour(S.e.at)}، ${mins(S.e.len)}`), h('div', { class: 'row' }, link('غيّر المواعيد', `#move-${S.c}`, 'btn small'),
-      used < EXCUSES && next && !S.over ? h('button', { type: 'button', class: 'btn small', onclick: async () => { const from = next.d === t ? t : plus(t, 1) > next.d ? next.d : plus(t, 1); if (await ask('اعتذار عن أسبوع؟', `كل اللي من ${full(from)} لحد ${full(plus(from, 6))} هيترحّل، والفاينل يتأخر معاه. ليك ${EXCUSES} في الترم، واستخدمت ${used}.`, [['اعتذر', 1, 'main'], ['لأ، هكمّل', 0]])) { const e = S.e, fz = K.stand(S.c); K.en.set(S.c, { ...e, off: [...(e.off || []), [from, plus(from, 6)]] }); void fz; redraw(); } } }, `اعتذار (${EXCUSES - used} فاضل)`) : null,
+      used < EXCUSES && next && !S.over ? h('button', { type: 'button', class: 'btn small', onclick: async () => { const from = next.d === t ? t : plus(t, 1) > next.d ? next.d : plus(t, 1); if (await ask('اعتذار عن أسبوع؟', `كل اللي من ${full(from)} لحد ${full(plus(from, 6))} هيترحّل، والفاينل يتأخر معاه. ليك ${EXCUSES} في الترم، واستخدمت ${used}.`, [['اعتذر', 1, 'main'], ['لأ، هكمّل', 0]])) { const e = S.e; K.en.set(S.c, { ...e, off: [...(e.off || []), [from, plus(from, 6)]] }); redraw(); } } }, `اعتذار (${EXCUSES - used} فاضل)`) : null,
       h('button', { type: 'button', class: 'btn small', onclick: async () => { if (await ask(`تسحب «${C.name}»؟`, 'الجدول والحضور والدرجات بتاعة المادة دي هيتمسحوا، ومش هترجع تاني.', [['لأ، سيبها', 0, 'main'], ['اسحب المادة', 1, 'red']])) { K.drop(S.c); K.toast('المادة اتسحبت.'); redraw(); } } }, 'اسحب المادة')));
   };
   setTimeout(() => show(t));
@@ -102,7 +102,7 @@ export const mistakes = async ({ redraw }) => {
     const [c, i] = key.split(':'), D = await K.course(c), q = [...D.q, ...D.hw.flatMap(x => x.q)].find(x => x.i === i); if (!q) { K.miss.set(key, null); show(); return; }
     const X = { seed: Date.now(), lang: D.meta.lang, make: D.meta.make, hints: true }, V = view(q, X, { points: 0 }), b = h('button', { type: 'button', class: 'btn main', onclick: async () => {
       if (b._r) { show(); return; } b.disabled = true; const r = await mark(q, V.read(), X); b.disabled = false; if (r.retry) { K.toast(r.note); return; } V.show(r); K.miss.set(key, again(K.miss.map[key], r.m >= 0.99, today(Date.now()))); done++; b._r = 1; b.textContent = queue.length ? 'اللي بعده' : 'خلصت'; } }, 'صحّح');
-    box.replaceChildren(h('p', { class: 'mini' }, `${ques(queue.length + 1)} فاضل النهارده`), h('div', { class: 'sheet pad' }, h('p', { class: 'mini' }, K.C(c).short, i[0] === 'l' ? `، محاضرة ${/\d+/.exec(i)[0]}` : ''), V.el, h('div', { class: 'row' }, b)));
+    box.replaceChildren(h('p', { class: 'mini' }, `فاضل ${ques(queue.length + 1)} النهارده`), h('div', { class: 'sheet pad' }, h('p', { class: 'mini' }, K.C(c).short, i[0] === 'l' ? `، محاضرة ${/\d+/.exec(i)[0]}` : ''), V.el, h('div', { class: 'row' }, b)));
   };
   await show(); return h('div', {}, head('دفتر الغلط', 'السؤال اللي بتغلط فيه بيرجع بعد يوم، وبعده 3 أيام، وأسبوع، وأسبوعين. لو جاوبته صح كل مرة بيخرج من الدفتر.'), box);
 };

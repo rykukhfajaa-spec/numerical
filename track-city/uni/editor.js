@@ -1,5 +1,5 @@
 /* The code window he types in, the box that runs it, and the walk that goes through a program line by line. */
-import { h, $, $$, icon, paint, linesOf, terminal, grid, calm, rich } from './ui.js';
+import { h, $, icon, paint, linesOf, terminal, grid, calm, rich } from './ui.js';
 import { python, query, warm, trouble, explain, onEngine } from './run.js';
 
 const KEYS = { py: ['⇥', ':', '(', ')', '[', ']', '"', '=', '_', '#', '+', '-', '*', '%', '<', '>', '{', '}'], sql: ['*', ',', '(', ')', "'", '=', '<', '>', '.', '_', '%'] };
@@ -65,7 +65,7 @@ export const walk = (code, steps, { ptr, at = 0, ended = '' } = {}) => {
 
 /* ---- the lab bench: write, give it input, run it, or walk through it ---- */
 export const bench = ({ lang = 'py', value = '', make, on, tables }) => {
-  const E = editor({ lang, value, on, rows: 8 }), out = h('div', { class: 'out', 'aria-live': 'polite' }), feed = lang === 'py' ? h('textarea', { rows: '2', dir: 'auto', placeholder: 'المدخلات: كل input() ياخد سطر', 'aria-label': 'المدخلات' }) : null;
+  const E = editor({ lang, value, on, rows: 8 }), out = h('div', { class: 'out', 'aria-live': 'polite' }), feed = lang === 'py' ? h('textarea', { rows: '2', dir: 'auto', placeholder: 'كل مدخل في سطر', 'aria-label': 'المدخلات' }) : null;
   const go = async walkIt => {
     const b = [...el.querySelectorAll('.go')]; b.forEach(x => { x.disabled = true; }); out.replaceChildren(h('p', { class: 'wait' }, 'ثانية واحدة…')); E.mark(0);
     if (walkIt) { const r = await python('walk', E.value, feed.value), t = trouble(r); if (t) out.replaceChildren(outcome(r)); else { const e = explain(r.value.err); out.replaceChildren(walk(E.value, r.value.steps, { ended: e ? e.t || 'وقفنا بدري: الخطوات كتير' : '' }).el, e && e.p ? h('p', { class: 'why', html: rich(e.p) }) : ''); if (e && e.line) E.mark(e.line); } }

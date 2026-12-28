@@ -1,7 +1,7 @@
 /* Every kind of question: how it looks on the paper, what counts as an answer, and how it is marked. */
 import { h, $, $$, esc, rich, option, count, bubble, fill as setBubble, codeBox, paint, linesOf, grid, terminal, icon, pencil } from './ui.js';
 import { dice, shuffle, POINTS } from './engine.js';
-import { editor, outcome, execute } from './editor.js';
+import { editor, outcome } from './editor.js';
 import { python, query, trouble, explain } from './run.js';
 
 export const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];

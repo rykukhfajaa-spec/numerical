@@ -1,5 +1,5 @@
 /* The teaching assistant: Claude answers inside the lecture, marks essays against the rubric, looks at appeals and holds an oral exam. */
-import { h, $, $$, esc, rich, icon, calm, num } from './ui.js';
+import { h, $, rich, icon, calm, num } from './ui.js';
 import * as K from './store.js';
 
 let sample = null; const waiting = [];

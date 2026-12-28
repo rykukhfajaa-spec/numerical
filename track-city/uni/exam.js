@@ -1,9 +1,9 @@
 /* The exam room: the cover, the clock, the paper that saves itself, the red pen, and the marked paper afterwards.
    One room serves every sitting: q3 quiz, mid and fin, mid0 and fin0 rehearsals, d3 drill, h2 assignment. */
-import { h, $, $$, rich, ask, icon, num, full, short, hour, days, mins, marks as markWord, ques, lects, count, far, calm, dropPencil } from './ui.js';
+import { h, $, $$, rich, ask, icon, num, full, short, days, mins, marks as markWord, ques, lects, count, far, calm, dropPencil } from './ui.js';
 import * as K from './store.js';
-import { paper, score, grade, POINTS, today, again, dice, LATE_QUIZ, SECOND, date } from './engine.js';
-import { view, mark, solution, KIND } from './questions.js';
+import { paper, score, grade, POINTS, today, again, dice, LATE_QUIZ, SECOND } from './engine.js';
+import { view, mark, solution } from './questions.js';
 import { warm } from './run.js';
 import * as T from './teacher.js';
 
@@ -31,7 +31,7 @@ const shut = (c, k, S) => {
 export const sitting = async ({ c, k, leave, second }) => {
   const C = K.C(c), D = await K.course(c), t = kindOf(k), n = +k.replace(/\D/g, ''), key = `${c}:${k}`; let S = K.stand(c);
   const wall = shut(c, k, S); if (wall) return { el: wall };
-  const free = t === 'drill' || t === 'hw', book = t === 'hw' ? K.hw : K.sc, once = !(t === 'mock' || t === 'drill'), X = { lang: C.lang, make: D.meta.make, hints: free };
+  const big2 = t === 'mid' || t === 'fin', free = t === 'drill' || t === 'hw', book = t === 'hw' ? K.hw : K.sc, once = !(t === 'mock' || t === 'drill'), X = { lang: C.lang, make: D.meta.make, hints: free };
   const el = h('section', { class: 'room exam', 'aria-label': nameOf(C, k) }); let A = K.run.map[key] || null, timer = 0, wait = 0, V = [], P = null, over = false;
   /* a failed exam may be sat once more; its paper is kept beside the first */
   const twice = (t === 'mid' || t === 'fin') && S && S[t].again, id = `${c}-${k}${(A && A.two) || (twice && second) ? '-2' : ''}`, isTwo = id.endsWith('-2');
@@ -108,14 +108,14 @@ export const sitting = async ({ c, k, leave, second }) => {
     const top = () => {
       const r = book.map[key], by = {}; Q.forEach(q => { if (!q.l || rec.res[q.i].m === null) return; const x = by[q.l] ||= [0, 0]; x[0] += (rec.res[q.i].m || 0) * POINTS[q.k]; x[1] += POINTS[q.k]; }); const weak = Object.entries(by).filter(([, x]) => x[0] / x[1] < 0.6).map(([l]) => +l), hang = Q.filter(q => rec.res[q.i].m === null);
       const nextUp = t === 'quiz' ? [`ادخل محاضرة ${n}`, `#${c}-l${n}`] : ['النهارده', '#today'], shown = isTwo ? r.p : r.p;
-      head.replaceChildren(h('div', { class: 'score' + (fresh ? ' fresh' : '') }, ring(), h('b', {}, num(shown, 0)), h('span', {}, 'من 100')), h('div', { class: 'rt' }, h('h1', {}, t === 'quiz' && n === 1 ? (r.p >= 70 ? 'بداية قوية' : 'تمام، هنبني من الأول') : once ? grade(r.p) : r.p >= 85 ? 'جاهز' : r.p >= 65 ? 'قرّبت' : 'محتاج مراجعة'), h('p', {}, `${num(r.got, 2)} من ${r.of}${rec.took ? `، في ${mins(Math.max(1, Math.round(rec.took / 60)))}` : ''}${rec.away ? `، وخرجت من الصفحة ${count(rec.away, 'مرة', 'مرتين', 'مرات', 'مرة')}` : ''}`),
+      head.replaceChildren(h('div', { class: 'score' + (fresh ? ' fresh' : '') }, ring(), h('b', {}, num(shown, 0)), h('span', {}, 'من 100')), h('div', { class: 'rt' }, h('h1', {}, t === 'quiz' && n === 1 ? (r.p >= 70 ? 'بداية قوية' : 'تمام، هنبني من الأول') : once && (r.p >= 50 || big2) ? grade(r.p) : once ? 'محتاج مراجعة' : r.p >= 85 ? 'جاهز' : r.p >= 65 ? 'قرّبت' : 'محتاج مراجعة'), h('p', {}, `${num(r.got, 2)} من ${r.of}${rec.took ? `، في ${mins(Math.max(1, Math.round(rec.took / 60)))}` : ''}${rec.away ? `، وخرجت من الصفحة ${count(rec.away, 'مرة', 'مرتين', 'مرات', 'مرة')}` : ''}`),
         isTwo ? h('p', {}, `الدور الأول كان ${num(r.first, 0)}، وبيتحسب لك الأحسن.`) : r.cap && r.raw > r.p ? h('p', {}, `جبت ${num(r.raw, 0)}، واتحسبت ${num(r.p, 0)} بسبب التأخير.`) : null, hang.length ? h('p', { class: 'why' }, `${ques(hang.length)} مستني تصحيح تحت، ومحسوب صفر لحد ما يتصحّح.`) : null, weak.length && t !== 'hw' && weak.length < 6 ? h('p', {}, 'راجع: ', weak.map((l, i) => [i ? '، ' : '', h('a', { href: `#${c}-l${l}` }, `محاضرة ${l}`)])) : null, wrong.length ? h('p', {}, `${ques(wrong.length)} دخل دفتر الغلط، وهيرجع لك بعد يوم.`) : null,
         h('div', { class: 'row' }, h('a', { class: 'btn main', href: nextUp[1] }, nextUp[0]), !once ? h('button', { type: 'button', class: 'btn', onclick: () => { over = false; cover(); } }, 'واحد جديد') : null, (t === 'mid' || t === 'fin') && S && K.stand(c)[t].again && !isTwo ? h('a', { class: 'btn', href: `#${c}-${t}-2` }, 'ادخل الدور التاني') : null)));
     };
     let no = 0; list.append(...P.parts.map(p => h('section', { class: 'part' }, p.t ? h('h2', {}, p.t, p.note ? h('small', {}, p.note) : null) : null, p.q.map(q => {
       no++; const v = view(q, base, { value: rec.ans[q.i], no: String(no) }), r = rec.res[q.i], done = x => { rec.res[q.i] = x; K.attempt(id).set('res', { ...rec.res }); settle(rec); top(); }; if (r.m === null) wait2(q, v, rec, done, r); else { v.show(r); if (r.parts) parts(q, v, r); appealable(q, v, rec, done); } return v.el;
     }))));
-    top(); el.replaceChildren(bar(leave), h('div', { class: 'xstage' }, h('div', { class: 'paper sheet done' }, h('div', { class: 'phead' }, h('span', {}, 'جامعة التراكات'), h('span', {}, `${C.code} · ${nameOf(C, k)}`)), head, list))); if (fresh) $('.xstage', el).scrollTop = 0; dropPencil();
+    top(); el.replaceChildren(bar(leave), h('div', { class: 'xstage' }, h('div', { class: 'paper sheet done' }, h('div', { class: 'phead' }, h('span', {}, 'جامعة التراكات'), h('span', {}, `${C.code} · ${t === 'hw' ? `اسايمنت ${n}` : nameOf(C, k)}`)), head, list))); if (fresh) $('.xstage', el).scrollTop = 0; dropPencil();
   };
   const parts = (q, v, r) => { const li = $$('.rub li', v.el); r.parts.forEach((m, i) => { if (li[i]) $('b', li[i]).textContent = `${num(m)} / ${q.r[i][1]}`; }); const a = $('.after', v.el); a.prepend(h('p', { class: 'mini' }, r.by === 'claude' ? 'صحّحه Claude بمعايير الدرجات.' : 'إنت اللي صحّحته بالإجابة النموذجية.')); };
   /* an essay nobody could mark: he compares it with the model answer and marks each line himself; a dead code runner: try again */
