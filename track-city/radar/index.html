@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رادار البرمجة والداتا</title>
+<meta name="claude:search" content="Arabic (Egyptian) directory of sources for following programming news, AI news, AI tools and data analysis: YouTube channels, sites, newsletters, X, Facebook, Instagram, GitHub, Telegram, podcasts and apps. Search, filter by topic, platform and language, and tick what you follow. Includes a ten-source starter list and a seven-day data analyst routine. Black, white and mint, right to left. Also: resource hub, link list, follow list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Kufam:wght@700;900&family=Readex+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="../city/bar.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0c);--ink:light-dark(#0b0c0b,#f3f6f4);--soft:light-dark(#555a57,#a9b0ac);--line:light-dark(#d9dddb,#2c302e);--mint:light-dark(#b8f5d0,#b8f5d0);--mark:light-dark(#0b0c0b,#b8f5d0);--onmark:light-dark(#fff,#0b0c0b);--night:light-dark(#0b0c0b,#171a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Alexandria,Tahoma,sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+bdi{unicode-bidi:isolate}
+
+.top{display:grid;grid-template-columns:1fr 1fr;min-height:min(600px,86vh)}
+.field{background:var(--mint);color:#0b0c0b;padding:clamp(28px,4vw,56px) max(16px,4vw);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.field .num{font-size:clamp(110px,18vw,232px);line-height:.95;font-weight:700}
+.field .of{font-family:Alexandria,Tahoma,sans-serif;font-weight:500;font-size:clamp(18px,2vw,24px);line-height:1.45}
+.pulse{padding:clamp(28px,4vw,56px) max(16px,4vw);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:14px;align-items:center;font-weight:500}
+.bar div{display:flex;align-items:center;gap:10px}
+.bar i{display:block;height:34px;background:var(--mark);flex:none}
+.bar.old i{background:none;box-shadow:inset 0 0 0 2px var(--mark)}
+.bar b{font-family:Alexandria,Tahoma,sans-serif;font-size:19px}
+small,.note{font-size:14px;color:var(--soft)}
+
+.start{background:var(--night);color:#f3f6f4}
+.start .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:28px}
+.start h3{color:#b8f5d0;padding-bottom:12px}
+.start ol{list-style:none;margin:0;padding:0}
+.start li{border-top:1px solid #3b403d;padding:13px 0}
+.start li a{font-weight:600;font-size:18px}
+.start li span{display:block;color:#bcc3bf;font-size:15px}
+
+.week{background:var(--mint);color:#0b0c0b}
+.week .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px;border-top:3px solid #0b0c0b}
+.week article{padding:16px 12px 20px;border-inline-start:1px solid #0b0c0b55}
+.week article:first-child{border:0}
+.week article.now{background:#0b0c0b;color:#fff}
+.week h3{font-size:18px;margin-bottom:8px}
+.week ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.55}
+.week li{padding-block:6px}
+.week li a{font-weight:600}
+.week h2+p{margin-top:14px}
+.week .note{color:#24382c;margin-top:16px}
+
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);padding-block:14px 12px;padding-inline:max(16px,calc((100vw - 1240px)/2),4vw);display:grid;gap:10px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row button{flex:none;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-weight:500;font-size:15px}
+.row button:hover{border-color:var(--ink)}
+.row button[aria-pressed=true]{background:var(--mark);color:var(--onmark);border-color:var(--mark)}
+#tabs button{font-family:Alexandria,Tahoma,sans-serif;border-radius:6px}
+#q{width:100%;min-height:48px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:8px 16px;font-size:16px}
+#q::placeholder{color:var(--soft)}
+.find{display:flex;gap:10px;align-items:center}
+.find input{flex:1}
+#clear{flex:none;min-height:48px;padding:0 16px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.group{padding-top:40px}
+.group h2{font-size:clamp(22px,2.4vw,28px);border-bottom:2px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.group h2 span{font-size:16px;font-weight:500;color:var(--soft)}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,56px)}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:15px 0;border-bottom:1px solid var(--line);align-content:start}
+.it a{font-weight:600;font-size:17px;justify-self:start}
+.it p{font-size:15px;line-height:1.55;color:var(--soft);grid-column:1}
+.it .meta{font-size:14px;grid-column:1;display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--soft)}
+.it .meta b{color:var(--ink);font-weight:600}
+.it button{grid-column:2;grid-row:1/4;align-self:center;min-height:44px;min-width:78px;border:1.5px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-size:14px;font-weight:500}
+.it button:hover{border-color:var(--ink)}
+.it button[aria-pressed=true]{background:var(--mint);color:#0b0c0b;border-color:var(--mint)}
+.none{padding-block:48px;font-size:18px}
+footer{border-top:2px solid var(--ink)}
+footer p+p{margin-top:10px}
+@media(max-width:1000px){.week .days{grid-template-columns:1fr 1fr}.week article{border:0;border-bottom:1px solid #0b0c0b55}}
+@media(max-width:760px){.top,.start .two,.list{grid-template-columns:1fr}.top{min-height:0}.field .num{font-size:128px}}
+@media(max-width:480px){.week .days{grid-template-columns:1fr}.bar{grid-template-columns:6.6em 1fr}#plats button,#tabs button{padding-inline:13px}}
+@media(max-height:620px){.tools{position:static}}
+</style></head><body>
+<nav class="citybar" aria-label="مدينة التراكات"><a href="../index.html"><span data-logo></span>مدينة التراكات</a><a href="../index.html#districts">لوحة المحطات</a></nav>
+<header class="top">
+  <div class="field"><h1>رادار البرمجة والداتا</h1><div><div class="num" id="total">255</div><p class="of">مصدر تتابع منهم كل جديد في البرمجة والـ<bdi>AI</bdi> وأدواته، ومنهم <span id="dcount">102</span> لتراك الداتا أناليسيس.</p></div></div>
+  <div class="pulse"><h2 id="finding">معظم القنوات هنا نزّلت فيديو في آخر أسبوع</h2><div id="bars"></div><small>آخر فيديو لكل قناة يوتيوب في القايمة، بتاريخ 27 ديسمبر 2026.</small></div>
+</header>
+
+<section class="band start"><h2>لو هتتابع عشرة بس، ابدأ بدول</h2><div class="two">
+<div><h3>البرمجة والـ<bdi>AI</bdi></h3><ol id="s1"></ol></div><div><h3>الداتا أناليسيس</h3><ol id="s2"></ol></div></div></section>
+
+<section class="band week"><h2>أسبوع الداتا أناليست</h2><p>من ربع لنص ساعة كل يوم: خبر واحد وتطبيق واحد. الأيام ماشية على مواعيد نزول النشرات والتحديات نفسها.</p><div class="days" id="days"></div><p class="note">النشرات والتحديات العالمية بتنزل بتوقيت أمريكا وأوروبا، فممكن توصلك بالليل.</p></section>
+
+<nav class="tools" aria-label="البحث والتصفية"><div class="row" id="tabs"></div><div class="find"><input id="q" type="search" placeholder="ابحث: Power BI، أدوات، بالعربي…" aria-label="ابحث في المصادر"><button id="clear" type="button">امسح</button></div><div class="row" id="plats"></div></nav>
+<main class="band" id="out" style="padding-top:0"></main>
+
+<nav class="citynext" data-next="radar" aria-label="أحياء تانية"></nav>
+<footer class="band"><h3>الروابط دي اتراجعت إزاي</h3>
+<p style="margin-top:12px">قنوات يوتيوب اتفتحت واحدة واحدة يوم 27 ديسمبر 2026 واتسجل تاريخ آخر فيديو. باقي الروابط ظهرت في نتايج البحث أو في صفحة القناة الرسمية نفسها. اللي مكتوب جنبها «ما اتأكدتش» مواقع معروفة بس ما قدرتش أفتحها وقت التجميع.</p>
+<p>أعداد المتابعين تقريبية من نتايج البحث. <span id="sv">علامة «تابعت» محفوظة على الجهاز ده.</span></p></footer>
+
+<script src="../city/stops.js"></script><script src="../city/bar.js"></script>
+<script>{
+const L={"3blue1brown":"2026-12-16","AICodeKing":"2026-12-27","AIDailyBrief":"2026-12-23","AIJasonZ":"2026-12-27","ALMunthirSaffan":"2026-12-18","AbdellatifSaidA":"2026-12-25","AbdelrahmanGamal":"2026-12-03","AdelNasim":"2026-12-16","Aitnewsportal":"2026-12-23","AlexTheAnalyst":"2026-12-24","AlmdrasaLTD":"2026-11-05","AndrejKarpathy":"2025-02-27","ByteByteGo":"2026-12-26","Codezilla":"2026-12-27","ColeMedin":"2026-12-21","Computerphile":"2026-12-22","CurbalEN":"2026-12-23","DataCamp":"2026-12-23","DataWithBaraa":"2026-12-24","Deeplearningai":"2026-12-16","DwarkeshPatel":"2026-12-27","ElzeroWebSchool":"2026-12-26","EssamMCT":"2026-12-27","Fireship":"2026-12-22","GarageEducation":"2026-06-27","GhareebElshaikh":"2026-12-26","GitHub":"2026-12-27","GoodlyChandeep":"2026-12-27","GoogleDevelopers":"2026-12-23","GregIsenberg":"2026-12-27","GuyInACube":"2026-12-22","HassounaAcademy":"2026-12-25","HowtoPowerBI":"2026-12-26","HuggingFace":"2026-12-17","IBMTechnology":"2026-12-27","KenJee_ds":"2026-12-21","KevinStratvert":"2026-12-23","LangChain":"2026-12-23","LatentSpacePod":"2026-12-26","LeilaGharani":"2026-12-01","LukeBarousse":"2026-12-15","MachineLearningStreetTalk":"2026-12-27","MavenAnalytics":"2026-12-23","Mazen_Analytics":"2026-12-22","MicrosoftPowerBI":"2026-12-15","MuhammedEssa":"2026-12-18","NateBJones":"2026-12-27","NeetCode":"2026-12-07","NetworkChuck":"2026-12-23","Omar.shaaban88":"2026-12-16","OpenAI":"2026-12-24","ProgrammingAdvices":"2026-12-15","PythonArab":"2026-12-27","SQLBI":"2026-12-21","SeattleDataGuy":"2026-12-15","SundasKhalid":"2026-12-25","Tableau":"2026-05-07","TechTricksArabic":"2026-12-26","TechWithTim":"2026-12-27","ThePrimeTimeagen":"2026-12-26","Thuvu5":"2026-12-20","TinaHuang1":"2026-12-21","TraversyMedia":"2026-12-26","TwoMinutePapers":"2026-12-26","WebDevSimplified":"2026-12-23","WesRoth":"2026-12-22","YannicKilcher":"2026-12-27","ahmedaboghaly2010":"2026-12-25","ahmednasef449":"2026-12-18","aiDotEngineer":"2026-12-27","aiexplained-official":"2026-12-17","ankitbansal6":"2026-12-26","anthropic-ai":"2026-12-17","averysmith":"2026-12-15","bigdata4756":"2026-08-09","chandoo_":"2026-12-14","claude":"2026-12-27","codebasics":"2026-12-25","cybersonic3379":"2026-12-27","datasclub":"2026-12-16","devahmed-elgendy":"2026-12-26","excelisfun":"2026-12-21","freecodecamp":"2026-12-16","googledeepmind":"2026-12-17","howiaipodcast":"2026-12-25","indydevdan":"2026-12-21","khaledshaaban":"2026-12-11","lexfridman":"2026-12-20","mahmoudabdellahi":"2026-12-26","matthew_berman":"2026-12-27","mo-chen":"2026-12-15","mohamedalassaal":"2026-12-27","mreflow":"2026-12-23","pragmaticengineer":"2026-12-27","samwitteveenai":"2026-12-27","statquest":"2026-12-09","syntaxfm":"2026-12-23","techTFQ":"2026-12-16","theAIsearch":"2026-12-27","theo":"2026-12-27","yehiatech":"2026-12-27"};
+// [name, url, platform, lang, description, unverified?]
+const Y='يوتيوب',W='موقع',N='نشرة',X='X',F='فيسبوك',I='انستجرام',G='GitHub',A='تطبيق',T='تليجرام',P='بودكاست',R='Reddit',D='Discord';
+const yt=h=>'https://www.youtube.com/@'+h, x=h=>'https://x.com/'+h, ig=h=>'https://www.instagram.com/'+h+'/', fb=h=>'https://www.facebook.com/'+h, gh=h=>'https://github.com/'+h, rd=h=>'https://www.reddit.com/r/'+h+'/';
+const S=[
+['dev','أخبار البرمجة',[
+ ['مواقع ونشرات الأخبار',[
+ ['Hacker News','https://news.ycombinator.com/',W,'en','أول مكان بيطلع فيه الخبر التقني، والنقاش تحته أهم من الخبر.'],
+ ['daily.dev','https://daily.dev/',W,'en','بيجمع مقالات من أكتر من 2000 مصدر حسب اللغات اللي بتختارها.'],
+ ['TLDR','https://tldr.tech/',N,'en','ملخص يومي لأخبار التقنية والبرمجة على الإيميل، خمس دقايق قراية.'],
+ ['Techmeme','https://www.techmeme.com/',W,'en','عناوين شركات التقنية مترتبة بالأهمية طول اليوم.'],
+ ['Bytes','https://bytes.dev/',N,'en','أخبار JavaScript بأسلوب خفيف، من فريق Fireship.'],
+ ['Console.dev','https://console.dev/',N,'en','نشرة أسبوعية لأدوات المبرمجين الجديدة والنسخ التجريبية.'],
+ ['DEV Community','https://dev.to/',W,'en','مقالات وشروحات بيكتبها مبرمجين.'],
+ ['Lobsters','https://lobste.rs/',W,'en','زي Hacker News بس أصغر وتقني أكتر.',1],
+ ['البوابة التقنية','https://aitnews.com/',W,'ar','أخبار تقنية وذكاء اصطناعي بالعربي كل يوم.'],
+ ['عالم التقنية','https://www.tech-wd.com/',W,'ar','موقع عربي شغال من 2008: أخبار ومراجعات وأعمال.'],
+ ['أراجيك، أخبار على السريع','https://news.arageek.com/',W,'ar','أخبار قصيرة مترتبة بالوقت.'],
+ ['أكاديمية حسوب','https://academy.hsoub.com/',W,'ar','مقالات ودروس برمجة مكتوبة بالعربي.'],
+ ['roadmap.sh','https://roadmap.sh/',W,'en','خرايط طريق لكل تراك برمجة، خطوة بخطوة.']]],
+ ['يوتيوب عربي',[
+ ['Codezilla',yt('Codezilla'),Y,'ar','تجارب أدوات وأخبار برمجة بالمصري.'],
+ ['Yehia Tech',yt('yehiatech'),Y,'ar','مهندس بخبرة أكتر من 10 سنين: هندسة برمجيات وكارير.'],
+ ['Elzero Web School',yt('ElzeroWebSchool'),Y,'ar','أشهر كورسات ويب بالعربي، وبتتحدّث لسه.'],
+ ['Programming Advices',yt('ProgrammingAdvices'),Y,'ar','أساسيات البرمجة وحل المشكلات من الصفر.'],
+ ['Hassouna Academy',yt('HassounaAcademy'),Y,'ar','كورسات برمجة ومشاريع كاملة.'],
+ ['Ahmed El-Gendy',yt('devahmed-elgendy'),Y,'ar','برمجة وعلوم حاسب بشرح مبسط.'],
+ ['Python Arabic Community',yt('PythonArab'),Y,'ar','مجتمع بايثون العربي: شروحات ولقاءات.'],
+ ['Adel Nasim',yt('AdelNasim'),Y,'ar','كورسات برمجة بمشاريع حقيقية.'],
+ ['Abdelrahman Gamal',yt('AbdelrahmanGamal'),Y,'ar','كورسات ويب وتطبيقات.'],
+ ['Learn with Muhammed Essa',yt('MuhammedEssa'),Y,'ar','لغات برمجة وويب وأمن معلومات.'],
+ ['المدرسة Almdrasa',yt('AlmdrasaLTD'),Y,'ar','تعليم برمجة بالعربي ونصايح للمبتدئين.']]],
+ ['يوتيوب إنجليزي',[
+ ['Fireship',yt('Fireship'),Y,'en','الخبر في كام دقيقة بسرعة وسخرية.'],
+ ['The PrimeTime',yt('ThePrimeTimeagen'),Y,'en','ردود فعل يومية على أخبار ومقالات البرمجة.'],
+ ['Theo, t3.gg',yt('theo'),Y,'en','رأي مفصل في أخبار الويب وأدوات الـAI.'],
+ ['The Pragmatic Engineer',yt('pragmaticengineer'),Y,'en','لقاءات مع مهندسين كبار عن الشغل الحقيقي.'],
+ ['ByteByteGo',yt('ByteByteGo'),Y,'en','تصميم أنظمة برسومات واضحة.'],
+ ['Syntax',yt('syntaxfm'),Y,'en','أخبار ونقاشات ويب.'],
+ ['freeCodeCamp',yt('freecodecamp'),Y,'en','كورسات كاملة مجانية بالساعات.'],
+ ['NetworkChuck',yt('NetworkChuck'),Y,'en','شبكات ولينكس وAI بحماس.'],
+ ['Tech With Tim',yt('TechWithTim'),Y,'en','بايثون ومشاريع وكارير.'],
+ ['Traversy Media',yt('TraversyMedia'),Y,'en','ويب من الأساسيات للمشاريع.'],
+ ['Web Dev Simplified',yt('WebDevSimplified'),Y,'en','مفاهيم الويب الصعبة بشرح قصير.'],
+ ['NeetCode',yt('NeetCode'),Y,'en','تحضير انترفيو وحل مسائل.'],
+ ['Computerphile',yt('Computerphile'),Y,'en','علوم حاسب من أساتذة جامعة.'],
+ ['GitHub',yt('GitHub'),Y,'en','جديد GitHub وCopilot من المصدر.'],
+ ['Google for Developers',yt('GoogleDevelopers'),Y,'en','جديد أدوات جوجل للمطورين.']]],
+ ['سوشيال وجروبات',[
+ ['Elzero Web School',fb('ElzeroWebSchool/'),F,'ar','صفحة المدرسة، حوالي 123 ألف متابع.'],
+ ['جروب Elzero',fb('groups/ElzeroWebSchool/'),F,'ar','اسأل فيه عن أي مشكلة في الويب.'],
+ ['Codezilla',fb('codezilla.channel/'),F,'ar','صفحة القناة.'],
+ ['Programming Advices',fb('ProgrammingAdvices/'),F,'ar','نصايح برمجة وكارير.'],
+ ['جروب Hassouna Academy',fb('groups/hassouna.academy/'),F,'ar','مجتمع الأكاديمية.'],
+ ['التراس حاسبات ومعلومات',fb('1274008209692307'),F,'ar','جروب مصري كبير لطلبة الحاسبات، حوالي 478 ألف عضو.'],
+ ['ThePrimeagen',x('ThePrimeagen'),X,'en','رأي ساخر وسريع في أخبار البرمجة.'],
+ ['Fireship',x('fireship_dev'),X,'en','حساب القناة.'],
+ ['عالم التقنية',x('techwd'),X,'ar','أخبار تقنية بالعربي.'],
+ ['Tiffany Janzen',ig('tiffintech'),I,'en','أخبار تقنية وAI في دقيقة، حوالي 767 ألف متابع.'],
+ ['Nilesh Hadalgi',ig('techie_programmer'),I,'en','نصايح بايثون وبرمجة، حوالي 888 ألف متابع.'],
+ ['Islam Codezilla',ig('islam_codezilla'),I,'ar','ريلز برمجة بالمصري.'],
+ ['Yehia Tech',ig('yehia.tech'),I,'ar','ريلز هندسة برمجيات.'],
+ ['Python Arabic',ig('python.ar'),I,'ar','بايثون بالعربي.'],
+ ['r/programming',rd('programming'),R,'en','أخبار ومقالات برمجة عامة.',1],
+ ['r/learnprogramming',rd('learnprogramming'),R,'en','أسئلة المبتدئين وإجاباتها.',1],
+ ['كلام في البرمجة','https://open.spotify.com/show/2mIGA4NMwJpYoZQN4cwQmB',P,'ar','بودكاست Yehia Tech.']]],
+ ['GitHub',[
+ ['GitHub Trending',gh('trending'),G,'en','المشاريع اللي الناس بتتكلم عنها النهارده، افتحها كل أسبوع.'],
+ ['developer-roadmap',gh('kamranahmedse/developer-roadmap'),G,'en','المشروع اللي ورا roadmap.sh.'],
+ ['build-your-own-x',gh('codecrafters-io/build-your-own-x'),G,'en','اعمل نسختك من قاعدة بيانات أو Git أو محرك بحث.'],
+ ['كتب برمجة مجانية بالعربي',gh('EbookFoundation/free-programming-books/blob/main/books/free-programming-books-ar.md'),G,'ar','القسم العربي من أكبر قايمة كتب مجانية.'],
+ ['كورسات مجانية بالعربي',gh('EbookFoundation/free-programming-books/blob/main/courses/free-courses-ar.md'),G,'ar','مئات الكورسات العربي مترتبة بالموضوع.'],
+ ['public-apis',gh('public-apis/public-apis'),G,'en','APIs مجانية تجيب منها بيانات لمشاريعك.']]],
+ ['تطبيقات موبايل',[
+ ['daily.dev','https://play.google.com/store/apps/details?id=dev.daily',A,'en','نفس الموقع بإشعارات على الموبايل.'],
+ ['Feedly','https://play.google.com/store/apps/details?id=com.devhd.feedly',A,'en','ضيف عليه المواقع والقنوات اللي هنا واقراها من مكان واحد.'],
+ ['Inoreader','https://play.google.com/store/apps/details?id=com.innologica.inoreader',A,'en','بديل Feedly وبيدعم السوشيال والنشرات.'],
+ ['Hacker News','https://play.google.com/store/apps/details?id=com.emergetools.hackernews',A,'en','تطبيق مفتوح المصدر لقراية Hacker News.']]]]],
+['ai','أخبار الـAI',[
+ ['مواقع ونشرات',[
+ ['The Batch','https://www.deeplearning.ai/the-batch/',N,'en','نشرة Andrew Ng الأسبوعية: الخبر ومعناه.'],
+ ['AINews','https://news.smol.ai/',N,'en','ملخص كل يوم شغل لنقاشات X وReddit وDiscord.'],
+ ['TLDR AI','https://tldr.tech/ai',N,'en','أهم أخبار الـAI كل يوم شغل.',1],
+ ['The Rundown AI','https://www.therundown.ai/',N,'en','نشرة يومية سهلة، أكتر من 2 مليون قارئ.',1],
+ ['Import AI','https://importai.substack.com/',N,'en','تحليل أسبوعي لأبحاث الـAI من Jack Clark.'],
+ ["Ben's Bites",'https://www.bensbites.com/',N,'en','للي بيبني منتجات بالـAI، مرتين في الأسبوع.'],
+ ['Latent Space','https://www.latent.space/',N,'en','مقالات وبودكاست لمهندسي الـAI.'],
+ ['Simon Willison','https://simonwillison.net/',W,'en','مدونة بتجرب كل موديل جديد بإيد مبرمج.']]],
+ ['قارن بين الموديلات',[
+ ['Artificial Analysis','https://artificialanalysis.ai/',W,'en','ذكاء وسرعة وسعر كل موديل، باختبارات مستقلة.'],
+ ['Arena','https://arena.ai/',W,'en','ترتيب الموديلات بتصويت الناس، كان اسمه LMArena.'],
+ ['LLM Stats','https://llm-stats.com/',W,'en','جداول مقارنة سريعة بين الموديلات.'],
+ ['Epoch AI','https://epoch.ai/',W,'en','رسومات وبيانات عن تطور الـAI، وتنفع كداتا سيت.',1]]],
+ ['يوتيوب',[
+ ['AI Explained',yt('aiexplained-official'),Y,'en','أهدى وأدق تحليل للموديلات الجديدة.'],
+ ['The AI Daily Brief',yt('AIDailyBrief'),Y,'en','نشرة أخبار AI يومية.'],
+ ['Matthew Berman',yt('matthew_berman'),Y,'en','أخبار وتجارب موديلات.'],
+ ['Wes Roth',yt('WesRoth'),Y,'en','متابعة لحظية لأخبار الشركات الكبيرة.'],
+ ['AI Search',yt('theAIsearch'),Y,'en','ملخص أسبوعي لكل اللي نزل.'],
+ ['Nate B Jones',yt('NateBJones'),Y,'en','معنى الأخبار دي لشغلك.'],
+ ['Two Minute Papers',yt('TwoMinutePapers'),Y,'en','أبحاث الـAI في دقايق.'],
+ ['Yannic Kilcher',yt('YannicKilcher'),Y,'en','شرح أبحاث بعمق.'],
+ ['Machine Learning Street Talk',yt('MachineLearningStreetTalk'),Y,'en','لقاءات طويلة مع باحثين.'],
+ ['Latent Space',yt('LatentSpacePod'),Y,'en','لقاءات مع اللي بيبنوا الأدوات.'],
+ ['Dwarkesh Patel',yt('DwarkeshPatel'),Y,'en','حوارات عميقة مع قادة المجال.'],
+ ['Lex Fridman',yt('lexfridman'),Y,'en','حوارات بالساعات مع أسماء كبيرة.'],
+ ['OpenAI',yt('OpenAI'),Y,'en','الإعلانات من المصدر.'],
+ ['Anthropic',yt('anthropic-ai'),Y,'en','أبحاث وإعلانات من المصدر.'],
+ ['Claude',yt('claude'),Y,'en','مميزات Claude الجديدة وطرق استخدامه.'],
+ ['Google DeepMind',yt('googledeepmind'),Y,'en','أبحاث وموديلات جوجل.'],
+ ['Hugging Face',yt('HuggingFace'),Y,'en','عالم الموديلات المفتوحة.'],
+ ['DeepLearning.AI',yt('Deeplearningai'),Y,'en','كورسات قصيرة ولقاءات.'],
+ ['البوابة التقنية',yt('Aitnewsportal'),Y,'ar','أخبار تقنية وAI بالعربي.'],
+ ['Mahmoud Abdellahi',yt('mahmoudabdellahi'),Y,'ar','مفاهيم الـAI والرياضة اللي وراها بالعربي.'],
+ ['Andrej Karpathy',yt('AndrejKarpathy'),Y,'en','مش أخبار: أحسن شرح لإزاي الـLLM شغال.'],
+ ['3Blue1Brown',yt('3blue1brown'),Y,'en','رياضة الشبكات العصبية بالرسوم المتحركة.']]],
+ ['X وتليجرام وسوشيال',[
+ ['Andrej Karpathy',x('karpathy'),X,'en','لو هتتابع واحد بس على X في الـAI.'],
+ ['Simon Willison',x('simonw'),X,'en','بيجرب كل حاجة جديدة ويكتب النتيجة.'],
+ ['The Rundown AI',x('TheRundownAI'),X,'en','أهم أخبار اليوم في بوست.'],
+ ['Rowan Cheung',x('rowancheung'),X,'en','ملخص كل يومين لإعلانات الشركات.'],
+ ['DAIR.AI',x('dair_ai'),X,'en','أهم أبحاث الأسبوع.'],
+ ['elvis',x('omarsar0'),X,'en','أبحاث ووكلاء AI بشرح عملي.'],
+ ['Zvi Mowshowitz',x('TheZvi'),X,'en','تجميعة أسبوعية طويلة لكل الأخبار.'],
+ ['Google DeepMind',x('GoogleDeepMind'),X,'en','إعلانات الموديلات أول ما تنزل.'],
+ ['Artificial Analysis',x('ArtificialAnlys'),X,'en','نتيجة كل موديل جديد بالأرقام.'],
+ ['Arena',x('arena'),X,'en','تغيّرات ترتيب الموديلات.'],
+ ['AI بالعربي',x('AIinArabic'),X,'ar','أخبار AI بالعربي.'],
+ ['البوابة التقنية',x('aitnews'),X,'ar','عناوين تقنية بالعربي.'],
+ ['أكاديمية الذكاء الاصطناعي',fb('p/أكاديمية-الذكاء-الإصطناعي-100066600494878/'),F,'ar','محتوى AI عربي، حوالي 90 ألف متابع.'],
+ ['الذكاء الاصطناعي ببساطة',fb('p/الذكاء-الاصطناعي-ببساطة-61571836268146/'),F,'ar','آخر الأخبار بشرح بسيط، حوالي 46 ألف.'],
+ ['البوابة التقنية',fb('aitnews/'),F,'ar','صفحة الموقع.'],
+ ['Rowan Cheung',ig('rowancheung'),I,'en','AI وروبوتات في ريلز، حوالي 441 ألف متابع.'],
+ ['Evolving AI',ig('evolving.ai'),I,'en','أخبار AI بالصور كل يوم.'],
+ ['Pavly Ayman، AI بالعربي',ig('ai_bilarabi'),I,'ar','AI بالعربي في ريلز.'],
+ ['Elites Zone','https://t.me/eliteszoneai',T,'ar','أخبار AI بالعربي والإنجليزي، قناة صغيرة.'],
+ ['Artificial Intelligence && Deep Learning','https://t.me/DeepLearning_ai',T,'en','أخبار وأبحاث، حوالي 60 ألف مشترك.'],
+ ['r/LocalLLaMA',rd('LocalLLaMA'),R,'en','الموديلات المفتوحة أول ما تنزل، بتجارب حقيقية.',1]]]]],
+['tools','أدوات الـAI',[
+ ['اعرف كل أداة جديدة',[
+ ['Product Hunt','https://www.producthunt.com/',W,'en','المنتجات اللي نزلت النهارده بتصويت الناس.'],
+ ["There's An AI For That",'https://theresanaiforthat.com/',W,'en','اكتب المهمة يطلعلك الأدوات اللي بتعملها.'],
+ ['Futurepedia','https://www.futurepedia.io/',W,'en','أكتر من 5000 أداة مترتبة بالاستخدام.'],
+ ['FutureTools','https://futuretools.io/',W,'en','قايمة أدوات Matt Wolfe المختارة.'],
+ ['Toolify','https://www.toolify.ai/',W,'en','دليل كبير بمقارنات وبدايل لكل أداة.'],
+ ['Hugging Face','https://huggingface.co/',W,'en','موديلات وتجارب مجانية تشتغل من المتصفح.']]],
+ ['يوتيوب عربي',[
+ ['تريكات Tech Tricks',yt('TechTricksArabic'),Y,'ar','أدوات AI مجانية ومدفوعة بشرح عملي.'],
+ ['Abdellatif Said',yt('AbdellatifSaidA'),Y,'ar','تجارب أدوات وبرمجة بالـAI.'],
+ ['المنذر سفان',yt('ALMunthirSaffan'),Y,'ar','دروس عربي عالية الجودة، منها Claude Code.'],
+ ['غريب الشيخ',yt('GhareebElshaikh'),Y,'ar','برمجة وأدوات AI وتعليم.'],
+ ['سايبر سونيك',yt('cybersonic3379'),Y,'ar','أدوات صور وفيديو بالـAI.']]],
+ ['يوتيوب إنجليزي',[
+ ['Matt Wolfe',yt('mreflow'),Y,'en','أشهر قناة لتجربة أدوات الـAI.'],
+ ['AI Engineer',yt('aiDotEngineer'),Y,'en','محاضرات مؤتمرات مهندسي الـAI.'],
+ ['Cole Medin',yt('ColeMedin'),Y,'en','بناء وكلاء AI وأتمتة.'],
+ ['IndyDevDan',yt('indydevdan'),Y,'en','البرمجة بالوكلاء بمستوى متقدم.'],
+ ['AICodeKing',yt('AICodeKing'),Y,'en','تجربة أدوات البرمجة بالـAI كل يوم.'],
+ ['Sam Witteveen',yt('samwitteveenai'),Y,'en','موديلات مفتوحة وتطبيقها.'],
+ ['AI Jason',yt('AIJasonZ'),Y,'en','مشاريع وأدوات AI.'],
+ ['How I AI',yt('howiaipodcast'),Y,'en','ناس بتوريك شاشتها وهي بتستخدم الـAI في الشغل.'],
+ ['Greg Isenberg',yt('GregIsenberg'),Y,'en','أفكار مشاريع مبنية على أدوات جديدة.'],
+ ['Tina Huang',yt('TinaHuang1'),Y,'en','تعلّم AI بسرعة، بخلفية داتا ساينس.'],
+ ['LangChain',yt('LangChain'),Y,'en','بناء تطبيقات ووكلاء بالـLLM.'],
+ ['IBM Technology',yt('IBMTechnology'),Y,'en','مفاهيم AI وداتا على سبورة.'],
+ ['Kevin Stratvert',yt('KevinStratvert'),Y,'en','شرح أدوات مايكروسوفت والـAI خطوة خطوة.']]],
+ ['تعلّم وجرّب',[
+ ['Claude Academy','https://www.anthropic.com/learn',W,'en','كورسات مجانية من Anthropic.'],
+ ['OpenAI Academy','https://academy.openai.com/',W,'en','كورسات ولقاءات من OpenAI.'],
+ ['Hugging Face Learn','https://huggingface.co/learn',W,'en','كورسات LLM ووكلاء وMCP.'],
+ ['generative-ai-for-beginners',gh('microsoft/generative-ai-for-beginners'),G,'en','21 درس من مايكروسوفت.'],
+ ['awesome-llm-apps',gh('Shubhamsaboo/awesome-llm-apps'),G,'en','أكتر من 100 تطبيق ووكيل AI جاهز تجربه.'],
+ ['awesome-generative-ai',gh('steven2358/awesome-generative-ai'),G,'en','قايمة مشاريع وخدمات AI مترتبة.'],
+ ['Matt Wolfe',ig('mr.eflow'),I,'en','أدوات AI في ريلز.'],
+ ['Matt Wolfe',x('mreflow'),X,'en','أدوات وأخبار أول بأول.']]]]],
+['data','الداتا أناليسيس',[
+ ['تابع الجديد في المجال',[
+ ['مدونة تحديثات Power BI','https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/bg-p/powerbiupdatesblog',W,'en','ملخص رسمي كل شهر بكل ميزة جديدة.',1],
+ ["What's new in Power BI",'https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new',W,'en','صفحة مايكروسوفت الرسمية للجديد واللي هيتلغي.'],
+ ['TLDR Data','https://signup.tldr.tech/data',N,'en','نشرة داتا يوم الاتنين والخميس.'],
+ ['Data Elixir','https://dataelixir.com/',N,'en','أحسن روابط داتا وAI كل أسبوع.'],
+ ['Analytics Engineering Roundup','https://roundup.getdbt.com/',N,'en','رايح فين مجال التحليلات، من مؤسس dbt.'],
+ ['KDnuggets','https://www.kdnuggets.com/',W,'en','مقالات SQL وبايثون وداتا ساينس.'],
+ ['SQLBI','https://www.sqlbi.com/',W,'en','المرجع الأول لـDAX والموديلنج.'],
+ ['Storytelling with Data','https://www.storytellingwithdata.com/',W,'en','إزاي تحكي قصة بالرسم البياني، وتحدي شهري.'],
+ ['FlowingData','https://flowingdata.com/',W,'en','رسومات بيانات تلهمك.'],
+ ['مدونة Tableau','https://www.tableau.com/blog',W,'en','جديد Tableau وتجميعة شهرية لشغل المجتمع.'],
+ ['datanerd.tech','https://datanerd.tech/',W,'en','المهارات المطلوبة فعلا من إعلانات الوظايف.'],
+ ['Chandoo','https://chandoo.org/wp/',W,'en','إكسيل وPower BI بأمثلة جاهزة.']]],
+ ['يوتيوب عربي',[
+ ['داتا ساينس بالعربي',yt('ahmedaboghaly2010'),Y,'ar','تحليل بيانات للمبتدئين بشرح مصري.'],
+ ['Mazen Analytics',yt('Mazen_Analytics'),Y,'ar','المجال والكارير والمرتبات.'],
+ ['اتعلم مع العسال',yt('mohamedalassaal'),Y,'ar','إكسيل وتحليل بيانات وشغل، حوالي 887 ألف مشترك.'],
+ ['عصام الصياد',yt('EssamMCT'),Y,'ar','إكسيل وPower BI وسرد البيانات، حوالي 621 ألف.'],
+ ['Khaled Shaaban',yt('khaledshaaban'),Y,'ar','دبلومة كاملة إكسيل وPower BI.'],
+ ['نادي تحليل البيانات',yt('datasclub'),Y,'ar','أساسيات التحليل بشكل عملي.'],
+ ['مدرسة تحليل البيانات',yt('Omar.shaaban88'),Y,'ar','مسار تحليل بيانات للمبتدئين.'],
+ ['Ahmed Nasef',yt('ahmednasef449'),Y,'ar','Power BI وتحليل بيانات.'],
+ ['Big Data بالعربي',yt('bigdata4756'),Y,'ar','لما تحب تكبر ناحية هندسة البيانات.'],
+ ['Garage Education',yt('GarageEducation'),Y,'ar','هندسة بيانات وأنظمة بعمق.']]],
+ ['يوتيوب إنجليزي',[
+ ['Alex The Analyst',yt('AlexTheAnalyst'),Y,'en','بوت كامب مجاني كامل، نسخة 2026.'],
+ ['Luke Barousse',yt('LukeBarousse'),Y,'en','كورس 35 ساعة مجاني وبيانات سوق الشغل.'],
+ ['Data with Baraa',yt('DataWithBaraa'),Y,'en','أوضح شرح SQL ومشاريع كاملة.'],
+ ['Maven Analytics',yt('MavenAnalytics'),Y,'en','تحليل عملي وداتا سيت مجانية.'],
+ ['Microsoft Power BI',yt('MicrosoftPowerBI'),Y,'en','فيديو التحديث الشهري من المصدر.'],
+ ['How to Power BI',yt('HowtoPowerBI'),Y,'en','تصميم تقارير وتحديثات الشهر.'],
+ ['Guy in a Cube',yt('GuyInACube'),Y,'en','Power BI وFabric كل أسبوع.'],
+ ['SQLBI',yt('SQLBI'),Y,'en','DAX من اللي كتبوا كتبه.'],
+ ['Goodly',yt('GoodlyChandeep'),Y,'en','Power Query وDAX بأفكار ذكية.'],
+ ['Curbal',yt('CurbalEN'),Y,'en','Power BI بحلول لمشاكل حقيقية.'],
+ ['Leila Gharani',yt('LeilaGharani'),Y,'en','إكسيل، أشهر قناة في المجال.'],
+ ['Chandoo',yt('chandoo_'),Y,'en','إكسيل ولوحات وشغل محللين.'],
+ ['excelisfun',yt('excelisfun'),Y,'en','إكسيل وPower Query من أستاذ جامعي.'],
+ ['StatQuest',yt('statquest'),Y,'en','الإحصاء أخيرا مفهوم.'],
+ ['techTFQ',yt('techTFQ'),Y,'en','SQL وأسئلة انترفيو.'],
+ ['Ankit Bansal',yt('ankitbansal6'),Y,'en','SQL متقدم بأسئلة شركات.'],
+ ['codebasics',yt('codebasics'),Y,'en','مشاريع داتا من أولها لآخرها.'],
+ ['Mo Chen',yt('mo-chen'),Y,'en','مشاريع بورتفوليو وAI للمحللين.'],
+ ['Thu Vu',yt('Thuvu5'),Y,'en','داتا وبايثون وAI ومشاريع.'],
+ ['Avery Smith',yt('averysmith'),Y,'en','إزاي تاخد أول شغلانة داتا.'],
+ ['Sundas Khalid',yt('SundasKhalid'),Y,'en','كارير داتا وانترفيوهات جوجل.'],
+ ['Seattle Data Guy',yt('SeattleDataGuy'),Y,'en','هندسة البيانات ومستقبل المجال.'],
+ ['Ken Jee',yt('KenJee_ds'),Y,'en','داتا ساينس وAI وكارير.'],
+ ['DataCamp',yt('DataCamp'),Y,'en','شروحات أدوات داتا وAI.'],
+ ['Tableau',yt('Tableau'),Y,'en','القناة الرسمية، ومسابقة Iron Viz.']]],
+ ['تدريب وداتا سيت',[
+ ['Maven Data Playground','https://mavenanalytics.io/data-playground',W,'en','أكتر من 65 داتا سيت مجانية، وتحدي شهري.'],
+ ['Maven Guided Projects','https://mavenanalytics.io/guided-projects',W,'en','مشاريع إكسيل وPower BI وTableau خطوة خطوة.'],
+ ['DataLemur','https://datalemur.com/',W,'en','أسئلة SQL من انترفيوهات حقيقية.'],
+ ['StrataScratch','https://platform.stratascratch.com/coding',W,'en','أكتر من 1000 سؤال SQL وبايثون من شركات.'],
+ ['SQLBolt','https://sqlbolt.com/',W,'en','ابدأ SQL من الصفر جوه المتصفح.',1],
+ ['PgExercises','https://pgexercises.com/',W,'en','تمارين SQL متدرجة على PostgreSQL.',1],
+ ['Kaggle','https://www.kaggle.com/datasets',W,'en','أكبر مكتبة داتا سيت وكورسات قصيرة.'],
+ ['Makeover Monday','https://www.makeovermonday.co.uk/',W,'en','كل اتنين داتا جديدة تعيد رسمها.'],
+ ['Workout Wednesday','https://www.workout-wednesday.com/',W,'en','كل أربع تحدي Power BI أو Tableau.'],
+ ['Tableau Public','https://public.tableau.com/',W,'en','اتفرج على داشبوردات العالم وانشر شغلك.'],
+ ['DAX Guide','https://dax.guide/',W,'en','كل دالة DAX بمثال.'],
+ ['DAX Patterns','https://www.daxpatterns.com/',W,'en','حلول جاهزة لأشهر الحسابات.']]],
+ ['GitHub للداتا',[
+ ['awesome-data-analysis',gh('PavelGrigoryevDS/awesome-data-analysis'),G,'en','أكتر من 500 مصدر داتا في صفحة واحدة.'],
+ ['sql-data-warehouse-project',gh('DataWithBaraa/sql-data-warehouse-project'),G,'en','مشروع مخزن بيانات كامل للبورتفوليو.'],
+ ['PortfolioProjects',gh('AlexTheAnalyst/PortfolioProjects'),G,'en','ملفات مشاريع Alex The Analyst.'],
+ ['tidytuesday',gh('rfordatascience/tidytuesday'),G,'en','داتا سيت جديدة كل تلات، بكود R وPython.'],
+ ['awesome-public-datasets',gh('awesomedata/awesome-public-datasets'),G,'en','داتا سيت مفتوحة مترتبة بالمجال.'],
+ ['Data-Science-For-Beginners',gh('microsoft/Data-Science-For-Beginners'),G,'en','منهج مايكروسوفت: 20 درس في 10 أسابيع.'],
+ ['data-analyst-roadmap',gh('Stan-Wangg/data-analyst-roadmap'),G,'en','إكسيل ثم SQL ثم Power BI في 6 مراحل.']]],
+ ['سوشيال وجروبات',[
+ ['Mazen Analytics',fb('p/Mazen-Analytics-61574850891296/'),F,'ar','محلل بيانات من القاهرة، حوالي 84 ألف متابع.'],
+ ['اتعلم مع العسال',fb('alassaal'),F,'ar','إكسيل وتحليل بيانات.'],
+ ['Khaled Shaaban',fb('KhaledShaabanOfficial'),F,'ar','إكسيل وPower BI.'],
+ ['Statistical Analysis, Egypt',fb('ibrahimtahaaboalazm/'),F,'ar','تحليل إحصائي وSPSS، حوالي 393 ألف إعجاب.'],
+ ['The DataLyst',fb('TheDataLyst/'),F,'ar','مصادر تعلم للمبتدئين.'],
+ ['Guy in a Cube',fb('GuyInACube/'),F,'en','Power BI وFabric.'],
+ ['Power BI User Group',fb('pbiusergroup/'),F,'en','مجتمع مستخدمي Power BI.'],
+ ['Mazen Analytics',ig('mazen.analytics'),I,'ar','داتا في ريلز بالمصري.'],
+ ['محمد العسال',ig('mh.alassal'),I,'ar','نصايح إكسيل وداتا.'],
+ ['Data Analyst Duo',ig('dataanalystduo'),I,'en','SQL وPower BI وبايثون، حوالي 130 ألف متابع.'],
+ ['Lorenzo Rosa',ig('loresowhat'),I,'en','كارير داتا، حوالي 172 ألف متابع.'],
+ ['Megan Lieu',ig('meglovesdata'),I,'en','داتا وAI وكارير، حوالي 219 ألف متابع.'],
+ ['Chandoo',ig('chandoo.xlsx'),I,'en','تريكات إكسيل.'],
+ ['Leila Gharani',ig('lgharani'),I,'en','تريكات إكسيل في ريلز.'],
+ ['Alex Freberg',x('Alex_TheAnalyst'),X,'en','كارير ومهارات محلل البيانات.'],
+ ['Luke Barousse',x('LukeBarousse'),X,'en','بيانات سوق شغل الداتا.'],
+ ['How to Power BI',x('HowToPowerBI'),X,'en','كل تحديث Power BI في بوست.'],
+ ['Microsoft Power BI',x('MSPowerBI'),X,'en','الحساب الرسمي.'],
+ ['Guy in a Cube',x('GuyInACube'),X,'en','Power BI وFabric.'],
+ ['Marco Russo',x('marcorus'),X,'en','DAX من SQLBI.'],
+ ['Reza Rad',x('Rad_Reza'),X,'en','نشرة RADACAD الأسبوعية.'],
+ ['Analytics Community','https://t.me/Analytics_Community',T,'ar','مجتمع Mazen Analytics على تليجرام.'],
+ ['Data Science & Data Analysis','https://t.me/DataScienceM',T,'en','شروحات بايثون وتحليل بيانات.'],
+ ['Data with Baraa','https://discord.gg/gsVJbMxKcA',D,'en','سيرفر القناة، اسأل عن SQL والمشاريع.'],
+ ['codebasics','https://discord.gg/r42Kbuk',D,'en','مجتمع كبير لمتعلمي الداتا.'],
+ ['r/dataanalysis',rd('dataanalysis'),R,'en','نقاشات ومراجعة مشاريع محللين.',1],
+ ['r/PowerBI',rd('PowerBI'),R,'en','أسرع مكان تلاقي فيه حل لمشكلة Power BI.',1],
+ ['r/SQL',rd('SQL'),R,'en','أسئلة وحلول SQL.',1]]],
+ ['بودكاست وأدوات AI للمحلل',[
+ ['Analytics Power Hour','https://analyticshour.io/',P,'en','حلقة كل تلاتين عن شغل المحللين.'],
+ ['DataFramed','https://www.datacamp.com/podcast',P,'en','لقاءات داتا وAI من DataCamp.'],
+ ['Super Data Science','https://www.superdatascience.com/podcast',P,'en','داتا ساينس وAI مع Jon Krohn.',1],
+ ['Julius AI','https://julius.ai/',W,'en','ارفع ملف واسأله، وبيوريك الكود اللي كتبه.'],
+ ['Hex','https://hex.tech/',W,'en','نوتبوك SQL وبايثون بمساعد AI، وليه نسخة مجانية.',1]]],
+ ['مسار وفرص في مصر',[
+ ['خريطة محلل البيانات','https://roadmap.sh/data-analyst',W,'en','تتعلم إيه الأول وإيه بعده.'],
+ ['مبادرة رواد مصر الرقمية DEPI','https://depi.gov.eg/',W,'ar','تدريب مجاني 6 شهور فيه تراك Data Analytics. تابع فتح الدفعات.'],
+ ['Mahara-Tech','https://maharatech.gov.eg/',W,'ar','كورسات ITI المجانية أونلاين.']]]]]
+];
+const all=[];S.forEach(([k,,g])=>g.forEach(([,l])=>l.forEach(i=>all.push({k,i}))));
+const mon=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const last=i=>i[2]===Y&&L[decodeURI(i[1]).split('/@')[1]];
+const day=s=>{const[y,m,d]=s.split('-');return +d+' '+mon[m-1]+(y==='2026'?'':' '+y)};
+const $=i=>document.getElementById(i), find=u=>all.find(o=>o.i[1]===u).i;
+const link=i=>`<a href="${i[1]}" target="_blank" rel="noopener"><bdi>${i[0]}</bdi></a>`;
+
+$('total').textContent=all.length;$('dcount').textContent=all.filter(o=>o.k==='data').length;
+const ages=all.map(o=>last(o.i)).filter(Boolean).map(s=>Math.round((Date.UTC(2026,11,27)-Date.parse(s))/864e5));
+const bins=[['آخر 3 أيام',0,3],['آخر أسبوع',4,7],['آخر أسبوعين',8,14],['آخر شهر',15,31],['أقدم من شهر',32,1e9]].map(([n,a,b])=>[n,ages.filter(d=>d>=a&&d<=b).length]);
+const mx=Math.max(...bins.map(b=>b[1]));
+$('bars').innerHTML=bins.map(([n,c],j)=>`<div class="bar${j===4?' old':''}" style="margin-bottom:10px"><span>${n}</span><div><i style="width:${c/mx*82}%"></i><b>${c}</b></div></div>`).join('');
+$('finding').textContent=`${bins[0][1]+bins[1][1]} قناة من ${ages.length} نزّلت فيديو في آخر أسبوع`;
+
+const st=(id,l)=>$(id).innerHTML=l.map(([u,d])=>`<li>${link(find(u))}<span>${d}</span></li>`).join('');
+st('s1',[['https://daily.dev/','أخبار البرمجة على مزاجك، نزّل التطبيق كمان'],[yt('Fireship'),'أهم خبر في كام دقيقة'],[yt('Codezilla'),'الأخبار والأدوات بالمصري'],['https://www.deeplearning.ai/the-batch/','ملخص الـAI كل أسبوع'],['https://www.producthunt.com/','كل أداة جديدة يوم نزولها']]);
+st('s2',[[yt('ahmedaboghaly2010'),'تحليل بيانات بالعربي للمبتدئين'],[yt('AlexTheAnalyst'),'بوت كامب كامل مجاني'],[yt('HowtoPowerBI'),'كل جديد Power BI بالشرح'],['https://dataelixir.com/','نشرة أسبوعية واحدة تكفيك'],['https://mavenanalytics.io/data-playground','داتا تتدرب عليها وتعمل منها بورتفوليو']]);
+
+const wk=[['السبت',6,[["https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new",'شوف إيه الجديد في Power BI'],[yt('HowtoPowerBI'),'فيديو واحد وطبّقه']]],
+['الأحد',0,[['https://datalemur.com/','حل سؤال SQL واحد'],[yt('statquest'),'مفهوم إحصاء']]],
+['الاتنين',1,[['https://signup.tldr.tech/data','العدد الأول من النشرة'],['https://www.makeovermonday.co.uk/','داتا الأسبوع، ارسمها بطريقتك']]],
+['التلات',2,[['https://dataelixir.com/','النشرة الأسبوعية'],[gh('rfordatascience/tidytuesday'),'حلّل داتا الأسبوع ببايثون']]],
+['الأربع',3,[['https://www.workout-wednesday.com/','تحدي داشبورد جديد']]],
+['الخميس',4,[['https://signup.tldr.tech/data','العدد التاني من النشرة'],[yt('GoodlyChandeep'),'فكرة Power Query أو DAX']]],
+['الجمعة',5,[[yt('Mazen_Analytics'),'فيديو خفيف عن المجال'],['https://public.tableau.com/','انشر أحسن شغل عملته في الأسبوع']]]];
+const now=new Date().getDay();
+$('days').innerHTML=wk.map(([n,d,l])=>`<article class="${d===now?'now':''}"><h3>${n}${d===now?'، النهارده':''}</h3><ul>${l.map(([u,t])=>`<li>${link(find(u))}<br>${t}</li>`).join('')}</ul></article>`).join('');
+
+const CITY=window.CityLink,BX=CITY.box('radar/followed',m=>{fol=new Set(Object.keys(m));go();cityTally()}),cityTally=()=>CITY.report('radar',Math.min(10,fol.size),10);let fol=new Set(Object.keys(BX.map));
+const tabs=[['all','الكل'],...S.map(s=>[s[0],s[1]]),['mine','متابعاتي']], plats=['الكل','بالعربي',Y,W,N,X,F,I,G,A,T,P,R,D];
+let tab='all',plat='الكل',q='';
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u0652]/g,'');
+function chips(){
+ $('tabs').innerHTML=tabs.map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}">${n}${k==='mine'?' ('+fol.size+')':''}</button>`).join('');
+ $('plats').innerHTML=plats.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===plat}">${p}</button>`).join('');}
+function draw(){
+ const words=norm(q).split(/\s+/).filter(Boolean);
+ const ok=(i,t)=>(plat==='الكل'||(plat==='بالعربي'?i[3]==='ar':i[2]===plat))&&(tab!=='mine'||fol.has(i[1]))&&words.every(w=>norm([i[0],i[4],i[2],t,i[3]==='ar'?'عربي بالعربي':'انجليزي'].join(' ')).includes(w));
+ let h='';
+ S.forEach(([k,sn,gs])=>{if(tab!=='all'&&tab!=='mine'&&tab!==k)return;
+  gs.forEach(([gn,l])=>{const r=l.filter(i=>ok(i,sn+' '+gn));if(!r.length)return;
+   h+=`<section class="group"><h2>${tab==='all'||tab==='mine'?sn+'، ':''}${gn}<span>${r.length}</span></h2><div class="list">`+r.map(i=>{const d=last(i),f=fol.has(i[1]);
+    return `<div class="it">${link(i)}<p>${i[4]}</p><div class="meta"><b><bdi>${i[2]}</bdi></b><span>${i[3]==='ar'?'عربي':'إنجليزي'}</span>${d?`<span>آخر فيديو ${day(d)}</span>`:''}${i[5]?'<span>ما اتأكدتش</span>':''}</div><button type="button" data-f="${i[1]}" aria-pressed="${f}" aria-label="${f?'إلغاء متابعة':'تابعت'} ${i[0]}">${f?'متابَع':'تابعت'}</button></div>`}).join('')+'</div></section>'})});
+ $('out').innerHTML=h||`<p class="none">${tab==='mine'&&!fol.size?'لسه ما علّمتش على حاجة. دوس «تابعت» جنب أي مصدر وهيظهر هنا.':'مفيش مصدر بالمواصفات دي. جرّب كلمة تانية أو شيل الفلتر.'}</p>`;}
+const go=()=>{chips();draw()};
+const top_=()=>{const y=$('out').getBoundingClientRect().top;if(y<0)$('out').scrollIntoView()};
+const fromHash=()=>{const k=location.hash.slice(1);if(tabs.some(t=>t[0]===k)){tab=k;go();return true}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;history.replaceState(null,'','#'+tab);go();top_();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('plats').onclick=e=>{const b=e.target.closest('button');if(b){const s=$('plats').scrollLeft;plat=b.dataset.p;go();$('plats').scrollLeft=s;top_();$('plats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('q').oninput=e=>{q=e.target.value;draw()};
+$('clear').onclick=()=>{q=$('q').value='';plat='الكل';tab='all';go()};
+$('out').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;const u=b.dataset.f,on=!fol.has(u);on?fol.add(u):fol.delete(u);BX.set(u,on?1:null);cityTally();CITY.here('radar','الرادار','');
+ const s=$('tabs').scrollLeft;chips();$('tabs').scrollLeft=s;if(tab==='mine')draw();else{b.setAttribute('aria-pressed',on);b.textContent=on?'متابَع':'تابعت'}};
+addEventListener('hashchange',fromHash);CITY.onState(ok=>$('sv').textContent=ok?'علامة «تابعت» متخزّنة مع الموقع، وهتلاقيها على أي جهاز تفتحه من حسابك.':'علامة «تابعت» محفوظة على الجهاز ده بس.');
+if(!fromHash())go();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,plat,q}));
+const back=d=>{if(d&&d.tab){tab=d.tab;plat=d.plat;q=$('q').value=d.q||'';go()}};
+hot?.ready?hot.ready(back):back(hot?.data);
+}</script></body></html>

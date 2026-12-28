@@ -1,0 +1,4 @@
+strokes.json holds the stroke data of 134 characters copied unchanged from hanzi-writer-data 2.0.1.
+That data comes from the Make Me a Hanzi project, which derives it from the Arphic PL KaitiM GB and
+Arphic PL UKai fonts. It is distributed under the Arphic Public License, in ARPHICPL.txt beside this file.
+The pinyin and the Arabic meanings were added for this site.

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدينة التراكات</title>
+<meta name="claude:search" content="مدينة ثلاثية الأبعاد فيها عشر أحياء للتعلم بالعربي: مترو البرمجة، ومسار تحليل البيانات، ومسار البروبلم سولفينج، ورادار مصادر التقنية، وست لغات من الصفر للاحتراف: ألماني وفرنساوي وإسباني وإيطالي وصيني وإنجليزي، بدروس يوتيوب مرتبة وتقدم محفوظ. 3D learning city: programming, data analysis, problem solving, German, French, Spanish, Italian, Chinese, English.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@700;900&family=Readex+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="city/bar.css"><link rel="stylesheet" href="city/hub.css">
+</head><body>
+<a class="skip" href="#districts">روح على لوحة المحطات</a>
+<header class="citybar" id="bar">
+  <a href="#home" id="brand"><span data-logo></span><strong>مدينة التراكات</strong></a>
+  <nav aria-label="أقسام الموقع"><a class="wide" href="#districts">لوحة المحطات</a><a class="wide" href="#today">كلمة النهارده</a><button type="button" id="openFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>دوّر</span></button></nav>
+</header>
+<main>
+<section id="tour" aria-label="جولة في المدينة">
+  <div id="track"><div id="stage">
+    <div id="stills" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <nav id="pins" aria-label="معالم المدينة"></nav>
+    <div id="boot"><div class="puff a"></div><div class="puff b"></div><div class="puff c"></div><div class="mid"><span data-logo></span><p class="name">مدينة التراكات</p><div id="lamps" role="progressbar" aria-label="تحميل المدينة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div>
+    <button type="button" id="skip" hidden>عدّي الدخلة</button>
+  </div></div>
+  <div class="step hero" id="home">
+    <h1>مدينة التراكات</h1>
+    <div class="panel"><p>عشر أحياء حوالين ميدان واحد: برمجة وداتا وبروبلم سولفينج وأخبار المجال وست لغات. كل درس بتخلّصه بينوّر شباك في الحي بتاعه.</p>
+      <div class="acts"><a class="btn main" href="#square">ابدأ الجولة</a><a class="btn" id="resume" href="#districts">لوحة المحطات</a></div>
+      <p class="tip" id="tip">لفّ المدينة بصباعك يمين وشمال، ودوس على أي معلم تدخله.</p></div>
+  </div>
+  <article class="step" id="square"><div class="card">
+    <h2>ميدان اللوجو</h2>
+    <p>النصب ده مكان اللوجو. اختار الصورة وهتطلع عليه هنا، وفوق في كل صفحات المدينة. لحد وقتها واقف مكانها حرف التاء معمول قضبان.</p>
+    <div class="acts" id="logoActs"><label class="btn main" for="logoFile">اختار صورة اللوجو</label><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"><button type="button" class="btn" id="logoClear" hidden>رجّع حرف التاء</button></div>
+    <p class="tip" id="logoNote" role="status">أحسن حاجة صورة مربعة PNG بخلفية شفافة أو بيضا.</p>
+    <a class="next" href="#s-metro">المحطة الجاية: البرمجة</a></div></article>
+  <div id="stops"></div>
+  <div class="step end" id="skyline"><div class="card"><h2>دي المدينة كلها</h2><p>لفّ حواليها براحتك، أو انزل على لوحة المحطات واختار تركب منين.</p><div class="acts"><a class="btn main" href="#districts">لوحة المحطات</a><button type="button" class="btn" id="again">عيد الدخلة</button></div></div></div>
+</section>
+
+<section id="districts" class="band"><div class="in">
+  <h2>لوحة المحطات</h2>
+  <p class="lead">الشبابيك المنوّرة قدام كل حي هي نسبة اللي خلّصته منه.</p>
+  <ol id="board"></ol>
+  <p class="tip" id="sv">تقدمك محفوظ على الجهاز ده.</p>
+</div></section>
+
+<section id="today" class="band"><div class="in">
+  <div class="split"><h2>كلمة النهارده بست لغات</h2><div class="acts"><button type="button" class="btn" id="wPrev">اللي قبلها</button><button type="button" class="btn" id="wNext">كلمة تانية</button></div></div>
+  <div id="word" aria-live="polite"><p>الكلمات بتحمّل…</p></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><div class="cols">
+  <div><h2>اللينكات اتراجعت إزاي</h2><p>الدروس اللي جوه كل حي قوايمها اتفتحت على يوتيوب واحدة واحدة يومي 27 و28 ديسمبر 2026، واللي كان محذوف أو خاص ما دخلش. المكتبات الكبيرة متجمعة من صفحات القنوات ونتايج البحث في نفس اليومين. معلومات الكورسات والامتحانات من نتايج البحث والصفحات الرسمية، ومكتوب في كل صفحة بياناتها جاية منين.</p></div>
+  <div><h2>الأحياء</h2><ul id="foot"></ul></div>
+  <div><h2>المعمول بيه</h2><p>المدينة والمعالم متشكلين بالكود هنا فوق <a href="https://threejs.org/">three.js</a> (رخصة MIT). الخطوط Kufam وReadex Pro (رخصة OFL). بيانات رسم الحروف الصيني من <a href="https://hanziwriter.org/">Hanzi Writer</a> و<a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>.</p></div>
+</div></div></footer>
+
+<dialog id="find" aria-labelledby="findT"><form method="dialog"><h2 id="findT">دوّر في المدينة كلها</h2><button class="x" aria-label="اقفل البحث"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+<label for="q" class="sr">كلمة البحث</label><input id="q" type="search" autocomplete="off" placeholder="مثلًا: SQL، الماضي، IELTS، React"><p id="qn" role="status">اكتب كلمة، والبحث هيلف على كل الأحياء.</p><ul id="qr"></ul></dialog>
+
+<script src="city/stops.js"></script><script src="city/bar.js"></script><script src="city/hub.js"></script>
+</body></html>
