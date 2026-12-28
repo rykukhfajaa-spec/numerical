@@ -93,17 +93,19 @@ def pack(d):
     return r
 
 def walk(src, feed='', most=300):
-    g, out, read = start(src, feed, True); steps = []; err = None
+    g, out, read = start(src, feed, True); steps = []; err = None; seen = [0]
     def look(frame, event, arg):
         if frame.f_code.co_filename != '<me>': return None
         if event in ('line', 'return'):
-            if len(steps) >= most: raise Stop('steps')
+            seen[0] += 1
+            if len(steps) >= most or seen[0] > most * 20: raise Stop('steps')
             deep = []; f = frame
             while f is not None and f.f_code.co_filename == '<me>':
-                deep.append([f.f_code.co_name, pack(dict(f.f_locals))]); f = f.f_back
+                deep.append([f.f_code.co_name, pack(dict(g if f.f_code.co_name == '<module>' else f.f_locals))]); f = f.f_back
             if event == 'line' or frame.f_code.co_name != '<module>':
                 if not frame.f_code.co_name.startswith('<') or frame.f_code.co_name == '<module>':
-                    steps.append({'l': frame.f_lineno, 'v': deep[::-1], 'o': out.getvalue(), **({'r': show(arg)} if event == 'return' else {})})
+                    step = {'l': frame.f_lineno, 'v': deep[::-1], 'o': out.getvalue(), **({'r': show(arg)} if event == 'return' else {})}
+                    if not steps or steps[-1] != step: steps.append(step)
         return look
     with Swap(out, read):
         try:
