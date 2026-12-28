@@ -22,6 +22,24 @@ let bad = 0; const fail = (where, what) => { bad++; console.error('✗', where, 
 const kv = l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }, un = s => s.replace(/\\n/g, '\n');
 const split = (s, by) => s.split(by).map(x => x.trim()).filter(Boolean);
 
+/* a long query laid out clause by clause, the way it is typed in an editor. Gives the new text and where each old line went */
+const WIDE = 46, CLAUSE = /^(?:SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|LEFT JOIN|JOIN|UNION ALL|UNION)\b/;
+const pieces = (s, at) => { const out = []; let d = 0, q = false, from = 0; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === "'") q = !q; if (q) continue; if (c === '(') d++; else if (c === ')') d--; else if (!d && i > from) { const cut = at(s, i); if (cut >= 0) { out.push(s.slice(from, cut).trim()); from = cut; } } } out.push(s.slice(from).trim()); return out.filter(Boolean); };
+const spread = (s, pad, all) => {
+  const room = WIDE - pad.length; if (s.length <= room && !all) return [pad + s];
+  const C = pieces(s, (t, i) => /\s/.test(t[i - 1]) && CLAUSE.test(t.slice(i)) && !(/^JOIN/.test(t.slice(i)) && /LEFT\s$/.test(t.slice(0, i))) ? i : -1); if (C.length > 1) return C.flatMap(x => spread(x, pad));
+  const inner = /\((SELECT|VALUES)\b/.exec(s); if (inner) { let d = 0, q = false, z = inner.index; for (; z < s.length; z++) { if (s[z] === "'") q = !q; if (q) continue; if (s[z] === '(') d++; else if (s[z] === ')' && !--d) break; } const mid = s.slice(inner.index + 1, z), head = s.slice(0, inner.index + 1), rest = s.slice(z + 1).trim();
+    const body = inner[1] === 'VALUES' ? pieces(mid.slice(6).trim(), (t, i) => t[i - 1] === ',' ? i : -1).map(x => pad + '  ' + x) : spread(mid, pad + '  '), tail = !rest ? [')'] : /^[,;]/.test(rest) ? [')' + rest] : [')', rest];
+    return [pad + head + (inner[1] === 'VALUES' ? 'VALUES' : ''), ...body, pad + tail[0], ...(tail[1] ? spread(tail[1], pad) : [])]; }
+  for (const cut of [(t, i) => t[i - 1] === ',' ? i : -1, (t, i) => /\s/.test(t[i - 1]) && /^(AND|OR)\b/.test(t.slice(i)) && !/BETWEEN\s+\S+\s$/.test(t.slice(0, i)) ? i : -1]) { const I = pieces(s, cut); if (I.length > 1) { const rows = [I[0]]; I.slice(1).forEach(x => { const last = rows[rows.length - 1]; if ((last + ' ' + x).length <= room - (rows.length > 1 ? 2 : 0) && !/^(AND|OR)\b/.test(x)) rows[rows.length - 1] = last + ' ' + x; else rows.push(x); }); return rows.map((x, i) => pad + (i ? '  ' : '') + x); } }
+  return [pad + s];
+};
+const isLong = (...t) => t.some(x => x.split('\n').some(l => l.length > WIDE));
+const layout = (sql, where, C, all) => {
+  const at = [], rows = []; sql.split('\n').forEach(l => { at.push(rows.length + 1); rows.push(...spread(l.trim(), /^\s*/.exec(l)[0], all)); }); const text = rows.join('\n');
+  if (text !== sql) { const run = q => { try { return JSON.stringify(Q(C.make, q)); } catch (e) { return e.message; } }; if (!sql.includes('___') && run(sql) !== run(text)) fail(where, 'the laid out query gives something else:\n' + text); } return { text, at };
+};
+
 /* text -> blocks: [{at:'lec', head:'…', lines:[…], code:{name: '…'}}] */
 const blocks = (src, file) => {
   const out = []; let b = null, code = null;
@@ -70,6 +88,7 @@ const question = (b, C) => {
   else if (k === 'essay') { if (!q.model || !q.r) fail(at, 'no model answer or rubric'); }
   else if (k === 'match') { if (!q.p || q.p.length < 3 || q.p.some(x => x.length !== 2)) fail(at, 'pairs'); }
   else fail(at, 'unknown kind');
+  if (q.g === 'sql' && ['mcq', 'multi', 'out', 'fill', 'essay'].includes(k)) q.c = layout(q.c, at, C).text; if (k === 'sql' && q.sol) q.sol = layout(q.sol, at, C).text;
   if (!q.e && !['essay', 'code', 'sql'].includes(k)) fail(at, 'no explanation');
   return q;
 };
@@ -82,7 +101,7 @@ const slide = (b, C) => {
     const [a, v] = kv(l);
     if (/^n$/.test(a)) { const [i, t] = split(v, ' | '); (s.n ||= []).push([+i, t]); } else if (/^- /.test(l)) (s.i ||= []).push(l.slice(2));
     else if (a === 'ptr') { const [arr, vars] = split(v, ' | '); s.ptr = [arr, vars.split(/\s+/)]; } else if (a === 'in') s.in = un(v); else if (a === 'a' || a === 'b') s[a] = split(v, ' | ');
-    else if (a === 'flow') s.f = split(v, ' -> '); else if (a === 'box') (s.b ||= []).push(split(v, ' = ')); else if (a === 'cells') s.cells = v; else if (a === 'hi') s.hi = v.split('-').map(Number);
+    else if (a === 'flow') s.f = split(v, ' -> '); else if (a === 'box') { const i = v.indexOf(' = '); (s.b ||= []).push([v.slice(0, i).trim(), v.slice(i + 3).trim()]); } else if (a === 'cells') s.cells = v; else if (a === 'hi') s.hi = v.split('-').map(Number);
     else if (a === 'bar') { const [n, x, t] = split(v, ' | '); (s.bars ||= []).push([n, +x, t || '']); } else if (a === 'big') s.big = v; else if (a === 'fix') s.fix = un(v); else if (a === 'mark') s.mark = v;
     else if (a === 'step') { const [t, sql] = split(v, ' :: '); (s.st ||= []).push([t, sql]); } else text.push(l.trim());
   }
@@ -92,6 +111,7 @@ const slide = (b, C) => {
   if (k === 'table') { if (!s.g) fail(at, 'no query'); else s.r = Q(C.make, s.c); }
   if (k === 'steps') { s.st = s.st.map(([t, sql]) => { try { const r = Q(C.make, sql); return [t, sql, r]; } catch (e) { fail(at, e.message + ' in ' + sql); return [t, sql, { cols: [], rows: [] }]; } }); }
   if (!['say', 'code', 'err', 'trace', 'list', 'vs', 'flow', 'boxes', 'table', 'steps', 'cells', 'bars'].includes(k)) fail(at, 'unknown slide');
+  if (s.g && s.c) { const all = s.fix && isLong(s.c, s.fix), L = layout(s.c, at, C, all); s.c = L.text; if (s.fix) s.fix = layout(s.fix, at, C, all).text; if (s.n) s.n = s.n.map(([i, t]) => [L.at[i - 1], t]); } if (s.st) { const all = isLong(...s.st.map(x => x[1])); s.st = s.st.map(([t, sql, r]) => [t, layout(sql, at, C, all).text, r]); }
   if (k === 'vs' && !(s.a && s.b)) fail(at, 'two sides'); if (k === 'list' && !s.i) fail(at, 'no points'); if (k === 'flow' && !s.f) fail(at, 'no flow'); if (k === 'boxes' && !s.b) fail(at, 'no boxes');
   return s;
 };
@@ -117,4 +137,11 @@ const write = C => {
 };
 const want = process.argv.slice(2), files = fs.readdirSync(HERE).filter(f => f.endsWith('.txt') && (!want.length || want.includes(f.slice(0, -4))));
 for (const f of files) write(build(f));
+
+/* the catalogue the registration page opens with: every course without its slides and questions */
+const ORDER = ['cs101', 'da101', 'ps101', 'de101', 'fr101', 'es101', 'it101', 'zh101', 'en101'], have = ORDER.filter(id => fs.existsSync(`${CITY}uni/c/${id}.json`));
+fs.writeFileSync(`${CITY}uni/c/index.json`, '[\n' + have.map(id => {
+  const { meta, lec, q, hw } = JSON.parse(fs.readFileSync(`${CITY}uni/c/${id}.json`, 'utf8')), { code, name, short, lang, need, gain, after, project } = meta;
+  return JSON.stringify({ id, code, name, short, lang, need, gain, after, project, slides: lec.reduce((a, l) => a + l.s.length, 0), q: q.length, lec: lec.map(l => ({ t: l.t, goal: l.goal, do: l.do.length, v: l.v.map(v => Math.max(1, Math.round(v[2] / 60))) })), hw: hw.map(h => ({ after: h.after, t: h.t })) });
+}).join(',\n') + '\n]\n');
 if (bad) { console.error(bad + ' problems'); process.exit(1); }
