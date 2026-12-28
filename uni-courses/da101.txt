@@ -1,0 +1,2412 @@
+@course da101
+code: بيانات 101
+name: تحليل البيانات بـSQL
+short: تحليل البيانات
+lang: sql
+need: مفيش برمجة قبلها. لو أخدت برمجة 101 هتمشي أسرع.
+gain: تاخد سؤال من مدير، وتطلّع إجابته من الداتا، وتشرحها.
+after: باور بي آي أو pandas من «وردة البيانات».
+project: تحليل متجر أدوات مكتبية وكتابة توصية للمدير
+ma: PLaURcSHgAdEmemg9BIcbglChjG3U4YHqX
+ds: PLonOrMR73lKhrg82xRPIp6RuKJT-h5sQM
+pg: PLvsVwFBrUFQplD5VLJEntt7DUHSV8Jjij
+my: PLvsVwFBrUFQqjbfWjBh6N5I9YarRtl69x
+dc: PLaKH4x6WxzvIXwTEPFdS2OkowWyBDlZyq
+jt: PLVHw59G2jUp0
+es: PLOAujaaRDl5Q
+st: PLtsZ69x5q-X_MJj_iwBwpJaLg_C6JGiWW
+ms: PLJxaQ_vE5X8vfRkwwSKS6TU8FKUxL7sS1
+mp: PLaKH4x6WxzvKlFM-rZa-ZQ7uQ49lbRmRb
+qu: PLQ6yhhBbbdNo
+lk: PLQc5NCWN0ZtRqZbNZePcERwvMjdsThMGA
+vz: PLJxaQ_vE5X8umRs9n46EhCd8XHNaGqwrQ
+md: PLvsVwFBrUFQqQDLssCnLqs8qUDkyCNiwT
+```make
+CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, city TEXT, joined TEXT);
+INSERT INTO customers VALUES (1,'Sara','Cairo','2026-01-05'),(2,'Omar','Giza','2026-01-20'),(3,'Mona','Cairo','2026-02-11'),(4,'Ali','Alex','2026-02-28'),(5,'Nour',NULL,'2026-03-03'),(6,'Hana','Giza','2026-03-15'),(7,'Karim','Tanta','2026-04-02'),(8,'Laila','Alex','2026-04-19');
+CREATE TABLE products(id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER);
+INSERT INTO products VALUES (1,'Pen','Writing',10),(2,'Notebook','Paper',35),(3,'Bag','Bags',250),(4,'Marker','Writing',20),(5,'Sketchbook','Paper',60),(6,'Lunchbox','Bags',120),(7,'Stapler','Office',75);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, day TEXT, status TEXT);
+INSERT INTO orders VALUES (1,1,'2026-03-01','done'),(2,2,'2026-03-02','done'),(3,1,'2026-03-10','done'),(4,3,'2026-03-12','cancelled'),(5,4,'2026-04-01','done'),(6,6,'2026-04-03','done'),(7,2,'2026-04-08','done'),(8,1,'2026-04-20','done'),(9,3,'2026-05-02','done'),(10,6,'2026-05-05','cancelled'),(11,4,'2026-05-11','done'),(12,2,'2026-05-20','done');
+CREATE TABLE items(order_id INTEGER, product_id INTEGER, qty INTEGER);
+INSERT INTO items VALUES (1,1,5),(1,2,2),(2,3,1),(3,2,3),(3,4,2),(4,3,1),(5,5,1),(5,1,10),(6,2,1),(6,6,1),(7,4,4),(7,1,3),(8,3,1),(9,5,2),(9,2,2),(10,1,1),(11,4,5),(12,2,4),(12,5,1);
+```
+
+@lec السؤال قبل الداتا
+goal: تحوّل كلام المدير لسؤال يتقاس ; تعرف خطوات الشغل من أوله لآخره ; تفرّق بين رقم وقرار
+vid: ma 1 2 3
+vid: ds 16 17
+key: التحليل بيبدأ بقرار، مش بجدول.
+key: السؤال الكويس فيه: مين، وإيه، وإمتى، وبالنسبة لإيه.
+key: الخطوات: سؤال، ثم داتا، ثم تنضيف، ثم تحليل، ثم قصة، ثم قرار.
+key: الرقم لوحده مالوش معنى. قارنه بحاجة.
+key: لو الإجابة مش هتغيّر قرار، السؤال مش مهم.
+do: خد جملة «المبيعات وحشة» وحوّلها لـ3 أسئلة تتقاس.
+do: اختار محل تعرفه، واكتب قرار واحد ممكن الداتا تساعد فيه.
+
+@s say | المدير قال: المبيعات وحشة
+big: ؟
+وحشة بالنسبة لإيه؟ من إمتى؟ في أنهي فرع؟ الشغل بيبدأ هنا، قبل أي كود.
+
+@s vs | سؤال ينفع وسؤال ما ينفعش
+a: ما يتقاسش | المبيعات عاملة إيه؟ | الناس بتحبنا؟ | ليه بنخسر؟
+b: يتقاس | مبيعات أبريل قلّت كام في المية عن مارس؟ | كام زبون رجع اشترى تاني في 60 يوم؟ | أنهي 3 منتجات عليها أكبر إلغاء؟
+
+@s flow | الرحلة كاملة
+flow: سؤال -> داتا -> تنضيف -> تحليل -> قصة -> قرار
+
+@s bars | نفس الرقم، قصتين
+bar: مارس | 515 | 515
+bar: أبريل | 675 | 675
+bar: مايو | 490 | 490
+مايو 490. لوحده مالوش معنى. جنب أبريل بقى خبر: نزل 27%.
+
+@s ask | سؤال على الطاير
+أنهي سؤال يقدر المحلل يجاوبه بالداتا؟
+* كام طلب اتلغى في مايو مقارنة بأبريل؟
+- هل إحنا أحسن محل؟
+- الزباين مبسوطة؟
+> فيه مقياس، وفترة، ومقارنة.
+
+@s list | 4 أسئلة قبل ما تفتح الداتا
+- القرار إيه؟ ومين هياخده؟
+- الرقم ده بيتحسب إزاي بالظبط؟
+- هقارنه بإيه: الشهر اللي فات، ولا الهدف، ولا فرع تاني؟
+- لو طلع كبير هنعمل إيه؟ ولو طلع صغير؟
+
+@s say | المحل بتاعنا
+big: 4 جداول
+المادة كلها على متجر أدوات مكتبية: زباين، ومنتجات، وطلبات، وتفاصيل كل طلب. صغير عشان تراجع كل نتيجة بعينك.
+
+@q mcq
+مدير قال «عايزين نزوّد المبيعات». أول حاجة تعملها إيه؟
+* أسأله: أنهي مبيعات، وفي أنهي فترة، والهدف كام؟
+- أكتب استعلام يجمع كل حاجة
+- أعمل داشبورد بكل الأرقام
+- أنضّف الجداول كلها
+> من غير سؤال محدد هتطلّع أرقام كتير ومحدش هيستخدمها.
+
+@q order
+رتّب خطوات التحليل.
+```txt
+نحدد السؤال
+نجمع الداتا
+ننضّفها
+نحللها
+نحكي النتيجة
+```
+> كل خطوة بتبني على اللي قبلها، والسؤال هو اللي بيحدد الداتا.
+
+@q multi
+أنهي حاجات لازم تبقى موجودة في سؤال يتقاس؟
+* مقياس واضح
+* فترة زمنية
+* حاجة تتقارن بيها
+- لون الرسمة
+> مقياس، وفترة، ومقارنة. الشكل بييجي في الآخر.
+
+@q tf
+رقم «490 جنيه في مايو» لوحده __كفاية__ عشان ناخد قرار.
+= غلط | مش كفاية | لا يكفي | مش كافي | محتاج مقارنة
+> محتاج مقارنة: بالشهر اللي فات أو بالهدف.
+
+@q mcq
+مبيعات أبريل 675 ومايو 490. نسبة النزول تقريبًا؟
+* 27%
+- 38%
+- 18%
+- 73%
+> الفرق 185، على 675 (القديم) = 0.274.
+
+@q match
+وصّل نوع السؤال بمثاله.
+~ حصل إيه؟ = المبيعات نزلت 27% في مايو
+~ ليه حصل؟ = النزول كله من فئة الشنط
+~ هيحصل إيه؟ = المتوقع في يونيو 520
+~ نعمل إيه؟ = نرجّع عرض الشنط أسبوعين
+> دول أنواع التحليل الأربعة: وصفي، وتشخيصي، وتنبؤي، وتوجيهي.
+
+@q fill
+نسبة التغيّر = (الجديد ناقص القديم) على ___.
+= القديم | قديم | القيمة القديمة
+> دايمًا بتنسب للنقطة اللي بدأت منها.
+
+@q mcq
+طلع إن 80% من الإلغاءات من منتج واحد. إيه أحسن جملة للمدير؟
+* وقّف عرض المنتج ده وراجع سبب الإلغاء، لأنه 4 من كل 5 إلغاءات
+- عندنا إلغاءات كتير
+- دي 12 رسمة عن الإلغاءات
+- الداتا فيها 5 أعمدة
+> قرار، وسببه، ورقم يسنده.
+
+@q mcq x
+زبون اشترى مرتين في مايو. «عدد الزباين» في مايو يبقى كام لو هو الوحيد؟
+* 1، لأننا بنعد أشخاص مش طلبات
+- 2، لأن فيه طلبين
+- 0، لأنه قديم
+- على حسب المبلغ
+> تعريف المقياس قبل الحساب: طلب غير زبون.
+
+@q tf x
+لو المبيعات زادت من 100 لـ150، نسبة الزيادة __33%__.
+= غلط | 50% | 50 | %50 | ٥٠
+> 50 على 100 القديمة = 50%.
+
+@q mcq x
+أنهي سؤال «تشخيصي»؟
+* ليه مبيعات الجيزة نزلت في أبريل؟
+- كام مبيعات الجيزة في أبريل؟
+- مبيعات الجيزة هتبقى كام الشهر الجاي؟
+- نفتح فرع تاني في الجيزة؟
+> التشخيصي بيدوّر على السبب.
+
+@q essay x
+مدير محل قالك: «الزباين مش بترجع». حوّلها لخطة تحليل: السؤال، والمقياس، والداتا اللي محتاجها، والمقارنة، والقرار الممكن.
+model: السؤال: كام في المية من زباين مارس رجعوا اشتروا خلال 60 يوم؟ المقياس: زباين اشتروا مرتين على الأقل على إجمالي زباين الشهر. الداتا: رقم الزبون وتاريخ كل طلب وحالته، من غير الملغي. المقارنة: زباين فبراير بنفس الـ60 يوم، وفرع بفرع. القرار: لو النسبة نزلت نجرّب كوبون للمرة التانية، ولو ثابتة يبقى المشكلة في عدد الزباين الجداد مش في الرجوع.
+r: سؤال محدد يتقاس | 1.5
+r: تعريف المقياس بالظبط | 1
+r: الداتا المطلوبة | 1
+r: مقارنة عادلة | 0.5
+r: قرار مربوط بالنتيجة | 1
+
+@lec الجدول ونوع كل عمود
+goal: تقرا أي جدول وتفهم الصف فيه بيمثّل إيه ; تفرّق بين أنواع البيانات ; تكتشف الداتا الوحشة
+vid: ms 2
+vid: st 3
+vid: qu 3
+key: قبل أي حساب: الصف الواحد بيمثّل إيه؟
+key: العمود يا وصفي زي المدينة، يا رقمي زي السعر، يا تاريخ.
+key: الرقم اللي ما بيتجمعش (زي رقم الزبون) ده اسم مش كمية.
+key: `NULL` يعني مش معروف، مش صفر ومش فاضي.
+key: المفتاح بيميّز الصف وما بيتكررش.
+do: افتح أي فاتورة عندك، واكتب أعمدتها ونوع كل واحد.
+do: دوّر في جدول customers على الحاجة الناقصة.
+
+@s table | جدول الطلبات
+```sql
+SELECT * FROM orders LIMIT 6
+```
+mark: status = cancelled
+الصف هنا طلب واحد. والملغي موجود كمان، فخد بالك وإنت بتجمع.
+
+@s table | جدول التفاصيل
+```sql
+SELECT * FROM items LIMIT 6
+```
+الصف هنا منتج جوه طلب. الطلب رقم 1 له صفين.
+
+@s vs | كمية ولا اسم؟
+a: كمية: بتتجمع | السعر | العدد | مدة المكالمة
+b: اسم: ما يتجمعش | رقم الزبون | الرقم البريدي | رقم الموبايل
+
+@s table | NULL: مش معروف
+```sql
+SELECT id, name, city FROM customers
+```
+mark: name = Nour
+نور مالوش مدينة مكتوبة. ده مش معناه إن مدينته صفر، معناه إننا مش عارفين.
+
+@s table | داتا بايظة: كام مشكلة؟
+```sql
+WITH raw(id, name, city, amount, day) AS (VALUES (1,'Sara','Cairo','120','2026-03-01'), (1,'Sara','Cairo','120','2026-03-01'), (2,'omar ','giza','250','03/02/2026'), (3,'Mona','CAIRO','-40','2026-03-12'), (4,'Ali',NULL,'16O','2026-04-01')) SELECT * FROM raw
+```
+صف متكرر، ومدينة بـ3 أشكال، وتاريخ بشكلين، ومبلغ سالب، وحرف O مكان صفر، وخانة ناقصة.
+
+@s ask | سؤال على الطاير
+متوسط «رقم الزبون» طلع 4.5. الرقم ده معناه إيه؟
+* ولا حاجة، ده اسم مش كمية
+- الزبون الأوسط
+- عدد الزباين
+> الأرقام اللي بتميّز ما بتتجمعش ولا بيتحسب متوسطها.
+
+@s list | فحص أي جدول في دقيقة
+- كام صف؟ والصف يعني إيه؟
+- المفتاح إيه؟ وفيه تكرار؟
+- أنهي أعمدة فيها ناقص؟
+- أصغر وأكبر قيمة منطقيين؟
+
+@q mcq
+في جدول `items`، الصف الواحد بيمثّل إيه؟
+* منتج واحد جوه طلب واحد
+- طلب كامل
+- زبون
+- منتج في المخزن
+> الطلب الواحد ممكن ياخد أكتر من صف.
+
+@q match
+وصّل العمود بنوعه.
+~ `price` = رقم بيتجمع
+~ `city` = وصف
+~ `day` = تاريخ
+~ `customer_id` = اسم على شكل رقم
+> النوع بيحدد ينفع تعمل عليه إيه.
+
+@q tf
+`NULL` معناها __صفر__.
+= غلط | مش معروف | غير معروف | مجهول | ناقص | قيمة ناقصة
+> الصفر قيمة معروفة. `NULL` يعني القيمة ناقصة.
+
+@q mcq
+عندك 12 طلب في `orders` و19 صف في `items`. ده معناه إيه؟
+* فيه طلبات فيها أكتر من منتج
+- فيه 7 طلبات ضايعة
+- الجدول فيه غلط
+- كل طلب فيه منتج واحد
+> كل منتج في الطلب بياخد صف.
+
+@q multi
+أنهي مشاكل لازم تصلّحها قبل ما تجمع عمود المبلغ؟
+* صف متكرر
+* رقم مكتوب بحروف زي `16O`
+* مبلغ سالب من غير سبب
+- الجدول فيه 5 أعمدة
+> الثلاثة الأوائل بيغيّروا المجموع.
+
+@q fill
+العمود اللي بيميّز كل صف وما بيتكررش اسمه ___ أساسي.
+= مفتاح | المفتاح | key
+> زي `id` في جدول الزباين.
+
+@q mcq
+`Cairo` و`CAIRO` و`cairo ` في نفس العمود. لو عدّيت المدن هيطلع كام؟
+* 3، لأن الكمبيوتر شايفهم مختلفين
+- 1
+- 2
+- خطأ
+> لازم توحّد الشكل الأول: نفس الحالة ومن غير مسافات.
+
+@q out
+اكتب عدد الزباين اللي مدينتهم مش معروفة.
+```sql
+SELECT COUNT(*) FROM customers WHERE city IS NULL
+```
+> نور بس.
+
+@q mcq x
+عمود «التقييم» من 1 لـ5. تعامله إزاي؟
+* وصف له ترتيب: الوسيط والنسب أأمن من المتوسط
+- كمية عادية زي السعر بالظبط
+- اسم زي رقم الموبايل
+- تاريخ
+> المسافة بين 1 و2 مش لازم تساوي المسافة بين 4 و5.
+
+@q tf x
+لو عمود فيه قيم ناقصة، `AVG` بتحسبها __صفر__.
+= غلط | بتتخطاها | تتخطاها | بتتجاهلها | تتجاهلها | مش بتحسبها
+> `AVG` بتتخطّى الـ`NULL` خالص، ومش بتقسم عليه.
+
+@q mcq x
+جدول رواتب أكبر قيمة فيه 1200000 والباقي حوالين 12000. أول تصرف؟
+* أراجع المصدر: غالبًا صفرين زيادة
+- أمسح الصف على طول
+- أسيبه زي ما هو
+- أحوّله لصفر
+> القيمة الغريبة ممكن تكون غلطة أو حقيقة. اسأل الأول.
+
+@q essay x
+جالك ملف مبيعات من فرع جديد. اكتب خطوات فحصه قبل ما تحلله، وقول هتعمل إيه في كل مشكلة ممكن تلاقيها.
+model: أحدد الصف بيمثّل إيه وأعدّ الصفوف وأقارنها برقم الفرع. أشوف المفتاح فيه تكرار ولا لأ وأشيل المتكرر بعد ما أتأكد إنه نفس الصف. أعدّ الناقص في كل عمود: لو قليل ومش مؤثر أسيبه NULL، ولو كتير أرجع للفرع. أوحّد أسماء المدن والتواريخ. أبص على أصغر وأكبر رقم وأراجع أي سالب أو رقم ضخم. وأكتب كل اللي غيّرته في ملف عشان يتراجع.
+r: معنى الصف وعدده | 1
+r: التكرار | 1
+r: القيم الناقصة | 1
+r: توحيد الشكل أو الأنواع | 1
+r: القيم الشاذة وتسجيل التعديلات | 1
+
+@lec SELECT و WHERE: اطلب اللي عايزه بس
+goal: تختار أعمدة وتسمّيها ; تفلتر صفوف بشرط ; تحسب عمود جديد
+vid: pg 2 3
+key: `SELECT` أعمدة، و`FROM` جدول، و`WHERE` صفوف.
+key: النص بين علامة واحدة: `'Cairo'`، والرقم من غير.
+key: `AS` بتسمّي العمود في النتيجة.
+key: `AND` الاتنين، و`OR` واحد، والقوسين بيحددوا الترتيب.
+key: `SELECT *` للاستكشاف، والأعمدة بالاسم للشغل.
+do: هات زباين الجيزة، وبعدها زباين الجيزة وإسكندرية.
+do: اعرض كل منتج وسعره بعد خصم 10%.
+
+@s flow | شكل أي استعلام
+flow: SELECT أعمدة -> FROM جدول -> WHERE شرط
+كأنك بتقول: هاتلي كذا، من كذا، اللي فيه كذا.
+
+@s steps | الفلترة بتحصل إزاي
+step: كل المنتجات :: SELECT name, category, price FROM products
+step: فضل اللي سعره أقل من 70 :: SELECT name, category, price FROM products WHERE price < 70
+step: خد الاسم والسعر بس :: SELECT name, price FROM products WHERE price < 70
+
+@s code | عمود محسوب
+```sql
+SELECT name, price, price * 0.9 AS after_sale
+FROM products
+WHERE category = 'Paper'
+```
+n: 1 | الحساب بيتعمل على كل صف
+n: 3 | النص بين علامة واحدة
+
+@s vs | AND ولا OR؟
+a: `AND` | الاتنين لازم | بيقلّل الصفوف | قاهرة وانضم في فبراير
+b: `OR` | واحد كفاية | بيزوّد الصفوف | قاهرة أو جيزة
+
+@s code | القوسين بيغيّروا المعنى
+```sql
+SELECT name, category, price FROM products
+WHERE (category = 'Paper' OR category = 'Bags') AND price > 100
+```
+n: 2 | من غير القوسين، `AND` بتتنفّذ الأول والنتيجة تختلف
+
+@s ask | سؤال على الطاير
+عايز طلبات أبريل. أنهي شرط صح؟ (التاريخ مكتوب `2026-04-08`)
+* `day >= '2026-04-01' AND day < '2026-05-01'`
+- `day = '2026-04'`
+- `day > 4`
+> من أول الشهر لحد قبل أول الشهر اللي بعده.
+
+@s err | علامة ناقصة
+```sql
+SELECT name FROM customers WHERE city = Cairo
+```
+fix: SELECT name FROM customers WHERE city = 'Cairo'
+من غير علامات، هيدوّر على عمود اسمه Cairo.
+
+@q mcq
+أنهي جزء بيختار الصفوف؟
+* `WHERE`
+- `SELECT`
+- `FROM`
+- `AS`
+> `SELECT` للأعمدة، و`WHERE` للصفوف.
+
+@q out
+اكتب عدد الصفوف اللي هترجع.
+```sql
+SELECT COUNT(*) FROM products WHERE price > 60
+```
+> الشنطة 250 واللانش بوكس 120 والدباسة 75. و60 نفسها مش أكبر من 60.
+
+@q sql
+هات أسماء زباين Cairo بس.
+```start
+SELECT 
+```
+```sol
+SELECT name FROM customers WHERE city = 'Cairo'
+```
+> عمود واحد وشرط واحد.
+
+@q bug
+أنهي سطر بايظ؟
+```sql
+SELECT name, price
+FROM product
+WHERE price < 50
+```
+= 2
+fix: FROM products
+> الجدول اسمه `products` بحرف s.
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT name FROM customers WHERE city = 'Giza' AND joined > '2026-02-01'
+```
+* `Hana`
+- `Omar ⏎ Hana`
+- `Omar`
+- مفيش صفوف
+> عمر من الجيزة بس انضم في يناير.
+
+@q fill
+كمّل عشان العمود يظهر باسم `total`.
+```sql
+SELECT price * 2 ___ total FROM products
+```
+= AS | as
+> `AS` بتسمّي العمود في النتيجة بس، والجدول ما بيتغيّرش.
+
+@q tf
+`SELECT` بتغيّر البيانات اللي __في الجدول__.
+= غلط | مش بتغير | بتعرض بس | بتقرا بس | النتيجة | في النتيجة
+> بتقرا وبتعرض. التعديل بـ`UPDATE`.
+
+@q order
+رتّب الاستعلام.
+```sql
+SELECT name, city
+FROM customers
+WHERE city = 'Alex'
+```
+> أعمدة، ثم جدول، ثم شرط.
+
+@q sql x
+هات رقم وتاريخ الطلبات اللي حالتها `done` وتاريخها في مايو 2026.
+```start
+SELECT 
+```
+```sol
+SELECT id, day FROM orders WHERE status = 'done' AND day >= '2026-05-01' AND day < '2026-06-01'
+```
+> شرطين للتاريخ وشرط للحالة، كلهم بـ`AND`.
+
+@q mcq x run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT name FROM products WHERE category = 'Writing' OR price > 200
+```
+* `Pen ⏎ Bag ⏎ Marker`
+- `Pen ⏎ Marker`
+- `Bag`
+- مفيش صفوف
+> `OR` واحد كفاية: القلم والماركر من الفئة، والشنطة من السعر.
+
+@q sql x
+هات اسم كل منتج وسعره بعد زيادة 10%، وسمّي العمود `new_price`، للمنتجات اللي سعرها 100 أو أكتر.
+```start
+SELECT 
+```
+```sol
+SELECT name, price * 1.1 AS new_price FROM products WHERE price >= 100
+```
+> 100 أو أكتر يعني `>=`.
+
+@q tf x
+`WHERE city = 'cairo'` هترجّع زباين `Cairo` في __كل__ قواعد البيانات.
+= غلط | مش كل | بعض | بعضها | مش كلها | على حسب
+> SQLite وPostgreSQL بيفرّقوا بين الكبير والصغير، وMySQL في الإعداد العادي ما بيفرّقش.
+
+@lec رتّب، واختصر، ودوّر
+goal: ترتّب وتاخد أول كام صف ; تدوّر بنمط أو قايمة أو مدى ; تتعامل مع NULL صح
+vid: pg 4
+vid: my 10 12
+key: `ORDER BY x DESC` من الأكبر، و`LIMIT 3` أول 3.
+key: `IN (...)` قايمة، و`BETWEEN a AND b` مدى والطرفين جواه.
+key: `LIKE 'A%'` يبدأ بـA، و`'%a%'` فيه a في أي مكان.
+key: `IS NULL` مش `= NULL`.
+key: `DISTINCT` بتشيل التكرار من النتيجة.
+do: هات أغلى 3 منتجات.
+do: هات الأسماء اللي فيها حرف a.
+
+@s steps | أغلى 3 منتجات
+step: من غير ترتيب :: SELECT name, price FROM products
+step: من الأكبر للأصغر :: SELECT name, price FROM products ORDER BY price DESC
+step: أول 3 بس :: SELECT name, price FROM products ORDER BY price DESC LIMIT 3
+
+@s code | قايمة ومدى ونمط
+```sql
+SELECT name, city, joined FROM customers
+WHERE city IN ('Cairo', 'Giza')
+  AND joined BETWEEN '2026-01-10' AND '2026-03-15'
+  AND name LIKE '%a%'
+```
+n: 2 | بدل `OR` كتير
+n: 3 | الطرفين جوه
+n: 4 | `%` يعني أي حروف
+
+@s vs | NULL له كلامه
+a: غلط | `city = NULL` | `city != NULL` | بترجّع صفر صفوف
+b: صح | `city IS NULL` | `city IS NOT NULL` | بترجّع اللي عايزه
+
+@s table | الترتيب على أكتر من عمود
+```sql
+SELECT category, name, price FROM products ORDER BY category, price DESC
+```
+الفئة أبجدي، وجوه كل فئة الأغلى الأول.
+
+@s ask | سؤال على الطاير
+`SELECT DISTINCT city FROM customers`. ليه بنستخدمها؟
+* عشان نعرف المدن من غير تكرار
+- عشان نرتّب المدن
+- عشان نعدّ الزباين
+> كل قيمة مرة واحدة.
+
+@s err | LIMIT قبل ORDER BY
+```sql
+SELECT name FROM products LIMIT 3 ORDER BY price
+```
+fix: SELECT name FROM products ORDER BY price LIMIT 3
+الترتيب الأول، وبعدها القص.
+
+@s list | ترتيب الكتابة
+- `SELECT` ثم `FROM` ثم `WHERE`
+- وبعدهم `ORDER BY` ثم `LIMIT`
+- في SQL Server بتتكتب `TOP 3` بعد `SELECT` بدل `LIMIT`
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT name FROM products ORDER BY price LIMIT 2
+```
+* `Pen ⏎ Marker`
+- `Bag ⏎ Lunchbox`
+- `Pen ⏎ Notebook`
+- `Marker ⏎ Pen`
+> من غير `DESC` الترتيب من الأصغر: 10 وبعدها 20.
+
+@q sql ord
+هات اسم وسعر أرخص 3 منتجات، من الأرخص للأغلى.
+```start
+SELECT 
+```
+```sol
+SELECT name, price FROM products ORDER BY price LIMIT 3
+```
+> رتّب، وبعدها `LIMIT`.
+
+@q mcq
+عايز الزباين اللي مدينتهم مش مكتوبة. أنهي شرط؟
+* `city IS NULL`
+- `city = NULL`
+- `city = ''`
+- `city = 'NULL'`
+> المقارنة بـ`=` مع `NULL` عمرها ما بتطلع صح.
+
+@q fill
+كمّل عشان تجيب الأسماء اللي بتبدأ بحرف M.
+```sql
+SELECT name FROM customers WHERE name LIKE '___'
+```
+= M%
+> `%` يعني أي حاجة بعد كده.
+
+@q tf
+`BETWEEN 10 AND 20` بتاخد 10 و20 __معاهم__.
+= صح
+> الطرفين جوه.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT COUNT(DISTINCT city) FROM customers
+```
+> القاهرة والجيزة وإسكندرية وطنطا، والـ`NULL` ما بيتعدّش.
+
+@q match
+وصّل الطلب بالشرط.
+~ يبدأ بـA = `LIKE 'A%'`
+~ ينتهي بـa = `LIKE '%a'`
+~ حرفين بالظبط = `LIKE '__'`
+~ فيه ar = `LIKE '%ar%'`
+> `_` حرف واحد، و`%` أي عدد.
+
+@q bug
+أنهي سطر بايظ؟
+```sql
+SELECT name, price
+FROM products
+ORDER BY price DES
+LIMIT 3
+```
+= 3
+fix: ORDER BY price DESC
+> الكلمة `DESC` ناقصة حرف.
+
+@q sql x ord
+هات اسم ومدينة وتاريخ انضمام الزباين من Cairo أو Alex، الأحدث الأول.
+```start
+SELECT 
+```
+```sol
+SELECT name, city, joined FROM customers WHERE city IN ('Cairo', 'Alex') ORDER BY joined DESC
+```
+> `IN` للمدينتين، و`DESC` للأحدث.
+
+@q mcq x run
+الاستعلام ده هيرجّع كام؟
+```sql
+SELECT COUNT(*) FROM customers WHERE city <> 'Cairo'
+```
+* `5`
+- `6`
+- `8`
+- `2`
+> نور مدينته `NULL` فالشرط معاها مش صح ومش غلط، فبتقع بره.
+
+@q out x
+اكتب الناتج.
+```sql
+SELECT name FROM products WHERE name LIKE '%book' AND price BETWEEN 35 AND 60 ORDER BY price DESC LIMIT 1
+```
+> الاتنين بيخلصوا بـbook، والأغلى 60.
+
+@q tf x
+لو كتبت `LIMIT 5` من غير `ORDER BY`، الصفوف الخمسة __مضمونة__ إنها نفسها كل مرة.
+= غلط | مش مضمونة | غير مضمونة | مش مضمون
+> من غير ترتيب، قاعدة البيانات حرة تختار.
+
+@lec التجميع: من صفوف لإجابة
+goal: تستخدم COUNT وSUM وAVG وMIN وMAX ; تجمّع لكل فئة ; تعرف الفرق بين COUNT بأنواعها
+vid: dc 10
+vid: pg 15
+key: دوال التجميع بتحوّل صفوف كتير لرقم واحد.
+key: `GROUP BY` بتعمل صف لكل مجموعة.
+key: أي عمود في `SELECT` لازم يكون في `GROUP BY` أو جوه دالة تجميع.
+key: `COUNT(*)` بتعدّ الصفوف، و`COUNT(city)` بتعدّ اللي مش `NULL`، و`COUNT(DISTINCT city)` المختلف.
+key: `AVG` و`SUM` بيتخطّوا الـ`NULL`.
+do: عدّ الطلبات لكل حالة.
+do: هات متوسط سعر كل فئة وعدد منتجاتها.
+
+@s code | رقم واحد من كل الجدول
+```sql
+SELECT COUNT(*) AS n, SUM(price) AS total, AVG(price) AS avg, MIN(price) AS low, MAX(price) AS high
+FROM products
+```
+n: 1 | 5 دوال على نفس العمود
+
+@s steps | GROUP BY خطوة خطوة
+step: الجدول زي ما هو :: SELECT category, name, price FROM products
+step: كل فئة لوحدها :: SELECT category, name, price FROM products ORDER BY category
+step: كل مجموعة بقت صف :: SELECT category, COUNT(*) AS n, SUM(price) AS total FROM products GROUP BY category
+
+@s vs | COUNT ليها 3 وشوش
+a: `COUNT(*)` | كل الصفوف | زباين = 8
+b: `COUNT(city)` | من غير الناقص | زباين = 7
+
+@s table | طلبات كل زبون
+```sql
+SELECT customer_id, COUNT(*) AS orders, MIN(day) AS first, MAX(day) AS last FROM orders GROUP BY customer_id
+```
+زبون في الصف، ومعاه ملخص طلباته.
+
+@s ask | سؤال على الطاير
+`GROUP BY city` على 8 زباين من 4 مدن وواحد `NULL`. النتيجة كام صف؟
+* 5
+- 4
+- 8
+> الـ`NULL` بياخد مجموعة لوحده.
+
+@s err | عمود من غير مجموعة
+quiet
+```sql
+SELECT category, name, SUM(price) FROM products GROUP BY category
+```
+fix: SELECT category, SUM(price) FROM products GROUP BY category
+الفئة فيها أكتر من اسم، فأنهي اسم يظهر؟ SQLite بيختار واحد لوحده، وPostgreSQL بيرفض. ما تعتمدش عليها.
+
+@s list | راجع التجميع
+- مجموع المجموعات لازم يساوي المجموع الكلي.
+- اسأل: بعدّ صفوف ولا أشخاص؟
+- المتوسط من غير العدد ممكن يخدع.
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT COUNT(*) FROM orders WHERE status = 'cancelled'
+```
+* `2`
+- `10`
+- `12`
+- `1`
+> طلب 4 وطلب 10.
+
+@q sql
+هات كل حالة وعدد طلباتها.
+```start
+SELECT 
+```
+```sol
+SELECT status, COUNT(*) FROM orders GROUP BY status
+```
+> صف لكل حالة.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT COUNT(*) - COUNT(city) FROM customers
+```
+> الفرق هو عدد الناقص.
+
+@q fill
+كمّل عشان يطلع صف لكل فئة.
+```sql
+SELECT category, AVG(price) FROM products ___ category
+```
+= GROUP BY | group by
+> من غيرها المتوسط هيبقى لكل الجدول.
+
+@q match
+وصّل السؤال بالدالة.
+~ كام صف؟ = `COUNT(*)`
+~ إجمالي؟ = `SUM(x)`
+~ أول تاريخ؟ = `MIN(day)`
+~ آخر تاريخ؟ = `MAX(day)`
+> `MIN` و`MAX` بيشتغلوا على التواريخ والنصوص كمان.
+
+@q tf
+`AVG(x)` بتقسم على __كل الصفوف__ حتى اللي فيها `NULL`.
+= غلط | غير الناقصة | اللي مش NULL | الصفوف المعروفة | اللي فيها قيمة | المليانة
+> بتقسم على عدد القيم الموجودة بس.
+
+@q mcq
+عايز عدد الزباين اللي طلبوا في `orders`. تكتب إيه؟
+* `COUNT(DISTINCT customer_id)`
+- `COUNT(customer_id)`
+- `COUNT(*)`
+- `SUM(customer_id)`
+> الزبون اللي طلب 3 مرات يتعدّ مرة.
+
+@q bug
+المفروض يجيب إجمالي الكمية لكل منتج. أنهي سطر بايظ؟
+```sql
+SELECT product_id, SUM(qty) AS total
+FROM items
+GROUP BY order_id
+```
+= 3
+fix: GROUP BY product_id
+> جمّع على الحاجة اللي إنت بتسأل عنها.
+
+@q sql x
+هات لكل فئة: عدد المنتجات، وأعلى سعر.
+```start
+SELECT 
+```
+```sol
+SELECT category, COUNT(*), MAX(price) FROM products GROUP BY category
+```
+> دالتين في نفس التجميع.
+
+@q sql x
+هات لكل منتج (`product_id`) إجمالي الكمية المباعة، من الأكبر للأصغر.
+```start
+SELECT 
+```
+```sol
+SELECT product_id, SUM(qty) AS total FROM items GROUP BY product_id ORDER BY total DESC
+```
+> الترتيب بعد التجميع، وتقدر تستخدم اسم العمود الجديد.
+
+@q mcq x run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT COUNT(DISTINCT customer_id) FROM orders
+```
+* `5`
+- `12`
+- `8`
+- `7`
+> الزباين 1 و2 و3 و4 و6.
+
+@q out x
+اكتب الناتج.
+```sql
+SELECT SUM(qty) FROM items WHERE order_id = 1
+```
+> 5 أقلام وكشكولين.
+
+@q essay x
+اشرح `GROUP BY` لحد بيستخدم إكسل بس، بمثال من محل، وقول أشهر غلطة فيها.
+model: تخيّل فواتير المحل ورق على الترابيزة. GROUP BY إنك تفرز الورق كومة لكل فرع، وبعدها تكتب على كل كومة رقم واحد زي مجموعها. في إكسل ده الـPivot Table: الفرع في الصفوف والمجموع في القيم. أشهر غلطة إنك تطلب عمود مش في التجميع، زي اسم المنتج، والكومة فيها منتجات كتير، فمفيش قيمة واحدة تظهر. وغلطة تانية إنك تعدّ صفوف وإنت قاصد أشخاص.
+r: فكرة الفرز لمجموعات | 1.5
+r: رقم واحد لكل مجموعة | 1
+r: مقارنة بـPivot أو مثال قريب | 1
+r: غلطة العمود اللي مش في المجموعة | 1.5
+
+@lec HAVING و CASE: شروط بعد التجميع
+goal: تفلتر المجموعات ; تعمل فئات بنفسك ; تعرف ترتيب التنفيذ الحقيقي
+vid: es 15
+vid: jt 1 4 5
+key: `WHERE` بتفلتر صفوف قبل التجميع، و`HAVING` بتفلتر مجموعات بعده.
+key: `CASE WHEN ... THEN ... ELSE ... END` هي الـif بتاعة SQL.
+key: ترتيب التنفيذ: FROM ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY ثم LIMIT.
+key: `SUM(CASE WHEN شرط THEN 1 ELSE 0 END)` بتعدّ اللي بيحقق الشرط.
+key: أول `WHEN` صح بيكسب، فرتّبهم من الأضيق.
+do: هات الزباين اللي طلبوا 3 مرات أو أكتر.
+do: قسّم المنتجات لرخيص ومتوسط وغالي.
+
+@s flow | الترتيب الحقيقي
+flow: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY
+إنت بتكتب SELECT الأول، بس هو بيتنفّذ قرب الآخر.
+
+@s steps | WHERE وبعدها HAVING
+step: طلبات تمت بس (WHERE) :: SELECT id, customer_id, status FROM orders WHERE status = 'done'
+step: كل زبون وعدد طلباته (GROUP BY) :: SELECT customer_id, COUNT(*) AS n FROM orders WHERE status = 'done' GROUP BY customer_id
+step: اللي طلب 3 فأكتر (HAVING) :: SELECT customer_id, COUNT(*) AS n FROM orders WHERE status = 'done' GROUP BY customer_id HAVING COUNT(*) >= 3
+
+@s code | فئات من عندك
+```sql
+SELECT name, price,
+  CASE WHEN price >= 100 THEN 'غالي'
+       WHEN price >= 30 THEN 'متوسط'
+       ELSE 'رخيص' END AS level
+FROM products
+```
+n: 2 | الأول صح يكسب
+n: 4 | لو مفيش `ELSE` هتطلع `NULL`
+
+@s code | عدّ بشرط
+```sql
+SELECT customer_id,
+  COUNT(*) AS all_orders,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled
+FROM orders GROUP BY customer_id
+```
+n: 3 | كل ملغي بواحد، والباقي بصفر
+
+@s ask | سؤال على الطاير
+عايز الفئات اللي متوسط سعرها فوق 100. الشرط يتحط فين؟
+* في `HAVING`
+- في `WHERE`
+- في `SELECT`
+> المتوسط لسه ما اتحسبش وقت `WHERE`.
+
+@s err | تجميع جوه WHERE
+```sql
+SELECT category FROM products WHERE AVG(price) > 100 GROUP BY category
+```
+fix: SELECT category FROM products GROUP BY category HAVING AVG(price) > 100
+`WHERE` بتشتغل على صف صف، ومفيش متوسط لصف واحد.
+
+@s vs | WHERE ولا HAVING؟
+a: `WHERE` | قبل التجميع | صف صف | الحالة done
+b: `HAVING` | بعد التجميع | مجموعة مجموعة | العدد أكبر من 3
+
+@q mcq
+الفرق بين `WHERE` و`HAVING`؟
+* `WHERE` على الصفوف قبل التجميع، و`HAVING` على المجموعات بعده
+- نفس الحاجة
+- `HAVING` أسرع
+- `WHERE` للأرقام و`HAVING` للنصوص
+> اسأل نفسك: الشرط على صف ولا على مجموعة؟
+
+@q sql
+هات `customer_id` اللي عنده أكتر من طلبين (أي حالة)، ومعاه العدد.
+```start
+SELECT 
+```
+```sol
+SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) > 2
+```
+> أكتر من 2 يعني 3 فأكتر.
+
+@q order
+رتّب أجزاء الاستعلام زي ما بتتكتب.
+```sql
+SELECT category, AVG(price)
+FROM products
+WHERE price > 15
+GROUP BY category
+HAVING COUNT(*) > 1
+ORDER BY category
+```
+> `WHERE` قبل التجميع، و`HAVING` بعده، والترتيب في الآخر.
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT CASE WHEN 60 >= 30 THEN 'B' WHEN 60 >= 50 THEN 'A' ELSE 'C' END
+```
+* `B`
+- `A`
+- `C`
+- `A ⏎ B`
+> أول شرط صح بيكسب، عشان كده ابدأ بالأكبر.
+
+@q fill
+كمّل عشان يعدّ الملغي بس.
+```sql
+SELECT SUM(___ WHEN status = 'cancelled' THEN 1 ELSE 0 END) FROM orders
+```
+= CASE | case
+> كل `CASE` لازم يخلص بـ`END`.
+
+@q tf
+`HAVING` بتتنفّذ __قبل__ `GROUP BY`.
+= غلط | بعد
+> بتفلتر المجموعات بعد ما تتعمل.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT COUNT(*) FROM (SELECT category FROM products GROUP BY category HAVING COUNT(*) = 2)
+```
+> الكتابة والورق والشنط كل واحدة فيها منتجين، والمكتب واحد.
+
+@q bug
+أنهي سطر بايظ؟
+```sql
+SELECT customer_id, COUNT(*) AS n
+FROM orders
+WHERE COUNT(*) > 2
+GROUP BY customer_id
+```
+= 3
+fix: WHERE status = 'done'
+> دالة التجميع ما تتحطش في `WHERE`. مكانها `HAVING` بعد `GROUP BY`.
+
+@q sql x
+هات كل `customer_id` ومعاه نسبة الملغي من طلباته (رقم من 0 لـ1).
+```start
+SELECT 
+```
+```sol
+SELECT customer_id, AVG(CASE WHEN status = 'cancelled' THEN 1.0 ELSE 0 END) FROM orders GROUP BY customer_id
+```
+> متوسط أصفار وواحد هو النسبة. و`1.0` عشان ما تبقاش قسمة صحيحة.
+
+@q sql x
+هات لكل منتج اسمه وحجم سعره: `big` لو 100 أو أكتر، و`small` لو أقل.
+```start
+SELECT 
+```
+```sol
+SELECT name, CASE WHEN price >= 100 THEN 'big' ELSE 'small' END FROM products
+```
+> شرط واحد و`ELSE`.
+
+@q mcq x
+ليه ما ينفعش `WHERE n > 2` وn اسم عملته بـ`AS` في `SELECT`؟
+* لأن `WHERE` بتتنفّذ قبل `SELECT` فالاسم لسه مش موجود
+- لأن n محجوز
+- لأن `AS` بتشتغل مع النصوص بس
+- لأن لازم `ORDER BY` الأول
+> ترتيب التنفيذ غير ترتيب الكتابة.
+
+@q tf x
+لو نسيت `ELSE` في `CASE`، القيمة اللي ما ينطبقش عليها حاجة بتبقى __صفر__.
+= غلط | NULL | `NULL` | null
+> بتطلع `NULL`.
+
+@lec نضّف قبل ما تحسب
+goal: تعوّض الناقص ; توحّد النصوص ; تكشف المتكرر ; تقسّم التاريخ
+vid: pg 5
+vid: jt 3 6
+vid: qu 1
+key: `COALESCE(x, بديل)` أول قيمة مش `NULL`.
+key: `TRIM` و`UPPER` و`LOWER` بيوحّدوا النص.
+key: التكرار بيتكشف بـ`GROUP BY` ومعاها `HAVING COUNT(*) > 1`.
+key: `NULLIF(x, 0)` بتمنع القسمة على صفر.
+key: ما تمسحش الأصل. نضّف في استعلام، وسجّل عملت إيه.
+do: اعرض الزباين ومكان المدينة الناقصة «غير معروف».
+do: عدّ الطلبات في كل شهر.
+
+@s code | الناقص
+```sql
+SELECT name, COALESCE(city, 'غير معروف') AS city FROM customers WHERE id > 3
+```
+n: 1 | لو `NULL` خد البديل، وإلا خد القيمة نفسها
+
+@s steps | وحّد الشكل قبل العدّ
+step: 3 أشكال لنفس المدينة :: WITH raw(city) AS (VALUES ('Cairo'), ('CAIRO'), (' cairo '), ('Giza')) SELECT city, COUNT(*) AS n FROM raw GROUP BY city
+step: بعد TRIM وUPPER :: WITH raw(city) AS (VALUES ('Cairo'), ('CAIRO'), (' cairo '), ('Giza')) SELECT UPPER(TRIM(city)) AS city, COUNT(*) AS n FROM raw GROUP BY UPPER(TRIM(city))
+
+@s code | مين متكرر؟
+```sql
+WITH raw(phone, name) AS (VALUES ('0100', 'Sara'), ('0111', 'Omar'), ('0100', 'sara'))
+SELECT phone, COUNT(*) AS n FROM raw GROUP BY phone HAVING COUNT(*) > 1
+```
+n: 2 | نفس الموبايل مرتين يعني غالبًا نفس الشخص
+
+@s table | الشهر من التاريخ
+```sql
+SELECT id, day, strftime('%m', day) AS month FROM orders LIMIT 5
+```
+في PostgreSQL بتتكتب `EXTRACT(MONTH FROM day)`، وفي SQL Server `MONTH(day)`. الفكرة واحدة.
+
+@s ask | سؤال على الطاير
+5 طلبات منهم صفر ملغي. نسبة «تم لكل ملغي» = 5 على 0. تعمل إيه؟
+* `5 / NULLIF(0, 0)` فتطلع `NULL` بدل ما تقع
+- أكتب صفر
+- أمسح الصف
+> القسمة على صفر مالهاش إجابة، و`NULL` بتقول ده بصدق.
+
+@s vs | أمسح ولا أعوّض؟
+a: امسح | صف متكرر بالظبط | صف تجربة | قليل جدًا ومش مؤثر
+b: سيبه أو عوّضه | الناقص كتير | الناقص له معنى | هيغيّر النتيجة
+
+@s list | اكتب عملت إيه
+- شلت كام صف وليه.
+- وحّدت أنهي عمود.
+- عوّضت بإيه، ومين وافق.
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT COALESCE(NULL, NULL, 'x', 'y')
+```
+* `x`
+- `y`
+- `NULL`
+- خطأ
+> أول قيمة مش `NULL`.
+
+@q sql
+هات اسم كل زبون ومدينته، ولو المدينة ناقصة اكتب `Unknown`.
+```start
+SELECT 
+```
+```sol
+SELECT name, COALESCE(city, 'Unknown') FROM customers
+```
+> `COALESCE` بقيمتين.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT UPPER(TRIM('  tanta ')) || LENGTH(TRIM('  tanta '))
+```
+> شال المسافات، وكبّر، ولزق الطول 5.
+
+@q fill
+كمّل عشان تكشف المتكرر.
+```sql
+SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id ___ COUNT(*) > 1
+```
+= HAVING | having
+> الشرط على عدد كل مجموعة.
+
+@q match
+وصّل المشكلة بالحل.
+~ مسافات زيادة = `TRIM`
+~ قيمة ناقصة = `COALESCE`
+~ قسمة على صفر = `NULLIF`
+~ حروف كبيرة وصغيرة = `LOWER`
+> كل مشكلة لها دالة صغيرة.
+
+@q tf
+نسبة الناقص 40% في عمود مهم. الحل دايمًا إنك __تمسح الصفوف__.
+= غلط | مش دايما | ترجع للمصدر | نرجع للمصدر | نسأل المصدر | تسأل
+> هتخسر 40% من الداتا وممكن تنحاز. ارجع للمصدر أو اعرضها كـ«غير معروف».
+
+@q bug
+المفروض يعدّ الطلبات لكل شهر. أنهي سطر بايظ؟
+```sql
+SELECT strftime('%m', day) AS month, COUNT(*) AS n
+FROM orders
+GROUP BY day
+```
+= 3
+fix: GROUP BY strftime('%m', day)
+> جمّع على الشهر مش على اليوم.
+
+@q mcq
+ليه نسيب الجدول الأصلي من غير تعديل؟
+* عشان نرجع له ونراجع لو غلطنا في التنضيف
+- عشان المساحة
+- عشان SQL ما بيعدّلش
+- عشان أسرع
+> التنضيف قرار، والقرار ممكن يتغيّر.
+
+@q sql x
+هات كل شهر (`01`..`12`) وعدد الطلبات اللي تمت `done` فيه.
+```start
+SELECT 
+```
+```sol
+SELECT strftime('%m', day) AS month, COUNT(*) FROM orders WHERE status = 'done' GROUP BY strftime('%m', day)
+```
+> فلتر الأول، وبعدها جمّع على الشهر.
+
+@q out x
+اكتب الناتج.
+```sql
+SELECT COUNT(*) FROM customers WHERE COALESCE(city, 'Cairo') = 'Cairo'
+```
+> سارة ومنى، ونور اتعوّضت بالقاهرة. خد بالك: التعويض غيّر النتيجة.
+
+@q mcq x
+عندك `amount` مكتوب نص: `'120'` و`'16O'`. لو جمعت هيحصل إيه غالبًا؟
+* نتيجة غلط من غير ما تحس، أو خطأ، على حسب قاعدة البيانات
+- هيصلّحها لوحده
+- هيمسح الصف
+- المجموع هيبقى `NULL` دايمًا
+> حوّل النوع ونضّف الأول، وراجع اللي ما اتحوّلش.
+
+@q essay x
+لقيت إن 15% من الطلبات من غير مدينة. اشرح للمدير الاختيارات قدامك، وعيوب كل واحد، وتوصيتك.
+model: اختيار أول: أشيل الطلبات دي. سهل بس هنخسر 15% من المبيعات في أي تقرير، ولو الناقص كله من فرع واحد هنظلمه. تاني: أعوّضها بالمدينة الأكتر. ده هيزوّد القاهرة كذب. تالت: أعرضها كفئة «غير معروف». صادق، والمجموع يفضل سليم، بس مش بيقولنا المدينة. رابع: نرجع للمصدر أو نجيبها من عنوان الشحن. الأدق بس محتاج وقت. توصيتي: نعرضها «غير معروف» دلوقتي، ونخلّي المدينة إجبارية في الفورم، ونكمّل القديم من عنوان الشحن.
+r: 3 اختيارات على الأقل | 1.5
+r: عيب حقيقي لكل اختيار | 1.5
+r: توصية واضحة بسببها | 1
+r: يمنع المشكلة تتكرر | 1
+
+@lec JOIN: اربط جدولين
+goal: تفهم العلاقة بين الجداول ; تربط بمفتاح ; تجمع بيانات من 3 جداول
+vid: pg 10 12
+vid: dc 5
+key: كل معلومة مكانها جدول واحد، والربط بالمفتاح.
+key: `JOIN ... ON a.id = b.a_id` بيجيب الصفوف اللي ليها شريك بس.
+key: سمّي الجداول باختصار: `orders o`، وبعدها `o.day`.
+key: واحد لكتير: زبون له طلبات كتير، وكل طلب له زبون واحد.
+key: بعد أي JOIN عدّ الصفوف وقارنها باللي قبلها.
+do: هات اسم كل زبون وتاريخ طلباته.
+do: هات تفاصيل الطلب رقم 1 بأسماء المنتجات والسعر.
+
+@s flow | 4 جداول ومفاتيح
+flow: customers.id -> orders.customer_id -> items.order_id -> products.id
+الاسم مكتوب مرة واحدة في جدول الزباين. الطلب شايل الرقم بس.
+
+@s steps | الربط خطوة خطوة
+step: الطلب فيه رقم الزبون :: SELECT id, customer_id, day FROM orders LIMIT 4
+step: والزبون له رقم :: SELECT id, name FROM customers LIMIT 4
+step: ركّبهم على بعض :: SELECT o.id, c.name, o.day FROM orders o JOIN customers c ON c.id = o.customer_id LIMIT 4
+
+@s code | تلات جداول في استعلام
+```sql
+SELECT o.id, p.name, i.qty, i.qty * p.price AS line
+FROM orders o
+JOIN items i ON i.order_id = o.id
+JOIN products p ON p.id = i.product_id
+WHERE o.id = 1
+```
+n: 3 | كل طلب بياخد صفوفه
+n: 4 | وكل صف بياخد اسم وسعر المنتج
+
+@s code | السؤال الأهم: كل زبون دفع كام؟
+```sql
+SELECT c.name, SUM(i.qty * p.price) AS total
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+JOIN items i ON i.order_id = o.id
+JOIN products p ON p.id = i.product_id
+WHERE o.status = 'done'
+GROUP BY c.id, c.name
+ORDER BY total DESC
+```
+n: 6 | الملغي ما بيتحسبش
+n: 7 | بالرقم والاسم، عشان لو فيه اسمين زي بعض
+
+@s ask | سؤال على الطاير
+8 زباين، و5 منهم بس طلبوا. `customers JOIN orders` فيها كام زبون مختلف؟
+* 5
+- 8
+- 3
+> اللي مالوش شريك بيقع من الـ`JOIN`.
+
+@s err | نسيت شرط الربط
+quiet
+```sql
+SELECT COUNT(*) FROM customers, orders
+```
+fix: SELECT COUNT(*) FROM customers c JOIN orders o ON o.customer_id = c.id
+من غير شرط، كل زبون اتركّب على كل طلب: 8 في 12 بـ96 صف.
+
+@s list | قبل ما تثق في الناتج
+- كام صف قبل الربط وبعده؟
+- المفتاح في الناحيتين نفس النوع؟
+- الصف دلوقتي بيمثّل إيه؟
+
+@q mcq
+`JOIN` العادي بيرجّع إيه؟
+* الصفوف اللي ليها شريك في الجدولين
+- كل صفوف الجدول الأول
+- كل صفوف الجدولين
+- الصفوف اللي مالهاش شريك
+> اسمه الكامل `INNER JOIN`.
+
+@q sql
+هات رقم كل طلب واسم الزبون اللي عمله.
+```start
+SELECT 
+```
+```sol
+SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id
+```
+> المفتاح: `customers.id` مع `orders.customer_id`.
+
+@q fill
+كمّل شرط الربط.
+```sql
+SELECT p.name, i.qty FROM items i JOIN products p ___ p.id = i.product_id
+```
+= ON | on
+> `ON` بتقول الجدولين بيتركّبوا على إيه.
+
+@q bug
+أنهي سطر بايظ؟
+```sql
+SELECT c.name, o.day
+FROM customers c
+JOIN orders o ON o.id = c.id
+WHERE c.name = 'Mona'
+```
+= 3
+fix: JOIN orders o ON o.customer_id = c.id
+> رقم الطلب مش رقم الزبون. النتيجة هتطلع، بس غلط.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT p.name FROM items i JOIN products p ON p.id = i.product_id WHERE i.order_id = 2
+```
+> الطلب 2 فيه منتج واحد.
+
+@q mcq
+طلب واحد فيه 3 منتجات. بعد `orders JOIN items` الطلب ده هيبقى كام صف؟
+* 3
+- 1
+- 4
+- 9
+> الطلب بيتكرر مع كل منتج، عشان كده `COUNT(*)` هتعدّ منتجات مش طلبات.
+
+@q tf
+العلاقة بين الزباين والطلبات: زبون واحد لـ__طلبات كتير__.
+= صح
+> وكل طلب له زبون واحد بس.
+
+@q order
+رتّب الاستعلام.
+```sql
+SELECT c.city, COUNT(*) AS n
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+WHERE o.status = 'done'
+GROUP BY c.city
+```
+> الربط بعد `FROM` وقبل `WHERE`.
+
+@q sql x
+هات اسم كل زبون وإجمالي اللي دفعه في الطلبات اللي تمت `done`، من الأكبر للأصغر.
+```start
+SELECT 
+```
+```sol
+SELECT c.name, SUM(i.qty * p.price) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY c.id, c.name ORDER BY total DESC
+```
+> 4 جداول، وفلتر الحالة، وتجميع على الزبون.
+
+@q sql x
+هات كل فئة وإيرادها من الطلبات اللي تمت `done`.
+```start
+SELECT 
+```
+```sol
+SELECT p.category, SUM(i.qty * p.price) AS total FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY p.category
+```
+> الزباين مش محتاجينهم هنا، فما تربطش جدول من غير لازمة.
+
+@q mcq x run
+الاستعلام ده هيرجّع إيه؟
+```sql
+SELECT COUNT(DISTINCT c.id) FROM customers c JOIN orders o ON o.customer_id = c.id
+```
+* `5`
+- `8`
+- `12`
+- `3`
+> بس الزباين اللي طلبوا.
+
+@q out x
+اكتب الناتج.
+```sql
+SELECT SUM(i.qty * p.price) FROM items i JOIN products p ON p.id = i.product_id WHERE i.order_id = 9
+```
+> دفترين رسم بـ120، وكشكولين بـ70.
+
+@lec LEFT JOIN والأرقام اللي بتكدب
+goal: تجيب اللي مالوش شريك ; تكتشف التكرار اللي بيضخّم المجموع ; تختار نوع الربط
+vid: dc 9
+vid: pg 13
+vid: jt 12
+key: `LEFT JOIN` بتسيب كل صفوف الشمال، والناقص بيبقى `NULL`.
+key: «مين ما عملش كذا؟» = `LEFT JOIN` ومعاها `WHERE b.id IS NULL`.
+key: شرط الجدول اليمين مكانه `ON`، ولو حطّيته في `WHERE` هترجّعها `INNER`.
+key: لو ربطت بجدول فيه تكرار، المجموع هيتضخّم.
+key: `COUNT(b.id)` بتدّي صفر للي مالوش شريك، و`COUNT(*)` بتدّي واحد.
+do: هات الزباين اللي عمرهم ما طلبوا.
+do: هات المنتجات اللي ما اتباعتش.
+
+@s steps | مين عمره ما طلب؟
+step: INNER JOIN: اختفوا :: SELECT DISTINCT c.name FROM customers c JOIN orders o ON o.customer_id = c.id
+step: LEFT JOIN: رجعوا ومعاهم NULL :: SELECT c.name, o.id AS order_id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.id IN (3, 5, 7, 8)
+step: خد الـNULL بس :: SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL
+
+@s vs | أنهي ربط؟
+a: `JOIN` | عايز اللي له شريك بس | تفاصيل طلبات تمت
+b: `LEFT JOIN` | عايز الكل حتى اللي مالوش | كل الزباين وعدد طلباتهم
+
+@s code | عدّ صح مع LEFT JOIN
+```sql
+SELECT c.name, COUNT(o.id) AS orders, COUNT(*) AS wrong
+FROM customers c LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+```
+n: 1 | نور ولا طلب، بس `COUNT(*)` بتقول واحد
+
+@s steps | المجموع اللي اتضخّم
+step: مصاريف شحن: 20 على كل طلب :: SELECT o.id, 20 AS shipping FROM orders o WHERE o.id IN (1, 2, 3)
+step: بعد ربط المنتجات الشحن اتكرر :: SELECT o.id, i.product_id, 20 AS shipping FROM orders o JOIN items i ON i.order_id = o.id WHERE o.id IN (1, 2, 3)
+step: المجموع 100 بدل 60 :: SELECT SUM(20) AS wrong_total FROM orders o JOIN items i ON i.order_id = o.id WHERE o.id IN (1, 2, 3)
+
+@s code | الشرط في المكان الصح
+```sql
+SELECT c.name, COUNT(o.id) AS done_orders
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'done'
+GROUP BY c.id, c.name
+```
+n: 3 | الحالة جوه `ON`، فاللي مالوش طلبات يفضل بصفر
+
+@s ask | سؤال على الطاير
+عملت `LEFT JOIN orders o` وبعدها `WHERE o.status = 'done'`. اللي ما طلبش هيظهر؟
+* لأ، لأن حالته `NULL` فالشرط شاله
+- أيوه بصفر
+- أيوه مرتين
+> `WHERE` بعد الربط رجّعتها `INNER`.
+
+@s list | المجموع طلع أكبر من المتوقع؟
+- عدّ الصفوف قبل الربط وبعده.
+- شوف المفتاح متكرر في أنهي ناحية.
+- اجمع الأول في استعلام لوحده، وبعدها اربط.
+
+@q mcq
+عايز كل المنتجات وعدد مرات بيعها، حتى اللي ما اتباعش. تستخدم إيه؟
+* `products LEFT JOIN items`
+- `products JOIN items`
+- `items LEFT JOIN products`
+- `items JOIN products`
+> الجدول اللي عايزه كامل بيبقى على الشمال.
+
+@q sql
+هات أسماء الزباين اللي عمرهم ما طلبوا.
+```start
+SELECT 
+```
+```sol
+SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL
+```
+> نور وكريم وليلى.
+
+@q out
+اكتب اسم المنتج اللي عمره ما اتباع.
+```sql
+SELECT p.name FROM products p LEFT JOIN items i ON i.product_id = p.id WHERE i.product_id IS NULL
+```
+> مفيش ولا صف في `items` برقمه.
+
+@q tf
+في `LEFT JOIN`، الصف اللي مالوش شريك أعمدة اليمين بتاعته بتبقى __صفر__.
+= غلط | NULL | `NULL` | null
+> `NULL`، وعشان تبقى صفر استخدم `COALESCE`.
+
+@q fill
+كمّل عشان اللي ما طلبش ياخد صفر.
+```sql
+SELECT c.name, COUNT(___) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name
+```
+= o.id | o.customer_id | o.day | o.status
+> عدّ عمود من الجدول اليمين، عشان الـ`NULL` ما يتعدّش.
+
+@q bug
+المفروض كل الزباين يظهروا. أنهي سطر بايظ؟
+```sql
+SELECT c.name, COUNT(o.id) AS n
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+```
+= 3
+fix: LEFT JOIN orders o ON o.customer_id = c.id
+> `JOIN` العادي شال اللي ما طلبش.
+
+@q mcq
+الإيراد طلع ضعف المتوقع بعد ما ربطت جدول العناوين. السبب الأقرب؟
+* الزبون له أكتر من عنوان، فطلباته اتكررت
+- الأسعار زادت
+- `SUM` بتتحسب مرتين
+- لازم `LEFT JOIN`
+> ربط على مفتاح متكرر بيضرب الصفوف.
+
+@q match
+وصّل السؤال بالربط.
+~ طلبات ومعاها اسم الزبون = `JOIN`
+~ كل الزباين حتى اللي ما طلبوش = `LEFT JOIN`
+~ اللي ما طلبوش بس = `LEFT JOIN` و`IS NULL`
+> ابدأ من: عايز أشوف مين كله؟
+
+@q sql x
+هات اسم كل زبون وعدد طلباته اللي تمت `done`، واللي مالوش يطلع بصفر.
+```start
+SELECT 
+```
+```sol
+SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'done' GROUP BY c.id, c.name
+```
+> شرط الحالة جوه `ON`.
+
+@q sql x
+هات اسم كل منتج وإجمالي الكمية المباعة منه، واللي ما اتباعش يطلع بصفر.
+```start
+SELECT 
+```
+```sol
+SELECT p.name, COALESCE(SUM(i.qty), 0) FROM products p LEFT JOIN items i ON i.product_id = p.id GROUP BY p.id, p.name
+```
+> `SUM` على مفيش بترجّع `NULL`، فـ`COALESCE` بتخليها صفر.
+
+@q mcq x run
+الاستعلام ده هيرجّع كام؟
+```sql
+SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id
+```
+* `15`
+- `12`
+- `8`
+- `20`
+> 12 طلب، وزايدهم 3 زباين من غير طلبات.
+
+@q essay x
+زميلك ربط جدول الطلبات بجدول المنتجات وجمع مصاريف الشحن، فالرقم طلع أكبر من الحقيقي. اشرح له حصل إيه، وإزاي يصلّحها، وإزاي كان يكتشفها بدري.
+model: الشحن مكتوب مرة لكل طلب، لكن بعد الربط بالمنتجات الطلب اللي فيه 3 منتجات بقى 3 صفوف، فالشحن اتجمع 3 مرات. الحل: يجمع الشحن من جدول الطلبات لوحده، أو يجمع المنتجات الأول لكل طلب في استعلام داخلي وبعدها يربط صف بصف. كان يكتشفها لو عدّ الصفوف قبل الربط وبعده، أو قارن المجموع بالمجموع من جدول الطلبات الأصلي.
+r: سبب التكرار: واحد لكتير | 1.5
+r: مثال برقم | 1
+r: حل صحيح | 1.5
+r: طريقة كشف بدري | 1
+
+@lec استعلام جوه استعلام و CTE
+goal: تقارن كل صف بالمتوسط ; تقسّم استعلام طويل لخطوات بأسماء ; تعرف إمتى تستخدم إيه
+vid: dc 12
+vid: md 3
+vid: jt 13
+key: الاستعلام الداخلي بيتنفّذ وناتجه بيستخدمه الخارجي.
+key: `WITH اسم AS (...)` بتدّي اسم لخطوة، وبعدها تستخدمها كأنها جدول.
+key: `IN (SELECT ...)` قايمة جاية من جدول تاني.
+key: الـCTE أسهل في القراية والمراجعة من استعلام جوه استعلام جوه استعلام.
+key: جرّب كل خطوة لوحدها قبل ما تركّب.
+do: هات المنتجات الأغلى من متوسط سعر فئتها.
+do: اكتب «أعلى 3 زباين» بـCTE خطوتين.
+
+@s steps | أغلى من المتوسط
+step: المتوسط كام؟ :: SELECT AVG(price) AS avg_price FROM products
+step: استخدمه جوه الشرط :: SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
+
+@s code | CTE: سمّي كل خطوة
+```sql
+WITH line AS (
+  SELECT o.id, o.customer_id, SUM(i.qty * p.price) AS total
+  FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id
+  WHERE o.status = 'done' GROUP BY o.id, o.customer_id
+)
+SELECT c.name, COUNT(*) AS orders, ROUND(AVG(l.total)) AS avg_order
+FROM line l JOIN customers c ON c.id = l.customer_id
+GROUP BY c.id, c.name
+```
+n: 1 | خطوة اسمها line: صف لكل طلب وقيمته
+n: 7 | دلوقتي متوسط الطلب بقى سهل
+
+@s vs | نفس الناتج، بس مين يتقري؟
+a: جوه بعض | بتقرا من جوه لبره | صعب تجرّب خطوة
+b: `WITH` | بتقرا من فوق لتحت | كل خطوة لها اسم وتتجرّب
+
+@s code | قايمة من جدول تاني
+```sql
+SELECT name FROM customers
+WHERE id IN (SELECT customer_id FROM orders WHERE day >= '2026-05-01')
+```
+n: 2 | الداخلي رجّع أرقام زباين مايو
+
+@s ask | سؤال على الطاير
+`WHERE price > (SELECT price FROM products)`. إيه المشكلة؟
+* الداخلي بيرجّع أكتر من صف، والمقارنة محتاجة قيمة واحدة
+- مفيش مشكلة أبدًا
+- `SELECT` ممنوع جوه `WHERE`
+> PostgreSQL بيقع هنا، وSQLite بياخد أول صف في صمت. استخدم `AVG` أو `MAX` أو `IN`.
+
+@s flow | خطوات بناء استعلام كبير
+flow: صف لكل إيه؟ -> CTE لكل خطوة -> جرّب كل واحدة -> اربط في الآخر
+
+@s say | NOT IN ومعاها NULL
+big: 0 صفوف
+لو القايمة اللي جوه `NOT IN` فيها `NULL` واحدة، النتيجة بتطلع فاضية. استخدم `LEFT JOIN` و`IS NULL` بدالها.
+
+@q mcq
+`WITH` بتعمل إيه؟
+* بتدّي اسم لناتج استعلام تستخدمه في نفس الأمر
+- بتعمل جدول دايم
+- بتمسح جدول
+- بترتّب النتيجة
+> بيختفي بعد ما الاستعلام يخلص.
+
+@q sql
+هات اسم وسعر المنتجات اللي سعرها أعلى من متوسط كل المنتجات.
+```start
+SELECT 
+```
+```sol
+SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products)
+```
+> المتوسط بيتحسب في الاستعلام الداخلي.
+
+@q out
+اكتب الناتج.
+```sql
+SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products)
+```
+> كده بتجيب اسم صاحب أعلى سعر.
+
+@q fill
+كمّل عشان تعمل خطوة باسم.
+```sql
+___ cheap AS (SELECT * FROM products WHERE price < 30) SELECT COUNT(*) FROM cheap
+```
+= WITH | with
+> `WITH` بتيجي في أول الاستعلام.
+
+@q order
+رتّب الـCTE.
+```sql
+WITH n AS (
+  SELECT customer_id, COUNT(*) AS c FROM orders GROUP BY customer_id
+)
+SELECT MAX(c) FROM n
+```
+> عرّف الخطوة، اقفل القوس، وبعدها استخدمها.
+
+@q mcq
+إيه ميزة الـCTE على الاستعلامات المتداخلة؟
+* تتقري من فوق لتحت وكل خطوة تتجرّب لوحدها
+- أسرع دايمًا
+- بتشتغل من غير `SELECT`
+- بتحفظ الناتج للأبد
+> السرعة على حسب قاعدة البيانات، لكن الوضوح مضمون.
+
+@q tf
+الاستعلام الداخلي في `WHERE x > (...)` لازم يرجّع __قيمة واحدة__.
+= صح
+> لو عايز قايمة استخدم `IN`.
+
+@q bug
+أنهي سطر بايظ؟
+```sql
+WITH t AS (
+  SELECT category, AVG(price) AS a FROM products GROUP BY category
+)
+SELECT category FROM products WHERE a > 100
+```
+= 4
+fix: SELECT category FROM t WHERE a > 100
+> العمود a موجود في الخطوة t مش في الجدول الأصلي.
+
+@q sql x
+بـCTE: احسب قيمة كل طلب `done`، وبعدها هات متوسط قيمة الطلب (رقم واحد).
+```start
+WITH line AS (
+  
+)
+SELECT 
+```
+```sol
+WITH line AS (SELECT o.id, SUM(i.qty * p.price) AS total FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY o.id) SELECT AVG(total) FROM line
+```
+> المتوسط على طلبات مش على صفوف منتجات.
+
+@q sql x
+هات أسماء الزباين اللي اشتروا منتج من فئة `Bags` في طلب `done`، من غير تكرار.
+```start
+SELECT 
+```
+```sol
+SELECT name FROM customers WHERE id IN (SELECT o.customer_id FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE p.category = 'Bags' AND o.status = 'done')
+```
+> `IN` بتمنع التكرار لوحدها.
+
+@q mcq x run
+الاستعلام ده هيرجّع إيه؟
+```sql
+WITH n AS (SELECT customer_id, COUNT(*) AS c FROM orders GROUP BY customer_id) SELECT COUNT(*) FROM n WHERE c = (SELECT MAX(c) FROM n)
+```
+* `2`
+- `1`
+- `3`
+- `5`
+> سارة وعمر كل واحد 3 طلبات.
+
+@q tf x
+`NOT IN` مع قايمة فيها `NULL` بترجّع __كل الصفوف__.
+= غلط | ولا صف | صفر | صفر صفوف | مفيش صفوف | لا شيء | فاضي | 0
+> المقارنة بـ`NULL` مش صح ومش غلط، فمفيش صف بيعدّي.
+
+@lec Window Functions: قارن من غير ما تضيّع الصفوف
+goal: ترتّب جوه كل مجموعة ; تجمع مجموع متراكم ; تقارن كل شهر باللي قبله
+vid: my 20
+vid: jt 9 10 11
+key: `OVER (...)` بتحسب على مجموعة صفوف، وكل صف يفضل موجود.
+key: `PARTITION BY` زي `GROUP BY` بس من غير ما تدمج الصفوف.
+key: `ROW_NUMBER` 1 2 3، و`RANK` 1 1 3، و`DENSE_RANK` 1 1 2.
+key: `LAG(x)` قيمة الصف اللي قبله، و`LEAD(x)` اللي بعده.
+key: `SUM(x) OVER (ORDER BY day)` مجموع متراكم.
+do: هات أغلى منتج في كل فئة.
+do: احسب المجموع المتراكم لعدد الطلبات بالتاريخ.
+
+@s vs | GROUP BY ولا OVER؟
+a: `GROUP BY` | 7 منتجات بقوا 4 صفوف | الملخص بس
+b: `OVER` | 7 منتجات فضلوا 7 | كل صف وجنبه الملخص
+
+@s steps | الأعلى في كل فئة
+step: رقّم جوه كل فئة :: SELECT category, name, price, ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS r FROM products
+step: خد رقم 1 بس :: WITH t AS (SELECT category, name, price, ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS r FROM products) SELECT category, name, price FROM t WHERE r = 1
+
+@s table | الفرق عن الشهر اللي فات
+```sql
+WITH m(month, total) AS (VALUES ('مارس', 515), ('أبريل', 675), ('مايو', 490)) SELECT month, total, LAG(total) OVER () AS before, total - LAG(total) OVER () AS diff FROM m
+```
+أول شهر مالوش قبله، فبياخد `NULL`.
+
+@s table | مجموع متراكم
+```sql
+SELECT day, COUNT(*) AS n, SUM(COUNT(*)) OVER (ORDER BY day) AS so_far FROM orders WHERE day < '2026-04-05' GROUP BY day
+```
+كل صف: لحد هنا وصلنا كام.
+
+@s table | تعادل: 3 طرق للترتيب
+```sql
+WITH s(name, mark) AS (VALUES ('Sara', 95), ('Omar', 95), ('Mona', 90)) SELECT name, mark, ROW_NUMBER() OVER (ORDER BY mark DESC, name) AS row_n, RANK() OVER (ORDER BY mark DESC) AS rank_n, DENSE_RANK() OVER (ORDER BY mark DESC) AS dense FROM s
+```
+في الجوايز: منى التالتة ولا التانية؟ ده الفرق بين `RANK` و`DENSE_RANK`.
+
+@s ask | سؤال على الطاير
+عايز نسبة كل منتج من إجمالي فئته، وكل المنتجات تفضل ظاهرة. تستخدم إيه؟
+* `SUM(price) OVER (PARTITION BY category)`
+- `GROUP BY category`
+- `HAVING`
+> عايز الملخص جنب كل صف.
+
+@s err | فلتر على window على طول
+```sql
+SELECT name, ROW_NUMBER() OVER (ORDER BY price) AS r FROM products WHERE r = 1
+```
+fix: WITH t AS (SELECT name, ROW_NUMBER() OVER (ORDER BY price) AS r FROM products) SELECT name FROM t WHERE r = 1
+الترقيم بيتحسب بعد `WHERE`، فلازم خطوة تانية.
+
+@q mcq
+إيه اللي بيفرّق `OVER` عن `GROUP BY`؟
+* الصفوف بتفضل زي ما هي وجنبها الحساب
+- بترتّب النتيجة بس
+- بتشتغل على الأرقام بس
+- بتشيل التكرار
+> كل صف بياخد قيمة محسوبة من مجموعته.
+
+@q mcq run
+الاستعلام ده هيرجّع إيه؟
+```sql
+WITH s(m) AS (VALUES (10), (10), (8)) SELECT RANK() OVER (ORDER BY m DESC) FROM s ORDER BY 1
+```
+* `1 ⏎ 1 ⏎ 3`
+- `1 ⏎ 1 ⏎ 2`
+- `1 ⏎ 2 ⏎ 3`
+- `3 ⏎ 2 ⏎ 1`
+> `RANK` بتنطّ بعد التعادل.
+
+@q fill
+كمّل عشان الترقيم يبدأ من الأول مع كل فئة.
+```sql
+SELECT name, ROW_NUMBER() OVER (___ BY category ORDER BY price) FROM products
+```
+= PARTITION | partition
+> كل فئة لها ترقيمها.
+
+@q match
+وصّل السؤال بالدالة.
+~ الشهر اللي قبله = `LAG`
+~ الشهر اللي بعده = `LEAD`
+~ ترتيب من غير فجوات = `DENSE_RANK`
+~ رقم مختلف لكل صف = `ROW_NUMBER`
+> دول أكتر 4 هتستخدمهم.
+
+@q out
+اكتب الناتج.
+```sql
+WITH t(d, x) AS (VALUES (1, 5), (2, 7), (3, 1)) SELECT MAX(s) FROM (SELECT SUM(x) OVER (ORDER BY d) AS s FROM t)
+```
+> المتراكم: 5 ثم 12 ثم 13.
+
+@q tf
+`LAG` لأول صف بترجّع __صفر__.
+= غلط | NULL | `NULL` | null
+> مفيش صف قبله. ممكن تكتب `LAG(x, 1, 0)` لو عايز صفر.
+
+@q sql
+هات اسم كل منتج وفئته، وترتيبه جوه فئته من الأغلى للأرخص.
+```start
+SELECT 
+```
+```sol
+SELECT name, category, ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) FROM products
+```
+> قسّم بالفئة، ورتّب بالسعر.
+
+@q bug
+المفروض مجموع متراكم بالتاريخ. أنهي سطر بايظ؟
+```sql
+SELECT id, day,
+  COUNT(*) OVER () AS so_far
+FROM orders
+```
+= 2
+fix: COUNT(*) OVER (ORDER BY id) AS so_far
+> من غير `ORDER BY` جوه القوسين، كل صف بياخد الإجمالي.
+
+@q sql x
+هات أغلى منتج في كل فئة: الفئة والاسم.
+```start
+WITH t AS (
+  
+)
+SELECT 
+```
+```sol
+WITH t AS (SELECT category, name, ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS r FROM products) SELECT category, name FROM t WHERE r = 1
+```
+> رقّم، وبعدها خد رقم 1.
+
+@q sql x
+لكل طلب للزبون رقم 1: هات `id` و`day` وتاريخ طلبه اللي قبله.
+```start
+SELECT 
+```
+```sol
+SELECT id, day, LAG(day) OVER (ORDER BY day) FROM orders WHERE customer_id = 1
+```
+> `LAG` على التاريخ، وأول طلب بيبقى `NULL`.
+
+@q mcq x
+3 طلاب: 95 و95 و90. عايز منى (90) تاخد مركز تاني. تستخدم إيه؟
+* `DENSE_RANK`
+- `RANK`
+- `ROW_NUMBER`
+- `COUNT`
+> `DENSE_RANK` ما بتسيبش فجوة بعد التعادل.
+
+@q essay x
+المدير عايز يعرف كل فرع شهره ده أحسن ولا أوحش من اللي قبله. اشرح هتعملها إزاي بـSQL ومن غير كود طويل.
+model: أول خطوة صف لكل فرع وكل شهر ومجموعه، بـGROUP BY. تاني خطوة LAG على المجموع، مقسومة على الفرع PARTITION BY branch ومترتّبة بالشهر، فأجيب الشهر اللي قبله جنب الشهر الحالي. تالت خطوة أطرح وأحسب النسبة على الشهر القديم. أول شهر لكل فرع هيطلع NULL وده طبيعي. وأراجع إن مفيش شهر ناقص، لأن LAG بتجيب الصف اللي قبله مش الشهر اللي قبله.
+r: تجميع لكل فرع وشهر | 1
+r: LAG مع PARTITION BY والترتيب | 1.5
+r: حساب الفرق أو النسبة صح | 1
+r: أول شهر NULL | 0.5
+r: يذكر مشكلة الشهور الناقصة | 1
+
+@lec الإحصاء اللي محتاجه بجد
+goal: تختار المتوسط ولا الوسيط ; تقيس التشتت ; تكشف القيمة الشاذة
+vid: st 6 8
+vid: mp 4
+key: المتوسط بيتأثر بالقيم الكبيرة، والوسيط لأ.
+key: الوسيط هو القيمة اللي في النص بعد الترتيب.
+key: الانحراف المعياري: القيم بعيدة قد إيه عن المتوسط في العادي.
+key: بره `Q1 - 1.5×IQR` أو `Q3 + 1.5×IQR` بنعتبرها شاذة ونراجعها.
+key: متوسط من غير عدد ومن غير تشتت نص معلومة.
+do: احسب المتوسط والوسيط لمصاريفك في أسبوع.
+do: دوّر على خبر فيه «متوسط»، واسأل: الوسيط كام؟
+
+@s bars | 5 مرتبات وواحد كبير
+bar: علي | 6 | 6 آلاف
+bar: منى | 7 | 7 آلاف
+bar: عمر | 7 | 7 آلاف
+bar: سارة | 8 | 8 آلاف
+bar: المدير | 72 | 72 ألف
+المتوسط 20 ألف، والوسيط 7 آلاف. مين فيهم بيوصف الناس دي؟
+
+@s vs | متوسط ولا وسيط؟
+a: المتوسط | القيم قريبة من بعض | درجات فصل | لو المجموع يهمك
+b: الوسيط | فيه قيم ضخمة | مرتبات وأسعار شقق | وقت توصيل
+
+@s trace | احسب الوسيط بإيدك
+```py
+a = [7, 72, 6, 8, 7]
+a.sort()
+middle = len(a) // 2
+median = a[middle]
+mean = sum(a) / len(a)
+print(median, mean)
+```
+رتّب، وخد اللي في النص. لو العدد زوجي خد متوسط الاتنين اللي في النص.
+
+@s bars | نفس المتوسط، وحياة مختلفة
+bar: فرع أ: السبت | 50 | 50
+bar: فرع أ: الأحد | 52 | 52
+bar: فرع أ: الاتنين | 48 | 48
+bar: فرع ب: السبت | 5 | 5
+bar: فرع ب: الأحد | 120 | 120
+bar: فرع ب: الاتنين | 25 | 25
+المتوسط 50 في الاتنين. فرع أ ثابت، وفرع ب كل يوم بحال. ده اللي بيقيسه الانحراف المعياري.
+
+@s flow | كشف القيمة الشاذة
+flow: رتّب -> Q1 ربع القيم تحته -> Q3 ربع القيم فوقه -> IQR = Q3 - Q1 -> بره 1.5×IQR؟ راجعها
+
+@s ask | سؤال على الطاير
+وقت التوصيل: 30، 32، 31، 29، 180 دقيقة. تقول للزبون إيه؟
+* الوسيط 31 دقيقة
+- المتوسط 60 دقيقة
+- أقل وقت 29
+> 180 غالبًا يوم فيه مشكلة، وهي اللي رفعت المتوسط.
+
+@s list | قبل ما تكتب متوسط في تقرير
+- العدد كام؟ متوسط 3 طلبات مش زي 3000.
+- الوسيط قريب منه؟
+- فيه قيمة شاذة؟ غلطة ولا حقيقة؟
+
+@q mcq
+مرتبات فيها مدير بياخد 10 أضعاف. أنهي رقم يوصف الموظف العادي؟
+* الوسيط
+- المتوسط
+- الأعلى
+- المجموع
+> الوسيط ما بيتحركش عشان قيمة واحدة كبيرة.
+
+@q out
+اكتب الناتج.
+```py
+a = [3, 9, 4, 1, 7]
+a.sort()
+print(a[len(a) // 2])
+```
+> بعد الترتيب: 1 3 4 7 9.
+
+@q fill
+وسيط الأرقام 2 و4 و6 و10 هو ___.
+= 5 | ٥
+> العدد زوجي، فبناخد متوسط 4 و6.
+
+@q tf
+لو ضفت 100 على كل القيم، الانحراف المعياري __بيزيد__ 100.
+= غلط | ما بيتغيرش | لا يتغير | ثابت | بيفضل زي ما هو | مش بيتغير | صفر
+> المسافات بين القيم ما اتغيّرتش.
+
+@q mcq
+Q1 = 20 وQ3 = 40. أنهي قيمة شاذة بقاعدة 1.5×IQR؟
+* 75
+- 65
+- 45
+- 5
+> IQR = 20، والحد الأعلى 40 + 30 = 70، والأدنى 20 - 30 = -10.
+
+@q match
+وصّل المقياس بسؤاله.
+~ المتوسط = لو وزّعنا بالتساوي كل واحد ياخد كام؟
+~ الوسيط = القيمة اللي في النص كام؟
+~ المنوال = إيه الأكتر تكرار؟
+~ الانحراف المعياري = القيم بعيدة عن المتوسط قد إيه؟
+> كل مقياس بيجاوب سؤال مختلف.
+
+@q multi
+لقيت قيمة شاذة. أنهي تصرفات سليمة؟
+* أرجع للمصدر وأتأكد
+* أعرض النتيجة بيها ومن غيرها
+- أمسحها على طول
+- أخبّيها من غير ما أقول
+> ممكن تكون أهم معلومة في الداتا.
+
+@q mcq
+متوسط تقييم محل 4.9 من 3 تقييمات، والتاني 4.6 من 900. تثق في مين أكتر؟
+* التاني، لأن العدد كبير
+- الأول، لأنه أعلى
+- زي بعض
+- ولا واحد فيهم
+> 3 تقييمات ممكن يكونوا أصحاب المحل.
+
+@q mcq x run
+الكود ده هيطبع إيه؟
+```py
+import statistics as st
+print(st.median([5, 1, 9, 100]), st.mode([2, 2, 5]))
+```
+* `7.0 2`
+- `5 2`
+- `9 5`
+- `28.75 2`
+> 1 و5 و9 و100: النص متوسط 5 و9.
+
+@q code x
+اكتب دالة `median(a)` بترجّع الوسيط من غير ما تستورد مكتبة. القايمة مش فاضية.
+```start
+def median(a):
+    # اكتب هنا
+    return 0
+```
+```sol
+def median(a):
+    s = sorted(a)
+    m = len(s) // 2
+    return s[m] if len(s) % 2 else (s[m - 1] + s[m]) / 2
+```
+t: median([3, 1, 2]) => 2
+t: median([4, 1, 3, 2]) => 2.5
+t: median([7]) => 7
+t: median([10, 10, 1, 1]) => 5.5
+> فرّق بين العدد الفردي والزوجي.
+
+@q tf x
+لو المتوسط أكبر بكتير من الوسيط، غالبًا فيه قيم __كبيرة__ بتشدّه.
+= صح
+> ده شكل المرتبات وأسعار العقارات.
+
+@q mcq x
+قيم: 10 و10 و10. الانحراف المعياري كام؟
+* 0
+- 10
+- 1
+- 30
+> مفيش أي بعد عن المتوسط.
+
+@lec الرسمة الصح والقصة
+goal: تختار نوع الرسمة من السؤال ; تكتب عنوان بيقول النتيجة ; تكشف الرسمة اللي بتخدع
+vid: vz 1
+vid: lk 9 10 11
+vid: ds 8
+key: مقارنة = أعمدة. زمن = خط. جزء من كل = أعمدة مكدسة، أو دايرة لو جزئين تلاتة. علاقة = نقط.
+key: محور الأعمدة لازم يبدأ من صفر.
+key: العنوان بيقول النتيجة، مش اسم البيانات.
+key: لون واحد للي يهمك، والباقي هادي.
+key: القصة: موقف، ثم مشكلة، ثم سبب، ثم توصية.
+do: خد رسمة من خبر، واكتب لها عنوان أحسن.
+do: ارسم على ورق نتيجة «إيراد كل شهر» واكتب جملة التوصية.
+
+@s bars | مقارنة: أعمدة مترتّبة
+bar: Omar | 560 | 560
+bar: Sara | 515 | 515
+bar: Ali | 260 | 260
+bar: Mona | 190 | 190
+bar: Hana | 155 | 155
+عمر وسارة لوحدهم 64% من إيراد الطلبات اللي تمت.
+
+@s vs | العنوان
+a: اسم البيانات | «إيرادات الزباين 2026» | القارئ يدوّر لوحده
+b: النتيجة | «زبونين بيجيبوا 64% من الإيراد» | القارئ فهم في ثانية
+
+@s flow | القصة في 4 جمل
+flow: الموقف: المبيعات كانت ثابتة -> المشكلة: مايو نزل 27% -> السبب: مفيش ولا شنطة اتباعت -> التوصية: رجّع عرض الشنط أسبوعين
+
+@s bars | نفس الفرق، ومحور مقطوع
+bar: لو المحور من صفر: أ | 96 | 96
+bar: لو المحور من صفر: ب | 100 | 100
+bar: لو بدأ من 95: أ | 20 | 96
+bar: لو بدأ من 95: ب | 100 | 100
+الفرق 4% بس، والمحور المقطوع خلّاه شكله 5 أضعاف.
+
+@s list | نضّف الرسمة
+- شيل الشبكة التقيلة والظلال والـ3D.
+- اكتب الرقم على العمود بدل ما القارئ يخمّن.
+- لون واحد قوي للحاجة اللي بتتكلم عنها.
+- لو أكتر من 6 أجزاء، بلاش دايرة.
+
+@s ask | سؤال على الطاير
+عايز توري الإيراد على 12 شهر. أنهي رسمة؟
+* خط
+- دايرة
+- نقط مبعترة
+> الخط بيوري الاتجاه مع الزمن.
+
+@s say | اختبار الـ5 ثواني
+big: 5
+وريها لحد 5 ثواني واقفلها. لو ما عرفش يقول النتيجة، الرسمة لسه ما خلصتش.
+
+@q mcq
+بتقارن مبيعات 6 فروع. أنهي رسمة؟
+* أعمدة مترتّبة من الأكبر للأصغر
+- دايرة بـ6 ألوان
+- خط بيوصل الفروع ببعض
+- جدول 3D
+> الترتيب بيخلّي المقارنة أسرع، والخط بيوحي بزمن مش موجود.
+
+@q match
+وصّل السؤال بالرسمة.
+~ مين أكبر؟ = أعمدة
+~ ماشي إزاي مع الوقت؟ = خط
+~ فيه علاقة بين حاجتين؟ = نقط
+~ القيم متوزّعة إزاي؟ = هستوجرام
+> السؤال هو اللي بيختار الرسمة.
+
+@q tf
+محور الأعمدة ينفع يبدأ من __أي رقم__ من غير ما يخدع.
+= غلط | صفر | من صفر | الصفر
+> طول العمود هو القيمة، فلو قطعته كدبت.
+
+@q mcq
+أنهي عنوان أحسن؟
+* «إلغاءات مايو ضعف أبريل، وكلها من الشحن»
+- «الإلغاءات»
+- «رسم بياني للإلغاءات حسب الشهر»
+- «بيانات 2026»
+> بيقول النتيجة والسبب.
+
+@q multi
+أنهي حاجات بتخلّي الرسمة أوضح؟
+* الرقم مكتوب على العمود
+* لون واحد للمهم
+- تأثير 3D
+- 9 ألوان مختلفة
+> كل زيادة مش بتقول معلومة بتشوّش.
+
+@q order
+رتّب القصة.
+```txt
+المبيعات كانت ثابتة 3 شهور
+في مايو نزلت 27%
+النزول كله من فئة الشنط
+نرجّع عرض الشنط أسبوعين ونقيس
+```
+> موقف، ومشكلة، وسبب، وتوصية.
+
+@q mcq
+دايرة فيها 11 لون. تعمل إيه؟
+* أعمدة، وأجمع الصغيرين في «الباقي»
+- أكبّر الدايرة
+- أضيف لون تاني
+- أعملها 3D
+> العين مش بتقارن الزوايا كويس.
+
+@q fill
+لو القارئ ما فهمش النتيجة في ___ ثواني، بسّط الرسمة.
+= 5 | خمس | ٥ | خمسة
+> ده اختبار الـ5 ثواني.
+
+@q mcq x
+رسمة بتقول إن مبيعات الأيس كريم وحوادث الغرق بيزيدوا سوا. تكتب إيه في العنوان؟
+* الاتنين بيزيدوا في الصيف (الحر هو السبب المشترك)
+- الأيس كريم بيغرّق الناس
+- الغرق بيزوّد الأيس كريم
+- مفيش علاقة بأي شكل
+> ارتباط مش سبب. دوّر على العامل التالت.
+
+@q tf x
+في رسمة الخط، المحور الرأسي __لازم__ يبدأ من صفر دايمًا.
+= غلط | مش لازم | مش دايما | لا يلزم | ممكن
+> الخط بيوري التغيّر، فممكن تقرّب، بس اكتب ده بوضوح. الأعمدة هي اللي لازم.
+
+@q mcq x
+أنهي جملة توصية كويسة؟
+* رجّعوا عرض الشنط أسبوعين، ولو الإيراد ما زادش 15% نوقفه
+- المبيعات ممكن تتحسن
+- الداتا مهمة جدًا
+- لازم نشوف الموضوع
+> فيها فعل، ومدة، ومقياس، وشرط وقوف.
+
+@q essay x
+مايو نزل 27% عن أبريل، والنزول كله من إن مفيش شنط اتباعت. اكتب رسالة للمدير في 5 سطور: نتيجة، وسبب، ودليل، وتوصية، وإزاي هنعرف إنها نجحت.
+model: مايو نزل 27% عن أبريل، من 675 لـ490. السبب إن الشنط ما اتباعتش خالص، وكانت 370 من 675 في أبريل. باقي الفئات زادت: من 305 لـ490. أقترح نرجّع عرض الشنط أسبوعين على الصفحة الرئيسية. نجاحه إننا نبيع شنطتين على الأقل في الأسبوعين، ولو ما حصلش نوقفه ونراجع السعر.
+r: النتيجة في أول سطر برقم | 1
+r: السبب واضح | 1
+r: دليل من الأرقام | 1
+r: توصية محددة بمدة | 1
+r: مقياس نجاح | 1
+
+@lec من الارتباط للقرار، والمشروع
+goal: تفرّق بين ارتباط وسبب ; تصمّم تجربة A/B بسيطة ; تسلّم تحليل كامل
+vid: ms 4
+vid: ds 18
+vid: pg 14
+key: حاجتين بيتحركوا سوا مش معناه إن واحدة سبب التانية.
+key: دوّر على العامل التالت، والاتجاه المعكوس، والصدفة.
+key: التجربة A/B: مجموعتين عشوائي، وتغيير واحد، ومقياس متحدد قبل ما تبدأ.
+key: ما توقفش التجربة أول ما الرقم يعجبك.
+key: التسليم: سؤال، ومصدر، وخطوات، ونتيجة، وحدود، وتوصية.
+do: خلّص مشروع المتجر واكتب التوصية.
+do: اختار ارتباط من الأخبار، واكتب 3 تفسيرات له.
+
+@s vs | مع بعض ولا بسبب بعض؟
+a: ارتباط | اللي بيشتري شنطة بيدفع أكتر | الاتنين حصلوا سوا
+b: سبب | عرضنا الشنط لنص الناس عشوائي فالإيراد زاد | غيّرنا حاجة وقسنا
+
+@s list | ليه حاجتين بيتحركوا سوا؟
+- واحدة سبب التانية.
+- العكس: التانية سبب الأولى.
+- حاجة تالتة بتحرّك الاتنين، زي الحر.
+- صدفة، خصوصًا لو جرّبت 100 مقارنة.
+
+@s flow | تجربة A/B
+flow: حدد المقياس -> قسّم الناس عشوائي -> غيّر حاجة واحدة -> استنى المدة -> قارن وقرر
+
+@s table | المشروع: إيراد كل شهر
+```sql
+SELECT strftime('%m', o.day) AS month, COUNT(DISTINCT o.id) AS orders, SUM(i.qty * p.price) AS revenue FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY strftime('%m', o.day)
+```
+من هنا يبدأ السؤال: مايو نزل ليه؟
+
+@s table | المشروع: النزول جه منين؟
+```sql
+SELECT p.category, SUM(CASE WHEN o.day < '2026-05-01' THEN i.qty * p.price ELSE 0 END) AS april, SUM(CASE WHEN o.day >= '2026-05-01' THEN i.qty * p.price ELSE 0 END) AS may FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' AND o.day >= '2026-04-01' GROUP BY p.category
+```
+mark: category = Bags
+الشنط هي النزول كله.
+
+@s ask | سؤال على الطاير
+اللي عندهم الأبلكيشن بيشتروا أكتر. نستنتج إن الأبلكيشن بيزوّد الشرا؟
+* مش لازم: ممكن الزبون المخلص هو اللي بينزّله
+- أكيد
+- مستحيل يكون فيه علاقة
+> ده الاتجاه المعكوس. التجربة هي اللي تحسم.
+
+@s say | سلّم زي المحترفين
+big: صفحة
+صفحة واحدة: النتيجة، ورسمة واحدة، و3 أرقام، وتوصية، وحدود الداتا.
+
+@q mcq
+مبيعات الأيس كريم والتكييفات بتزيد سوا. التفسير الأقرب؟
+* الحر بيزوّد الاتنين
+- الأيس كريم بيبيع تكييفات
+- التكييف بيجوّع الناس
+- صدفة أكيد
+> عامل تالت مشترك.
+
+@q match
+وصّل الموقف بتفسيره.
+~ الاتنين بيزيدوا في الصيف = عامل تالت
+~ المستشفى فيها مرضى كتير فهي سبب المرض = اتجاه معكوس
+~ لقيت علاقة واحدة من 200 جرّبتهم = صدفة
+> اسأل الـ3 أسئلة دول قبل ما تقول «بسبب».
+
+@q tf
+في تجربة A/B نغيّر __كل حاجة__ في النسخة الجديدة مرة واحدة.
+= غلط | حاجة واحدة | شيء واحد | تغيير واحد | واحدة
+> لو غيّرت 5 حاجات مش هتعرف أنهي واحدة السبب.
+
+@q mcq
+ليه التقسيم في A/B لازم يبقى عشوائي؟
+* عشان المجموعتين يبقوا شبه بعض في كل حاجة تانية
+- عشان أسرع
+- عشان القانون
+- عشان الأرقام تبقى زوجية
+> كده الفرق في النتيجة يبقى من التغيير بس.
+
+@q order
+رتّب خطوات التجربة.
+```txt
+نحدد المقياس والمدة
+نقسّم الزباين عشوائي
+نشغّل التغيير لمجموعة واحدة
+نستنى لحد آخر المدة
+نقارن ونقرر
+```
+> المقياس والمدة قبل البداية، مش بعد ما تشوف الأرقام.
+
+@q out
+اكتب الناتج: إيراد فئة `Bags` من الطلبات اللي تمت.
+```sql
+SELECT SUM(i.qty * p.price) FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' AND p.category = 'Bags'
+```
+> شنطتين بـ500 ولانش بوكس بـ120.
+
+@q fill
+مجموعة أ اشترى منها 30 من 600، يعني نسبة التحويل ___ في المية.
+= 5 | ٥ | 5%
+> 30 على 600 = 0.05.
+
+@q mcq
+بعد يومين النسخة الجديدة سابقة، والمدة المتفق عليها أسبوعين. تعمل إيه؟
+* أستنى آخر المدة
+- أوقف وأعلن الفوز
+- أوقف لو الفرق عاجبني
+- أزوّد المدة لو خسرت
+> الوقوف لما الرقم يعجبك بيطلّع نتايج كدابة كتير.
+
+@q sql x
+هات لكل شهر إيراد الطلبات اللي تمت `done`، مترتّب بالشهر.
+```start
+SELECT 
+```
+```sol
+SELECT strftime('%m', o.day) AS month, SUM(i.qty * p.price) FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY strftime('%m', o.day) ORDER BY month
+```
+> 3 جداول، وفلتر، وتجميع بالشهر.
+
+@q sql x
+هات اسم الزبون صاحب أعلى إيراد من الطلبات اللي تمت، ومعاه الإيراد (صف واحد).
+```start
+SELECT 
+```
+```sol
+SELECT c.name, SUM(i.qty * p.price) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY c.id, c.name ORDER BY total DESC LIMIT 1
+```
+> رتّب وخد أول واحد.
+
+@q mcq x
+مدارس عندها كتب أكتر، درجاتها أعلى. أحسن خطوة جاية؟
+* أقارن مدارس في نفس المستوى المادي، أو أجرّب على مجموعة عشوائي
+- أشتري كتب لكل المدارس فورًا
+- أقول مفيش علاقة
+- أمسح المدارس الفقيرة من الداتا
+> المستوى المادي ممكن يكون هو السبب ورا الاتنين.
+
+@q essay x
+المحل عايز يعرف: الشحن المجاني بيزوّد الإيراد ولا لأ؟ صمّم تجربة كاملة.
+model: المقياس: متوسط الربح لكل زبون بعد خصم تكلفة الشحن، مش عدد الطلبات بس. المدة: 3 أسابيع متفق عليها قبل البداية. التقسيم: كل زبون يدخل الموقع يتوزّع عشوائي نص بنص، ويفضل في نفس المجموعة. التغيير: الشحن المجاني بس. أثناءها ما نشغّلش عروض تانية. في الآخر أقارن الربح لكل زبون وعدد الطلبات، وأشوف الفرق كبير كفاية ومش من صدفة. لو الربح زاد نعمّمه، لو الطلبات زادت والربح نزل نجرّب حد أدنى للطلب.
+r: مقياس واضح فيه التكلفة | 1
+r: تقسيم عشوائي ثابت | 1
+r: تغيير واحد | 1
+r: مدة محددة قبل البداية | 1
+r: قرار لكل نتيجة ممكنة | 1
+
+@hw 2 | حوّل كلام المدير لأسئلة
+محاضرة 1 و2. مفيش كود، ده أهم من الكود.
+@q essay
+مدير المتجر قال: «عندي إحساس إن الزباين القدام سابونا». اكتب 3 أسئلة تتقاس، ولكل واحد المقياس والمقارنة.
+model: سؤال 1: كام في المية من زباين يناير طلبوا مرة تانية خلال 60 يوم؟ مقارنة بزباين ديسمبر. سؤال 2: متوسط الأيام من آخر طلب لكل زبون كام، وهل زاد عن الشهر اللي فات؟ سؤال 3: كام زبون كان بيطلب كل شهر ووقف من 90 يوم؟ مقارنة بنفس الفترة السنة اللي فاتت.
+r: 3 أسئلة فيها مقياس | 1.5
+r: فترة زمنية في كل سؤال | 1
+r: مقارنة في كل سؤال | 1.5
+@q essay
+ابص على جدول `items` وجدول `orders`. اكتب الصف في كل واحد بيمثّل إيه، والمفتاح إيه، وإزاي مربوطين.
+model: في orders الصف طلب واحد، ومفتاحه id. في items الصف منتج جوه طلب، ومفتاحه order_id مع product_id. الربط: items.order_id بيشاور على orders.id، وكل طلب له صف أو أكتر في items.
+r: معنى الصف في الجدولين | 1.5
+r: المفاتيح | 1
+r: الربط واحد لكتير | 1
+
+@hw 4 | طلبات المخزن
+محاضرة 3 و4. فلترة وترتيب.
+@q sql ord
+مدير المخزن عايز اسم وسعر المنتجات من 20 لـ100 جنيه، من الأغلى للأرخص.
+```start
+SELECT 
+```
+```sol
+SELECT name, price FROM products WHERE price BETWEEN 20 AND 100 ORDER BY price DESC
+```
+> `BETWEEN` والطرفين جوه، وبعدها الترتيب.
+@q sql ord
+هات رقم وتاريخ آخر 3 طلبات تمت `done`، الأحدث الأول.
+```start
+SELECT 
+```
+```sol
+SELECT id, day FROM orders WHERE status = 'done' ORDER BY day DESC LIMIT 3
+```
+> فلتر، ورتّب، وقص.
+@q sql
+هات أسماء الزباين اللي مدينتهم مش مكتوبة، أو انضمّوا في أبريل 2026.
+```start
+SELECT 
+```
+```sol
+SELECT name FROM customers WHERE city IS NULL OR (joined >= '2026-04-01' AND joined < '2026-05-01')
+```
+hint: `IS NULL` مش `= NULL`.
+> `OR` بين شرطين، والتاريخ مدى.
+
+@hw 6 | تقرير الإدارة
+محاضرة 5 و6. تجميع وشروط.
+@q sql
+لكل زبون في `orders`: رقمه، وعدد طلباته، وعدد الملغي منها.
+```start
+SELECT 
+```
+```sol
+SELECT customer_id, COUNT(*), SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) FROM orders GROUP BY customer_id
+```
+> العدّ بشرط بـ`SUM(CASE ...)`.
+@q sql
+هات الفئات اللي فيها أكتر من منتج، ومعاها الفرق بين أغلى وأرخص سعر.
+```start
+SELECT 
+```
+```sol
+SELECT category, MAX(price) - MIN(price) FROM products GROUP BY category HAVING COUNT(*) > 1
+```
+> `HAVING` على العدد، والحساب بين دالتين.
+@q essay
+اكتب سطرين للمدير يلخّصوا أهم حاجة لقيتها في الجدولين اللي فاتوا.
+model: عندنا 5 زباين بس طلبوا من 8، وطلبين من 12 اتلغوا (17%)، وهم طلب لمنى وطلب لهنا. أكبر فرق أسعار في فئة الشنط (130 جنيه)، فالتسعير فيها محتاج مراجعة.
+r: رقم صحيح من الناتج | 1.5
+r: جملة ليها معنى للقرار | 1.5
+
+@hw 9 | مين بيشتري إيه؟
+محاضرة 8 و9. ربط الجداول.
+@q sql
+هات اسم كل زبون طلب، وعدد القطع اللي اشتراها في الطلبات اللي تمت `done`.
+```start
+SELECT 
+```
+```sol
+SELECT c.name, SUM(i.qty) FROM customers c JOIN orders o ON o.customer_id = c.id JOIN items i ON i.order_id = o.id WHERE o.status = 'done' GROUP BY c.id, c.name
+```
+> 3 جداول وتجميع على الزبون.
+@q sql
+هات كل مدينة وعدد زباينها اللي عمرهم ما طلبوا. المدينة الناقصة اكتبها `Unknown`.
+```start
+SELECT 
+```
+```sol
+SELECT COALESCE(c.city, 'Unknown'), COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL GROUP BY COALESCE(c.city, 'Unknown')
+```
+hint: الأول هات اللي ما طلبوش، وبعدها جمّع.
+> `LEFT JOIN` و`IS NULL`، وبعدها تجميع.
+@q essay
+قبل ما تربط، توقعت كام صف؟ وبعد الربط طلع كام؟ اشرح الفرق.
+model: orders فيها 12 طلب، ولما ربطتها بـitems بقت 19 صف، لأن 7 طلبات فيها منتجين. مع فلتر done الطلبات 10 والصفوف 17. لو كنت عدّيت الصفوف على إنها طلبات كنت هغلط.
+r: الرقمين صح | 1.5
+r: سبب الفرق | 1.5
+
+@hw 11 | لوحة الشرف
+محاضرة 10 و11. CTE وWindow.
+@q sql
+بـCTE: احسب إيراد كل زبون من الطلبات اللي تمت، وبعدها هات اسمه وإيراده وترتيبه `RANK` من الأعلى.
+```start
+WITH t AS (
+  
+)
+SELECT 
+```
+```sol
+WITH t AS (SELECT c.name, SUM(i.qty * p.price) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' GROUP BY c.id, c.name) SELECT name, total, RANK() OVER (ORDER BY total DESC) FROM t
+```
+> خطوة للإيراد، وخطوة للترتيب.
+@q sql
+هات كل طلب للزبون رقم 2: رقمه، وتاريخه، وترتيبه بين طلباته (1 لأقدم طلب).
+```start
+SELECT 
+```
+```sol
+SELECT id, day, ROW_NUMBER() OVER (ORDER BY day) FROM orders WHERE customer_id = 2
+```
+> ترقيم على التاريخ.
+@q essay
+اشرح استعلامك الأول لزميل في 3 جمل من غير ما تقرا له الكود.
+model: أول خطوة جمعت قيمة كل اللي اشتراه كل زبون من الطلبات اللي تمت بس. تاني خطوة رتّبت الزباين على المجموع ده وحطّيت رقم لكل واحد. استخدمت RANK عشان لو اتنين متعادلين ياخدوا نفس المركز.
+r: بيشرح المعنى مش الكود | 1.5
+r: بيذكر الفلتر done | 0.5
+r: بيبرر اختيار RANK | 1
+
+@hw 13 | المتوسط الكداب
+محاضرة 12 و13. إحصاء ورسم وقصة.
+@q code
+اكتب دالة `outliers(a)` بترجّع قايمة القيم الشاذة بقاعدة 1.5×IQR بنفس ترتيبها. استخدم `statistics.quantiles(a, n=4, method="inclusive")` عشان Q1 وQ3.
+```start
+import statistics
+
+def outliers(a):
+    # اكتب هنا
+    return []
+```
+```sol
+import statistics
+
+def outliers(a):
+    q1, _, q3 = statistics.quantiles(a, n=4, method="inclusive")
+    r = 1.5 * (q3 - q1)
+    return [x for x in a if x < q1 - r or x > q3 + r]
+```
+t: outliers([30, 32, 31, 29, 180]) => [180]
+t: outliers([1, 2, 3, 4, 5]) => []
+t: outliers([10, 11, 12, 11, 10, -50]) => [-50]
+hint: الدالة بترجّع 3 قيم: Q1 والوسيط وQ3.
+> الحدين: Q1 ناقص المسافة، وQ3 زايد المسافة.
+@q essay
+خد نتيجة «إيراد كل فئة» من المحاضرات، واكتب: نوع الرسمة وليه، والعنوان، والحاجة اللي هتلوّنها.
+model: أعمدة أفقية مترتّبة من الأكبر، لأن السؤال مقارنة بين فئات والأسماء طويلة. العنوان: «الورق أكبر فئة بـ660 جنيه، والشنط قريبة منه بـ620». هلوّن الورق بس وأسيب الباقي رمادي، وأكتب الرقم على كل عمود.
+r: رسمة مناسبة وسببها | 1
+r: عنوان بيقول نتيجة | 1
+r: استخدام اللون للمهم | 1
+
+@hw 14 | مشروع التخرج: ليه مايو نزل؟
+محاضرة 14. تحليل كامل من السؤال للتوصية.
+@q sql
+هات إيراد كل فئة في أبريل ومايو في صف واحد لكل فئة: الفئة، ثم أبريل، ثم مايو. الطلبات اللي تمت بس، واللي مالوش يبقى صفر.
+```start
+SELECT 
+```
+```sol
+SELECT p.category, SUM(CASE WHEN strftime('%m', o.day) = '04' THEN i.qty * p.price ELSE 0 END), SUM(CASE WHEN strftime('%m', o.day) = '05' THEN i.qty * p.price ELSE 0 END) FROM orders o JOIN items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.status = 'done' AND strftime('%m', o.day) IN ('04', '05') GROUP BY p.category
+```
+hint: `SUM(CASE WHEN الشهر ... THEN القيمة ELSE 0 END)` مرتين.
+> كده المقارنة في صف واحد، والنزول بيبان.
+@q sql
+هات اسم كل زبون وتاريخ آخر طلب له (أي حالة)، واللي ما طلبش يظهر بـ`NULL`.
+```start
+SELECT 
+```
+```sol
+SELECT c.name, MAX(o.day) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name
+```
+> `LEFT JOIN` عشان الكل يظهر.
+@q essay
+اكتب التقرير النهائي في صفحة: السؤال، والداتا وحدودها، و3 أرقام، والسبب، والتوصية، وإزاي هنقيس نجاحها.
+model: السؤال: ليه إيراد مايو نزل 27% عن أبريل؟ الداتا: 12 طلب من مارس لمايو، منهم 2 ملغيين ما حسبتهمش. الحدود: عدد الطلبات صغير، ومعندناش بيانات عن العروض. الأرقام: أبريل 675 ومايو 490، والشنط من 370 لصفر، وباقي الفئات زادت من 305 لـ490. السبب: مفيش أي منتج من فئة الشنط اتباع في مايو. التوصية: نتأكد إن الشنط متوفرة وظاهرة، ونرجّع عرضها أسبوعين. النجاح: بيع شنطتين على الأقل في الأسبوعين.
+r: السؤال والحدود واضحين | 1
+r: 3 أرقام صحيحة | 1.5
+r: السبب مسنود بالأرقام | 1
+r: توصية محددة ومقياس نجاح | 1.5

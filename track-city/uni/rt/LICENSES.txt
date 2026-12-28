@@ -1,0 +1,16 @@
+Third-party code in this folder, unchanged from its publisher:
+
+pyodide.mjs, pyodide.asm.mjs, pyodide.asm.wasm
+  Pyodide 314.0.8 (real CPython 3.14 compiled to WebAssembly). Mozilla Public License 2.0.
+  Source: https://github.com/pyodide/pyodide
+
+stdlib.json
+  178 source files of the Python standard library and of Pyodide, as text: one [path, source] pair per line.
+  Python Software Foundation License 2 (Python) and Mozilla Public License 2.0 (Pyodide).
+  Source: https://github.com/python/cpython
+
+sql-wasm.js, sql-wasm.wasm
+  sql.js 1.17.0 (SQLite compiled to WebAssembly). MIT License. SQLite itself is in the public domain.
+  Source: https://github.com/sql-js/sql.js
+
+Written for this site: helper.js, pyworker.js, sqlworker.js
