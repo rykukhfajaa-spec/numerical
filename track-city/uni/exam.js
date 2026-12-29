@@ -31,7 +31,7 @@ const shut = (c, k, S) => {
 export const sitting = async ({ c, k, leave, second }) => {
   const C = K.C(c), D = await K.course(c), t = kindOf(k), n = +k.replace(/\D/g, ''), key = `${c}:${k}`; let S = K.stand(c);
   const wall = shut(c, k, S); if (wall) return { el: wall };
-  const big2 = t === 'mid' || t === 'fin', free = t === 'drill' || t === 'hw', book = t === 'hw' ? K.hw : K.sc, once = !(t === 'mock' || t === 'drill'), X = { lang: C.lang, make: D.meta.make, hints: free };
+  const big2 = t === 'mid' || t === 'fin', free = t === 'drill' || t === 'hw', book = t === 'hw' ? K.hw : K.sc, once = !(t === 'mock' || t === 'drill'), X = { lang: C.lang, make: D.meta.make, api: D.meta.api, hints: free };
   const el = h('section', { class: 'room exam', 'aria-label': nameOf(C, k) }); let A = K.run.map[key] || null, timer = 0, wait = 0, V = [], P = null, over = false;
   /* a failed exam may be sat once more; its paper is kept beside the first */
   const twice = (t === 'mid' || t === 'fin') && S && S[t].again, id = `${c}-${k}${(A && A.two) || (twice && second) ? '-2' : ''}`, isTwo = id.endsWith('-2');

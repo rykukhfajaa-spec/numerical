@@ -1,5 +1,6 @@
 /* What the university keeps about its student. Every box is stored on this device at once and in the site's own database as soon as it can be. */
 import { look, today } from './engine.js';
+import { spokenLang } from './langs.js';
 const L = window.CityLink, subs = [], box = n => L.box('uni/' + n, () => subs.forEach(f => f()));
 
 export const me = box('me'), en = box('en'), log = box('log'), sc = box('sc'), hw = box('hw'), miss = box('miss'), st = box('st'), run = box('run');
@@ -16,7 +17,7 @@ export const open = async () => { cat = await load('./c/index.json'); return cat
 export const course = id => load(`./c/${id}.json`);
 export const C = id => cat.find(c => c.id === id);
 export const lang = id => { const c = C(id); return c ? c.lang : 'py'; };
-export const spoken = id => !['py', 'sql'].includes(lang(id));
+export const spoken = id => spokenLang(lang(id));
 
 /* every course is a system of its own, printed in its own ink. This is the one he is in now */
 export const cur = () => { const s = draft.get('sys', ''); if (C(s)) return s; const E = enrolled(); return E.length ? E[E.length - 1].id : ''; };

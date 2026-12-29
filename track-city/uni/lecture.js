@@ -4,6 +4,7 @@ import * as K from './store.js';
 import { today } from './engine.js';
 import { player, say, noun } from './slides.js';
 import { bench } from './editor.js';
+import { webBench } from './web.js';
 import { panel, whenReady, correct, mended, problem } from './teacher.js';
 import { wordsOf } from './tongue-lab.js';
 import { accents } from './questions.js';
@@ -40,11 +41,13 @@ const summary = ({ c, n, C, S, D, go }) => {
     h('section', {}, h('h2', {}, 'الملخص'), h('ol', { class: 'keyp' }, l.key.map(k => h('li', { html: rich(k) }))), h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => replay() }, icon('play'), 'أعد السلايدات'), h('a', { class: 'btn', href: `#${c}-d${n}` }, 'تدريب على المحاضرة')), H ? h('p', { class: 'hint1' }, h('a', { href: `#${c}-h${H.n}` }, `اسايمنت ${H.n}: ${H.t}`), H.rec ? `، جبت ${num(H.rec.p, 0)}` : `، آخر معاد ${full(H.due)}`) : null),
     l.v.length ? h('section', {}, h('h2', {}, 'الدروس على يوتيوب'), h('ul', { class: 'vids' }, l.v.map(v => h('li', {}, h('a', { href: 'https://www.youtube.com/watch?v=' + v[0], target: '_blank', rel: 'noopener' }, h('b', {}, h('bdi', {}, v[1])), h('span', {}, h('bdi', {}, v[3]), `، ${mins(Math.max(1, Math.round(v[2] / 60)))}`)))))) : null,
     spoken ? lexicon(l, C, c) : null,
-    h('section', { class: 'wide2' }, h('h2', {}, 'التطبيق'), l.do.map((x, i) => { const id = `do:${key}:${i}`, d = K.draft.get(id, ''); return h('details', { class: 'task', open: !i }, h('summary', {}, h('span', { html: rich(x) })), spoken ? writer(id, d, C, x) : bench({ lang: C.lang, make: D.meta.make, value: d, on: v => K.draft.set(id, v) }).el); }))));
+    h('section', { class: 'wide2' }, h('h2', {}, 'التطبيق'), l.do.map((x, i) => { const id = `do:${key}:${i}`, d = K.draft.get(id, ''); return h('details', { class: 'task', open: !i }, h('summary', {}, h('span', { html: rich(x) })), spoken ? writer(id, d, C, x) : (l.g || C.lang) === 'web' ? lazy(() => webBench({ value: d || l.w, api: D.meta.api, first: l.f, on: v => K.draft.set(id, v) }).el, !i) : bench({ lang: l.g || C.lang, make: D.meta.make, api: D.meta.api, value: d, on: v => K.draft.set(id, v) }).el); }))));
   const el = h('div', {}, page);
   const replay = () => { const T = panel(C.name, `محاضرة ${n}: ${l.t}`, `${c}-l${n}`), P = player({ D, n, title: `محاضرة ${n}`, review: true, cover: cover(C, D, n, S), finish: () => h('article', { class: 'slide last' }, h('h1', { tabindex: '-1' }, 'دي آخر حاجة'), h('ol', { class: 'keyp' }, l.key.map(k => h('li', { html: rich(k) })))), teacher: T, close: () => { off(); off = null; document.body.classList.remove('inroom'); el.replaceChildren(page); scrollTo(0, 0); } }); off = () => { P.stop(); T.stop(); }; P.el.append(T.el); whenReady(() => { const b = $('[data-teacher]', P.el); if (b) b.hidden = false; }); document.body.classList.add('inroom'); el.replaceChildren(P.el); };
   return { el, stop: () => off && off() };
 };
+/* a web bench is three editors and a page, so it is made when its task is opened */
+const lazy = (make, open) => { const box = h('div', {}); if (open) box.append(make()); else setTimeout(() => { const d = box.closest('details'); if (d) d.addEventListener('toggle', () => { if (d.open && !box.firstChild) box.append(make()); }); }); return box; };
 /* the words of the lecture; he can hide their meanings and test himself */
 const lexicon = (l, C, c) => {
   const W = wordsOf(l), box = h('section', { class: 'wide2 lex' }), hide = h('button', { type: 'button', class: 'btn small', 'aria-pressed': 'false', onclick: () => { const on = box.classList.toggle('shy'); hide.setAttribute('aria-pressed', String(on)); hide.textContent = on ? 'بيّن المعاني' : 'خبّي المعاني'; } }, 'خبّي المعاني');

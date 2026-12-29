@@ -1,4 +1,6 @@
 /* Small pieces every view uses: building elements, dates in words, course text, bubbles, dialogs, coloured code. */
+import { paint, fileOf } from './langs.js';
+
 export const h = (tag, props, ...kids) => {
   const el = tag === 'svg' || tag === 'path' || tag === 'circle' || tag === 'line' ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
   for (const k in props || {}) {
@@ -78,13 +80,17 @@ export const ask = (title, body, buttons) => new Promise(done => {
 });
 
 /* ---- coloured code ---- */
-const PY = /("""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\\n])*"?|f?'(?:\\.|[^'\\\n])*'?)|(#[^\n]*)|\b(\d[\d_]*(?:\.\d+)?)\b|\b(and|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|True|False|None)\b|\b([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)/g;
-const QL = /('(?:''|[^'])*'?)|(--[^\n]*)|\b(\d+(?:\.\d+)?)\b|\b(select|from|where|group|by|having|order|limit|offset|join|left|right|inner|outer|on|as|and|or|not|in|is|null|like|between|distinct|case|when|then|else|end|with|union|all|exists|asc|desc|over|partition|values|insert|into|create|table|update|set|delete|primary|key|integer|text|real)\b|\b([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)/gi;
-export const paint = (code, lang) => { let out = '', at = 0; code.replace(lang === 'sql' ? QL : PY, (m, s, c, n, k, f, w, i) => { out += esc(code.slice(at, i)); const t = s ? 's' : c ? 'c' : n ? 'n' : k ? 'k' : f ? 'f' : ''; out += t ? `<b class="${t}">${esc(m)}</b>` : esc(m); at = i + m.length; return m; }); return out + esc(code.slice(at)); };
-/* a window that looks like the editor he will use: numbered lines, each one its own row */
-export const codeBox = (code, lang, { file, cls = '', marks = {} } = {}) => {
-  const name = file || (lang === 'sql' ? 'query.sql' : lang === 'txt' ? 'steps.txt' : 'main.py'), rows = lang === 'txt' ? code.split('\n').map(esc) : linesOf(paint(code, lang));
-  return h('figure', { class: 'ide ' + cls, dir: 'ltr' }, h('figcaption', {}, h('i'), h('i'), h('i'), h('span', {}, name)), h('div', { class: 'rows', tabindex: '0', role: 'group', 'aria-label': name }, rows.map((r, i) => h('div', { class: 'ln' + (marks[i + 1] ? ' ' + marks[i + 1] : ''), 'data-n': i + 1, html: `<span class="no">${i + 1}</span><code>${r || ' '}</code>` }))));
+export { paint };
+/* a window that looks like the editor he will use: numbered lines, each one its own row. `also` holds the other files of the same page, each behind a tab of its own */
+const sheet = (code, lang, name, marks = {}) => h('div', { class: 'rows', tabindex: '0', role: 'group', 'aria-label': name }, linesOf(paint(code, lang)).map((r, i) => h('div', { class: 'ln' + (marks[i + 1] ? ' ' + marks[i + 1] : ''), 'data-n': i + 1, html: `<span class="no">${i + 1}</span><code>${r || ' '}</code>` })));
+/* the tabs above a window: [[file name, what it shows]…] */
+export const files = S => {
+  if (S.length < 2) return h('span', {}, S[0][0]); S.slice(1).forEach(x => { x[1].hidden = true; });
+  const bs = S.map(([n], i) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(!i), onclick: () => { S.forEach((x, j) => { x[1].hidden = i !== j; }); bs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j))); } }, n)); return h('span', { class: 'files', role: 'tablist' }, bs);
+};
+export const codeBox = (code, lang, { file, cls = '', marks = {}, also = [] } = {}) => {
+  const name = file || fileOf(lang), S = [[name, sheet(code, lang, name, marks)], ...also.map(([l, c]) => [fileOf(l), sheet(c, l, fileOf(l))])];
+  return h('figure', { class: 'ide ' + cls, dir: 'ltr' }, h('figcaption', {}, h('i'), h('i'), h('i'), files(S)), S.map(x => x[1]));
 };
 /* splits coloured code at its line breaks, closing and reopening a colour that runs over several lines */
 export const linesOf = html => { let open = ''; return html.split('\n').map(l => { const row = open + l, t = [...row.matchAll(/<b class="(\w)">|<\/b>/g)]; let last = ''; t.forEach(x => { last = x[1] ? x[0] : ''; }); open = last; return last ? row + '</b>' : row; }); };
@@ -93,4 +99,4 @@ export const grid = (r, { mark, most = 40, cls = '' } = {}) => {
   const c = mark ? r.cols.indexOf(mark[0]) : -1, nums = r.cols.map((_, i) => r.rows.length && r.rows.every(row => row[i] === null || typeof row[i] === 'number'));
   return h('div', { class: 'gridwrap ' + cls, dir: 'ltr', tabindex: '0', role: 'group', 'aria-label': 'جدول النتيجة' }, h('table', { class: 'grid', dir: 'ltr' }, h('thead', {}, h('tr', {}, r.cols.map((x, i) => h('th', { scope: 'col', class: nums[i] ? 'n' : '' }, x.length > 26 ? x.slice(0, 24) + '…' : x)))), h('tbody', {}, r.rows.slice(0, most).map(row => h('tr', { class: c >= 0 && String(row[c]) === mark[1] ? 'hit' : '' }, row.map(v => h('td', { class: v === null ? 'null' : typeof v === 'number' ? 'n' : '' }, v === null ? 'NULL' : h('bdi', {}, String(v)))))))), r.rows.length ? null : h('p', { class: 'none', dir: 'rtl' }, 'مفيش ولا صف'));
 };
-export const icon = (n, c = '') => { const I = { play: 'M7 4.5v15l12-7.5Z', back: 'M9 5l7 7-7 7', next: 'M15 5l-7 7 7 7', ok: 'M4 12.5 9.5 18 20 6.5', no: 'M5 5l14 14M19 5 5 19', clock: 'M12 7v5l3.5 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5Z', flag: 'M6 21V4h12l-3 4.5L18 13H6', say: 'M4 9.5v5h3.5L12 19V5L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', up: 'M6 14l6-6 6 6', down: 'M6 10l6 6 6-6', x: 'M6 6l12 12M18 6 6 18', list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', chat: 'M4 5h16v11H9l-5 4Z', book: 'M4 5c3-1.4 5.500-1 8 1 2.500-2 5-2.400 8-1v14c-3-1.400-5.500-1-8 1-2.500-2-5-2.400-8-1ZM12 6v14', pen: 'M4 20l1-5L16 4l4 4L9 19Z', cal: 'M4 6h16v14H4ZM4 10h16M8 3v5M16 3v5', cup: 'M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v5M8 20h8', lab: 'M5 6l5 6-5 6M12 18h7', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z', save: 'M12 4v11M7 10.500l5 5 5-5M5 20h14' }; return h('span', { class: 'ic ' + c, 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>` }); };
+export const icon = (n, c = '') => { const I = { play: 'M7 4.5v15l12-7.5Z', again: 'M19 8a8 8 0 1 0 1 6M20 4v5h-5', back: 'M9 5l7 7-7 7', next: 'M15 5l-7 7 7 7', ok: 'M4 12.5 9.5 18 20 6.5', no: 'M5 5l14 14M19 5 5 19', clock: 'M12 7v5l3.5 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18', lock: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5Z', flag: 'M6 21V4h12l-3 4.5L18 13H6', say: 'M4 9.5v5h3.5L12 19V5L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', up: 'M6 14l6-6 6 6', down: 'M6 10l6 6 6-6', x: 'M6 6l12 12M18 6 6 18', list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', chat: 'M4 5h16v11H9l-5 4Z', book: 'M4 5c3-1.4 5.500-1 8 1 2.500-2 5-2.400 8-1v14c-3-1.400-5.500-1-8 1-2.500-2-5-2.400-8-1ZM12 6v14', pen: 'M4 20l1-5L16 4l4 4L9 19Z', cal: 'M4 6h16v14H4ZM4 10h16M8 3v5M16 3v5', cup: 'M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v5M8 20h8', lab: 'M5 6l5 6-5 6M12 18h7', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z', save: 'M12 4v11M7 10.500l5 5 5-5M5 20h14' }; return h('span', { class: 'ic ' + c, 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>` }); };

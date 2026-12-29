@@ -7,6 +7,7 @@ import { nameOf } from './exam.js';
 
 import { view, mark } from './questions.js';
 import { bench } from './editor.js';
+import { webBench } from './web.js';
 
 import { tongueLab } from './tongue-lab.js';
 import * as T from './teacher.js';
@@ -118,7 +119,7 @@ export const mistakes = async ({ c }) => {
   const show = async () => {
     const key = queue.shift(); if (!key) { box.replaceChildren(h('div', { class: 'sheet pad' }, h('h2', {}, done ? 'خلصت مراجعة النهارده' : all.length ? 'مفيش حاجة معادها النهارده' : 'الدفتر فاضي'), h('p', {}, done ? 'اللي جاوبته صح هيرجع بعد مدة أطول، واللي غلطت فيه هيرجع بكرة.' : all.length ? `فيه ${ques(all.length)}، أقربهم ${full(all.map(x => x[1][1]).sort()[0])}.` : 'أي سؤال تغلط فيه في كويز أو امتحان أو اسايمنت بيدخل هنا لوحده.'), link(K.en.map[c] ? 'النهارده' : 'المنهج', K.en.map[c] ? `#${c}-today` : `#${c}`, 'btn main'))); return; }
     const i = key.split(':')[1], D = await K.course(c), q = [...D.q, ...D.hw.flatMap(x => x.q)].find(x => x.i === i); if (!q) { K.miss.set(key, null); show(); return; }
-    const X = { seed: Date.now(), lang: D.meta.lang, make: D.meta.make, hints: true }, V = view(q, X, { points: 0 }), b = h('button', { type: 'button', class: 'btn main', onclick: async () => {
+    const X = { seed: Date.now(), lang: D.meta.lang, make: D.meta.make, api: D.meta.api, hints: true }, V = view(q, X, { points: 0 }), b = h('button', { type: 'button', class: 'btn main', onclick: async () => {
       if (b._r) { show(); return; } b.disabled = true; const r = await mark(q, V.read(), X); b.disabled = false; if (r.retry) { K.toast(r.note); return; } V.show(r); K.miss.set(key, again(K.miss.map[key], r.m >= 0.99, today(Date.now()))); done++; b._r = 1; b.textContent = queue.length ? 'اللي بعده' : 'خلصت'; } }, 'صحّح');
     box.replaceChildren(h('p', { class: 'mini' }, `فاضل ${ques(queue.length + 1)} النهارده`), h('div', { class: 'sheet pad' }, i[0] === 'l' ? h('p', { class: 'mini' }, `محاضرة ${/\d+/.exec(i)[0]}`) : null, V.el, h('div', { class: 'row' }, b)));
   };
@@ -128,17 +129,16 @@ export const mistakes = async ({ c }) => {
 /* ---- the lab ---- */
 export const lab = async ({ c }) => {
   if (K.spoken(c)) return tongueLab({ c });
-  const box = h('div', { class: 'in' }), last = K.draft.get('labtab:' + c, K.lang(c)); let make = null;
-  const START = { py: 'total = 0\nfor n in [3, 5, 2]:\n    total += n\n    print(n, total)', sql: 'SELECT category, COUNT(*) AS n, AVG(price) AS avg_price\nFROM products\nGROUP BY category\nORDER BY n DESC' };
-  const TABLES = ['customers', 'products', 'orders', 'items'];
+  const box = h('div', { class: 'in' }), D = await K.course(c), own = D.meta.lab || (K.lang(c) === 'js' ? 'web' : K.lang(c)), TABS = [['py', 'Python'], ['sql', 'SQL'], ['web', 'صفحة ويب'], ['js', 'JavaScript']], had = K.draft.get('labtab:' + c, own), last = TABS.some(t => t[0] === had) ? had : own; let make = null, B = null, save = null;
+  const START = { py: 'total = 0\nfor n in [3, 5, 2]:\n    total += n\n    print(n, total)', sql: 'SELECT category, COUNT(*) AS n, AVG(price) AS avg_price\nFROM products\nGROUP BY category\nORDER BY n DESC', js: 'const prices = [30, 50, 20];\nlet total = 0;\n\nfor (const p of prices) {\n  total += p;\n  console.log(p, total);\n}' };
+  const TABLES = ['customers', 'products', 'orders', 'items'], down = await K.use('downloads'); if (down) save = async page => { try { await down.save({ filename: 'index.html', data: page }); K.toast('الملف نزل. افتحه في المتصفح.'); } catch { /* he changed his mind */ } };
   const show = async lang => {
-    K.draft.set('labtab:' + c, lang); if (lang === 'sql' && !make) make = (await K.course('da101')).meta.make;
-    const B = bench({ lang, make, value: K.draft.get('lab:' + lang, START[lang]), on: v => K.draft.set('lab:' + lang, v), tables: lang === 'sql' ? h('p', { class: 'row' }, 'جداول المتجر:', TABLES.map(t => h('button', { type: 'button', class: 'btn small', dir: 'ltr', onclick: () => { B.editor.value = `SELECT * FROM ${t} LIMIT 10`; B.run(); } }, t))) : null });
-    box.replaceChildren(h('div', { class: 'seg big', role: 'tablist' }, [['py', 'Python'], ['sql', 'SQL']].map(([x, t]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(x === lang), onclick: () => show(x) }, h('bdi', {}, t)))), B.el);
+    if (B && B.stop) B.stop(); K.draft.set('labtab:' + c, lang); if (lang === 'sql' && !make) make = (await K.course('da101')).meta.make;
+    B = lang === 'web' ? webBench({ value: K.draft.get('lab:web', null), api: D.meta.api, on: v => K.draft.set('lab:web', v), save }) : bench({ lang, make, api: D.meta.api, value: K.draft.get('lab:' + lang, START[lang]), on: v => K.draft.set('lab:' + lang, v), tables: lang === 'sql' ? h('p', { class: 'row' }, 'جداول المتجر:', TABLES.map(t => h('button', { type: 'button', class: 'btn small', dir: 'ltr', onclick: () => { B.editor.value = `SELECT * FROM ${t} LIMIT 10`; B.run(); } }, t))) : null });
+    box.replaceChildren(h('div', { class: 'seg big', role: 'tablist' }, TABS.map(([x, t]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(x === lang), onclick: () => show(x) }, h('bdi', {}, t)))), B.el);
   };
-  await show(last); return h('div', {}, head('المعمل', 'اكتب أي كود وشغّله هنا، أو امشي فيه خطوة خطوة وشوف الذاكرة.'), box);
+  await show(last); return { el: h('div', {}, head('المعمل', 'اكتب أي كود وشغّله هنا: برنامج، استعلام، أو صفحة ويب كاملة. وتقدر تمشي في البرنامج خطوة خطوة وتشوف الذاكرة.'), box), stop: () => B && B.stop && B.stop() };
 };
-
 /* ---- the assistant's office ---- */
 export const office = async ({ c }) => {
   const box = h('div', { class: 'in two' }), S0 = K.stand(c), A = S0 ? [S0] : [], body = h('div', { class: 'sheet pad' }, h('p', { class: 'wait' }, 'ثانية واحدة…'));

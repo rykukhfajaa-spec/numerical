@@ -1,6 +1,8 @@
 /* The university's clock and rule book: when each lecture, quiz and exam falls, what is open right now,
    what the marks come to, and which questions go on a paper. Nothing here touches the page. */
 
+import { spokenLang } from './langs.js';
+
 /* ---- days. A day is 'YYYY-MM-DD' in the student's own time, and it ends at 5 in the morning, not at midnight ---- */
 const two = n => String(n).padStart(2, '0'), DAWN = 5 * 36e5, DAY = 864e5, MIN = 6e4;
 export const iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
@@ -175,7 +177,7 @@ export const paper = (data, k, seed, misses = {}, avoid = []) => {
     return out.sort((a, b) => a.l - b.l);
   };
   const parts = [], add = (t, kinds, n, pick, note) => { const q = take(kinds, n); if (q.length) parts.push({ t, note: note || '', pick: pick && pick < q.length ? pick : 0, q }); };
-  const spoken = !['py', 'sql'].includes(data.meta.lang), S = mock ? 0.6 : 1, num = n => Math.max(1, Math.round(n * S));
+  const spoken = spokenLang(data.meta.lang), S = mock ? 0.6 : 1, num = n => Math.max(1, Math.round(n * S));
   add('اختيار من متعدد', ['mcq'], num(half ? 10 : 18)); if (spoken) add('اسمع واختار', ['listen'], num(half ? 5 : 8));
   add('صح ولا غلط، وصحّح الغلط', ['tf'], num(half ? 5 : 8));
   if (spoken) { add('أكمل', ['fill'], num(half ? 6 : 10)); add('رتّب ووصّل', ['order', 'match'], num(half ? 3 : 5)); add('ترجم واكتب', ['write'], num(half ? 4 : 7)); }

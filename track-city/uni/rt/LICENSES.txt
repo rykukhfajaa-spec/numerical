@@ -13,4 +13,8 @@ sql-wasm.js, sql-wasm.wasm
   sql.js 1.17.0 (SQLite compiled to WebAssembly). MIT License. SQLite itself is in the public domain.
   Source: https://github.com/sql-js/sql.js
 
-Written for this site: helper.js, pyworker.js, sqlworker.js
+acorn.mjs
+  Acorn 8.19.2 (a JavaScript parser). MIT License. Copyright (C) 2012-2022 by various contributors.
+  Source: https://github.com/acornjs/acorn
+
+Written for this site: helper.js, pyworker.js, sqlworker.js, js.js, jsworker.js, page.js, pics.js

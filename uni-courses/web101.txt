@@ -1,0 +1,4116 @@
+@course web101
+code: ويب 101
+name: تطوير الويب: HTML وCSS وJavaScript
+short: الويب
+lang: js
+need: مفيش. لو خلّصت سيستم البرمجة هتمشي أسرع في نص JavaScript.
+gain: تبني موقع كامل بيتفتح على أي شاشة، وتحرّكه بكود إنت كاتبه، وترفعه على النت.
+after: سيستم الباك إند، أو تتعمق في React.
+project: متجر صغير بسلة، شغّال على الموبايل ومرفوع على النت
+lab: web
+html: PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji
+css: PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe
+js: PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv
+git: PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF
+json: PLDoPjvoNmBAwH_PyuEFjk3OvXflJJrDRQ
+es6: PLDoPjvoNmBAy3siU1b04xY24ZlstofO9M
+gamal: PLknwEmKsW8OuTqUDaFRBiAViDZ5uI3VcE
+tarmeez: PLYyqC4bNbCIeLEjcSPO61bsGPKEvYceb0
+```api
+{
+  "/api/products": [
+    { "id": 1, "name": "شاي", "price": 15, "cat": "سخن" },
+    { "id": 2, "name": "قهوة", "price": 35, "cat": "سخن" },
+    { "id": 3, "name": "عصير مانجا", "price": 45, "cat": "ساقع" },
+    { "id": 4, "name": "كيك", "price": 30, "cat": "حلو" }
+  ],
+  "/api/products/1": { "id": 1, "name": "شاي", "price": 15, "cat": "سخن" },
+  "/api/users/7": { "id": 7, "name": "سارة", "city": "طنطا" },
+  "/api/broken": { "status": 500, "body": { "error": "server error" } },
+  "/api/offline": { "status": 0, "body": null },
+  "POST /api/orders": "$sent"
+}
+```
+
+@lec الموقع بيوصلك إزاي؟ وأول صفحة ليك
+goal: تعرف إيه اللي بيحصل لما تكتب عنوان موقع ; تفرّق بين HTML وCSS وJavaScript ; تكتب هيكل صفحة كامل
+vid: html 1 2 3 4 5 6 7 8
+key: المتصفح بيطلب، والسيرفر بيرد بملفات، والمتصفح بيرسمها.
+key: HTML للمحتوى، وCSS للشكل، وJavaScript للحركة.
+key: أول سطر `<!DOCTYPE html>`، وبعده `html` جواه `head` و`body`.
+key: اللي في `head` معلومات عن الصفحة، واللي في `body` هو اللي بيبان.
+key: اللي اتفتح آخر واحد يتقفل أول واحد.
+do: اكتب هيكل صفحة كامل من دماغك، من غير ما تبص على السلايد. وبعدها قارن.
+do: امسح وسم قفل في كل مرة، وشوف المتصفح بيخمّن إيه.
+lab: web html
+```html
+<!-- امسح ده، واكتب الهيكل من دماغك: DOCTYPE وhtml وhead وbody -->
+```
+```css
+```
+```js
+```
+
+@s seq | من العنوان للشاشة
+who: المتصفح | DNS | السيرفر
+msg: 1>2 | `cafe.com` رقمه كام؟
+msg: 2>1 | `203.0.113.7`
+msg: 1>3 | `GET /index.html` | هات الصفحة
+msg: 3>1 | `200 OK` | ومعاها ملف HTML
+msg: 1>3 | `GET /style.css` | كل ملف بطلب لوحده
+msg: 1>1 | يرسم الصفحة
+DNS زي دليل التليفونات: بيحوّل الاسم لرقم. ولو الملف مش موجود، السيرفر بيرد بـ`404`.
+
+@s boxes | 3 لغات، و3 أدوار
+box: HTML = المحتوى: عنوان، وصورة، وزرار
+box: CSS = الشكل: لون، وحجم، ومكان
+box: JavaScript = الحركة: لما تدوس يحصل إيه
+زي الشقة: الحيطان، وبعدها الدهان، وبعدهم الكهربا.
+
+@s code | التلاتة شغّالين مع بعض
+```html
+<h1>كافيه النيل</h1>
+<button id="tea">كوباية شاي</button>
+<p id="n">لسه ما طلبتش</p>
+```
+```+css
+h1 {
+  color: #0f6d5f;
+}
+
+button {
+  font-size: 20px;
+  padding: 10px 24px;
+}
+```
+```+js
+let n = 0;
+const out = document.querySelector("#n");
+
+document.querySelector("#tea").addEventListener("click", () => {
+  n++;
+  out.textContent = `طلبت ${n}`;
+});
+```
+page: 340
+n: 1 | HTML حط العنوان والزرار. افتح `style.css` تلاقي اللون
+n: 2 | دوس على الزرار في الصفحة. اللي عدّ هو `script.js`
+قبل آخر السيستم هتكتب الملفات التلاتة دول لوحدك.
+
+@s code | هيكل أي صفحة في الدنيا
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>كافيه النيل</title>
+</head>
+<body>
+  <h1>كافيه النيل</h1>
+  <p>قهوة وشاي على الكورنيش.</p>
+</body>
+</html>
+```
+page: 340
+n: 1 | دي صفحة HTML حديثة
+n: 2 | لغتها عربي، وبتبدأ من اليمين
+n: 4 | عشان الحروف العربي تتقري صح
+n: 5 | الاسم اللي بيظهر في التاب
+n: 7 | من هنا يبدأ اللي بيبان
+
+@s tree | الصفحة شجرة
+tree: html
+tree:   head
+tree:     meta
+tree:     title
+tree:   body
+tree:     h1
+tree:     p
+كل وسم جوه وسم. `body` أب، و`h1` و`p` ولاده، وهما الاتنين إخوات.
+
+@s code | وسم بيتفتح، ووسم بيتقفل
+```html
+<h1>المنيو</h1>
+<h2>المشروبات</h2>
+<p>الشاي <strong>أرخص</strong> حاجة عندنا.</p>
+<!-- ملاحظة ليا، مش هتبان -->
+```
+page: 340
+n: 1 | `h1` أهم عنوان، وواحد بس في الصفحة
+n: 2 | `h2` تحته، وبتنزل لحد `h6`
+n: 3 | `strong` اتفتحت جوه `p`، فتتقفل قبلها
+n: 4 | ملاحظة: في الكود بس
+
+@s err | نسيت تقفل
+```html
+<h1>المنيو
+<p>شاي: 15 جنيه</p>
+<p>قهوة: 35 جنيه</p>
+```
+```fix
+<h1>المنيو</h1>
+<p>شاي: 15 جنيه</p>
+<p>قهوة: 35 جنيه</p>
+```
+quiet
+page: 340
+المتصفح ما بيقولش خطأ. بيخمّن، فالأسعار دخلت جوه العنوان وكبرت معاه.
+
+@s ask | سؤال على الطاير
+عايز اسم «كافيه النيل» يظهر في تاب المتصفح. تكتبه فين؟
+* `title` جوه `head`
+- `h1` جوه `body`
+- `title` جوه `body`
+> `h1` عنوان جوه الصفحة نفسها. التاب بياخد اسمه من `title`.
+
+@q mcq
+طلبت صفحة والسيرفر رد بـ`404`. ده معناه إيه؟
+* الطلب وصل للسيرفر، بس الملف مش عنده
+- النت مقطوع عندك
+- DNS مش لاقي الموقع
+- الصفحة فيها وسم مش مقفول
+> `404` رد من السيرفر نفسه، يعني الطلب وصل. الملف هو اللي مش موجود.
+
+@q order
+رتّب اللي بيحصل بعد ما تكتب عنوان الموقع.
+```txt
+المتصفح يسأل DNS عن رقم السيرفر
+المتصفح يبعت طلب للسيرفر
+السيرفر يرد بملف HTML
+المتصفح يطلب ملف CSS المكتوب في الصفحة
+الصفحة تترسم بشكلها النهائي
+```
+> لازم يعرف الرقم قبل ما يطلب، ولازم يقرا HTML قبل ما يعرف إن فيه ملف CSS.
+
+@q match
+وصّل كل وسم بوظيفته.
+~ `title` = الاسم في تاب المتصفح
+~ `h1` = العنوان الكبير جوه الصفحة
+~ `p` = فقرة كلام
+~ `meta charset` = طريقة قراية الحروف
+> `title` و`meta` في `head`، و`h1` و`p` في `body`.
+
+@q tf
+اللي بتكتبه جوه `head` __بيظهر جوه الصفحة__.
+= غلط | مش بيظهر جوه الصفحة | مش بيظهر | معلومات عن الصفحة
+> `head` فيها معلومات للمتصفح، واللي بيبان هو اللي في `body`.
+
+@q fill
+كمّل عشان الصفحة تبقى عربي وتبدأ من اليمين.
+```html
+<html lang="___" dir="___">
+<body><p>أهلًا</p></body>
+</html>
+```
+= ar
+= rtl
+> `rtl` اختصار right to left، يعني من اليمين للشمال.
+
+@q bug
+الصفحة طالع فيها مسافة زيادة بعد أول فقرة. أنهي سطر السبب؟
+```html
+<h1>كافيه النيل</h1>
+<p>قهوة وشاي<p>
+<p>مفتوح لحد 12</p>
+```
+= 2
+fix: <p>قهوة وشاي</p>
+> بدل ما يقفل الفقرة فتح واحدة جديدة فاضية. وسم القفل فيه `/`.
+
+@q mcq
+أنهي كود رسم الصفحة دي؟
+```html
+<h2>شاي</h2>
+<p>15 جنيه</p>
+```
+look: 300
+* `<h2>شاي</h2><p>15 جنيه</p>`
+- `<p>شاي</p><h2>15 جنيه</h2>`
+- `<h2>شاي 15 جنيه</h2>`
+- `<p>شاي</p><p>15 جنيه</p>`
+> الاسم كبير وتخين يبقى عنوان، والسعر عادي يبقى فقرة.
+
+@q mcq
+الزرار شكله حلو وفي مكانه، بس لما تدوس عليه مفيش حاجة بتحصل. تبص في أنهي ملف؟
+* `script.js`
+- `style.css`
+- `index.html`
+- `tea.jpg`
+> الشكل من CSS والحركة من JavaScript. الزرار باين، يبقى HTML سليم.
+
+@q mcq x
+الصفحة بتفتح، بس العربي طالع رموز غريبة. إيه اللي ناقص؟
+* `<meta charset="utf-8">`
+- `<!DOCTYPE html>`
+- `dir="rtl"`
+- `<title>`
+> `charset` بيقول للمتصفح يقرا الحروف إزاي. `dir` بيغيّر الاتجاه بس.
+
+@q tf x
+لو وسم اتفتح جوه وسم تاني، الجوّاني يتقفل __الأول__.
+= صح
+> زي العلب: ما ينفعش تقفل الكبيرة قبل اللي جواها.
+
+@q multi x
+أنهي حاجات مكانها `head`؟
+* `<title>المنيو</title>`
+* `<meta charset="utf-8">`
+* `<link rel="stylesheet" href="style.css">`
+- `<h1>المنيو</h1>`
+- `<p>شاي</p>`
+> التلاتة الأوائل معلومات للمتصفح. العنوان والفقرة محتوى بيبان، فمكانهم `body`.
+
+@q essay x
+واحد بيسألك: «لما بكتب عنوان موقع وأدوس Enter، بيحصل إيه؟». اشرح له الرحلة كلها.
+model: المتصفح أول حاجة بيسأل DNS عن رقم السيرفر، لأن الاسم للناس والرقم للأجهزة. بعد كده بيبعت طلب للسيرفر زي GET /index.html. السيرفر بيرد برقم حالة، 200 يعني تمام و404 يعني الملف مش موجود، ومعاه ملف HTML. المتصفح بيقرا HTML، وكل ما يلاقي ملف CSS أو JavaScript أو صورة بيطلبه بطلب لوحده. وفي الآخر بيرسم الصفحة.
+r: DNS بيحوّل الاسم لرقم | 1
+r: المتصفح بيبعت طلب والسيرفر بيرد | 1.5
+r: يذكر رقم حالة زي 200 أو 404 ومعناه | 1
+r: باقي الملفات بتتطلب واحد واحد بعد HTML | 1
+r: الترتيب صح لحد الرسم | 0.5
+
+@q code html x
+اكتب صفحة كاملة لمكتبة اسمها «مكتبة النور»: الاسم في التاب، ونفس الاسم عنوان كبير، وتحته فقرة تعريف.
+```start
+<!-- اكتب الصفحة كلها هنا -->
+```
+```sol
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>مكتبة النور</title>
+</head>
+<body>
+  <h1>مكتبة النور</h1>
+  <p>كتب جديدة ومستعملة.</p>
+</body>
+</html>
+```
+page: 340
+p: الهيكل كامل، ومكتوب إنها عربي ومن اليمين :: whole() && document.documentElement.lang + document.documentElement.dir => "arrtl"
+p: الاسم في التاب :: document.title => "مكتبة النور"
+p: عنوان كبير واحد، وفيه الاسم :: texts("h1") => ["مكتبة النور"]
+p: فقرة فيها كلام :: texts("p").some(x => x.length > 5) => true
+p: مكتوب طريقة قراية الحروف :: count("meta[charset]") => 1
+hint: ابدأ بـ`<!DOCTYPE html>`، وبعده `html` جواها `head` و`body`.
+
+@lec الكلام واللينكات والصور والقوايم
+goal: تكتب محتوى مترتب ; تحط لينك وصورة صح ; تعرف المسار يتكتب إزاي
+vid: html 9 10 11 12 13 14 16
+key: الخاصية بتتكتب في وسم الفتح: `الاسم="القيمة"`.
+key: `<a href="…">` لينك، و`<img src="…" alt="…">` صورة، والصورة مالهاش وسم قفل.
+key: `alt` هو اللي بيتقري لو الصورة ما فتحتش، أو لو الزائر بيستخدم قارئ شاشة.
+key: `ul` قايمة بنقط، و`ol` قايمة بأرقام، وكل عنصر جوه `li`.
+key: `img/tea.jpg` جوه فولدر، و`../` ترجع فولدر لورا.
+do: اعمل صفحة عن أكلة بتحبها: صورة، ومقادير بنقط، وخطوات بأرقام.
+do: زوّد لينك في أول الصفحة ينزّلك للخطوات على طول.
+lab: web html
+
+@s code | الخاصية: معلومة زيادة للوسم
+```html
+<a href="https://ar.wikipedia.org">ويكيبيديا</a>
+<a href="#menu">انزل للمنيو</a>
+<a href="tel:19000">اتصل بينا</a>
+<h2 id="menu">المنيو</h2>
+```
+page: 340
+n: 1 | `href` فيها العنوان، والكلام اللي بين الوسمين هو اللي بيتداس عليه
+n: 2 | `#` بتودّيك لمكان في نفس الصفحة
+n: 3 | على الموبايل بيفتح الاتصال
+n: 4 | وده المكان اللي `#menu` بتدوّر عليه
+
+@s code | الصورة وبديلها
+```html
+<img src="img/tea.jpg" alt="كوباية شاي" width="150">
+<img src="img/teaa.jpg" alt="كوباية قهوة" width="150">
+```
+page: 340
+n: 1 | `src` مكانها، و`alt` وصفها، و`width` عرضها
+n: 2 | الاسم مكتوب غلط، فظهر الوصف بدلها
+الوصف كمان هو اللي بيتقري للي ما بيشوفش الشاشة. اكتبه كأنك بتحكيها لحد في التليفون.
+
+@s tree | فين الملف؟
+tree: site
+tree:   index.html
+tree:   img
+tree:     tea.jpg
+tree:   menu
+tree:     drinks.html
+من `index.html` تكتب `img/tea.jpg`. ومن `drinks.html` تكتب `../img/tea.jpg`، لأن `..` معناها «ارجع فولدر».
+
+@s code | قايمتين، وكل واحدة ليها معنى
+```html
+<h2>المقادير</h2>
+<ul>
+  <li>شاي</li>
+  <li>نعناع</li>
+</ul>
+<h2>الطريقة</h2>
+<ol>
+  <li>اغلي المية</li>
+  <li>حط الشاي</li>
+</ol>
+```
+page: 340
+n: 2 | `ul` بنقط: لو بدّلت الترتيب مفيش مشكلة
+n: 7 | `ol` بأرقام: الترتيب مهم
+n: 3 | كل عنصر جوه `li`
+
+@s vs | مهمة ولا تخينة؟
+a: `strong` و`em` | ليهم معنى: دي كلمة مهمة، ودي قلتها بنبرة | قارئ الشاشة ومحركات البحث بيفهموهم
+b: `span` | مالهاش معنى ولا شكل | بتلف كلمة عشان تلوّنها بـCSS بعدين
+اختار الوسم بالمعنى. الشكل شغلانة CSS.
+
+@s err | الصورة شغّالة عندك بس
+```html
+<h2>شاي بالنعناع</h2>
+<img src="C:/site/img/tea.jpg" alt="كوباية شاي" width="160">
+```
+```fix
+<h2>شاي بالنعناع</h2>
+<img src="img/tea.jpg" alt="كوباية شاي" width="160">
+```
+quiet
+page: 340
+ده مكان الصورة على جهازك إنت. أول ما الموقع يترفع، الصورة هتختفي عند كل الناس.
+
+@s ask | سؤال على الطاير
+إنت في `menu/drinks.html` وعايز لينك يرجّعك لـ`index.html` اللي بره. تكتب إيه في `href`؟
+* `../index.html`
+- `index.html`
+- `menu/index.html`
+> الملف بره فولدر `menu`، فلازم ترجع خطوة الأول بـ`../`.
+
+@s code | كارت مشروب كامل
+```html
+<h2>شاي بالنعناع</h2>
+<img src="img/tea.jpg" alt="كوباية شاي" width="180">
+<p>كوباية <strong>كبيرة</strong> وسخنة.</p>
+<ul>
+  <li>سخن</li>
+  <li>من غير سكر</li>
+</ul>
+<a href="menu.html">باقي المنيو</a>
+```
+page: 340
+عنوان، وصورة، وفقرة، وقايمة، ولينك. خمس حاجات بيتعمل بيهم أغلب الويب.
+
+@q mcq
+أنهي سطر بيحط صورة صح؟
+* `<img src="cat.jpg" alt="قطة نايمة">`
+- `<img href="cat.jpg" alt="قطة نايمة">`
+- `<img>cat.jpg</img>`
+- `<image src="cat.jpg">قطة نايمة</image>`
+> `src` للصورة و`href` للينك، والصورة مالهاش وسم قفل ولا كلام جواها.
+
+@q fill
+كمّل عشان يبقى لينك لصفحة `about.html`.
+```html
+<a ___="about.html">عننا</a>
+```
+= href
+> `href` هي اللي فيها العنوان اللي اللينك بيروحه.
+
+@q mcq
+الفولدر فيه `index.html` وفولدر `img` جواه `logo.png`. تكتب إيه في `src` جوه `index.html`؟
+* `img/logo.png`
+- `logo.png`
+- `../img/logo.png`
+- `index/img/logo.png`
+> المسار بيبدأ من مكان الملف اللي بتكتب فيه، والفولدر جنبه على طول.
+
+@q tf
+لو الصورة ما فتحتش، المتصفح بيعرض اللي مكتوب في __`src`__.
+= غلط | alt | `alt`
+> `src` مكان الصورة، والوصف اللي بيظهر بدلها هو `alt`.
+
+@q bug
+القايمة طالعة ناقصها رقم. أنهي سطر السبب؟
+```html
+<ol>
+  <li>اغلي المية</li>
+  <il>حط الشاي</il>
+  <li>استنى 3 دقايق</li>
+</ol>
+```
+= 3
+fix: <li>حط الشاي</li>
+> `il` مش وسم. المتصفح عرض الكلام، بس ما حسبوش عنصر في القايمة.
+
+@q order
+رتّب السطور عشان تطلع قايمة فيها شاي وبعده قهوة.
+```html
+<ul>
+  <li>شاي</li>
+  <li>قهوة</li>
+</ul>
+```
+> القايمة بتتفتح، وجواها العناصر، وبعدين تتقفل.
+
+@q mcq
+أنهي وسم بيلف عناصر القايمة دي؟
+```html
+<ol>
+  <li>افتح الموقع</li>
+  <li>اختار المنتج</li>
+  <li>ادفع</li>
+</ol>
+```
+look: 300
+* `ol`
+- `ul`
+- `li`
+- `p`
+> فيها أرقام، يعني الترتيب مهم، يعني `ol`.
+
+@q match
+وصّل الوسم بالمكان اللي تستخدمه فيه.
+~ `ul` = مقادير الأكلة
+~ `ol` = خطوات الطبخ
+~ `a` = توديك صفحة تانية
+~ `strong` = تحذير لازم يتقري
+> المعنى هو اللي بيختار الوسم.
+
+@q mcq x
+أنهي `alt` أحسن لصورة كشري في صفحة المنيو؟
+* `alt="طبق كشري عليه بصل محمّر"`
+- `alt="صورة"`
+- `alt="IMG_2043.jpg"`
+- `alt="كشري كشري أكل مطعم كشري رخيص"`
+> الوصف بيحكي اللي في الصورة لحد مش شايفها. اسم الملف وتكرار الكلمات مش وصف.
+
+@q fill x
+إنت في `blog/post1.html`، والصورة في `img/nile.jpg` اللي جنب فولدر `blog`. كمّل المسار.
+```html
+<img src="___img/nile.jpg" alt="النيل وقت الغروب">
+```
+= ../
+> ترجع فولدر واحد لورا، وبعدها تدخل `img`.
+
+@q tf x
+لينك `<a href="#price">` بيودّي لعنصر مكتوب فيه __`class="price"`__.
+= غلط | id | id="price" | `id="price"`
+> `#` في العنوان بتدوّر على `id` مش `class`.
+
+@q mcq x
+إيه الناتج لو كتبت كده؟
+```html
+<p>أول سطر
+تاني سطر</p>
+```
+* السطرين يطلعوا جنب بعض في سطر واحد
+- سطر تحت سطر
+- يطلع خطأ في الصفحة
+- يظهر أول سطر بس
+> أي مسافات أو سطور جديدة في الكود المتصفح بيعتبرها مسافة واحدة. عشان تنزل سطر استخدم `<br>` أو فقرة تانية.
+
+@q code html x
+اكتب جزء من صفحة سفر: عنوان `h2` «أسوان»، وصورة `img/nile.jpg` ليها وصف، وقايمة بنقط فيها 3 أماكن، ولينك «احجز» بيودّي `book.html`.
+```start
+<h2>أسوان</h2>
+```
+```sol
+<h2>أسوان</h2>
+<img src="img/nile.jpg" alt="مركب في النيل وقت الغروب" width="300">
+<ul>
+  <li>معبد فيلة</li>
+  <li>جزيرة النباتات</li>
+  <li>السد العالي</li>
+</ul>
+<a href="book.html">احجز</a>
+```
+page: 340
+p: العنوان `h2` مكتوب فيه أسوان :: texts("h2") => ["أسوان"]
+p: الصورة ظهرت من `img/nile.jpg` :: attr("img", "src") + " " + ($("img").naturalWidth > 0) => "img/nile.jpg true"
+p: الصورة ليها وصف مفهوم :: attr("img", "alt").trim().length > 3 => true
+p: قايمة بنقط فيها 3 أماكن :: count("ul > li") => 3
+p: لينك «احجز» بيودّي `book.html` :: attr("a", "href") + " " + text("a") => "book.html احجز"
+
+@hw 2 | صفحتك على الويب
+أول صفحة تنفع تتفرّج عليها. اكتب كل حاجة بإيدك، وشغّل بعد كل تعديل.
+
+@q code html
+صفحة تعريف كاملة لشخص خيالي: الاسم في التاب وفي `h1`، وصورة `img/avatar.png` بوصف، وفقرة تعريف، وقايمة بنقط فيها 3 هوايات على الأقل.
+```start
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+<body>
+
+</body>
+</html>
+```
+```sol
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>نور علي</title>
+</head>
+<body>
+  <h1>نور علي</h1>
+  <img src="img/avatar.png" alt="صورة نور علي" width="160">
+  <p>بدرس تطوير الويب وبحب التصوير.</p>
+  <ul>
+    <li>تصوير الشارع</li>
+    <li>السباحة</li>
+    <li>الطبخ</li>
+  </ul>
+</body>
+</html>
+```
+page: 340
+p: الاسم في التاب هو نفسه اللي في `h1` :: document.title.trim() !== "" && document.title.trim() === text("h1") => true
+p: عنوان كبير واحد بس :: count("h1") => 1
+p: الصورة ظهرت، وليها وصف :: $("img").naturalWidth > 0 && attr("img", "alt").trim().length > 3 => true
+p: فقرة تعريف فيها كلام :: texts("p").some(x => x.length > 10) => true
+p: 3 هوايات على الأقل في قايمة بنقط :: count("ul > li") >= 3 => true
+hint: ابدأ بالعنوان، وشغّل. وبعدين زوّد حاجة حاجة.
+
+@q code html
+وصفة شاي بالنعناع: `h2` للمقادير وتحته قايمة بنقط، و`h2` للطريقة ومكتوب عليه `id="steps"` وتحته قايمة بأرقام فيها 3 خطوات، وفوق الاتنين لينك بينزّلك للطريقة.
+```start
+<h1>شاي بالنعناع</h1>
+```
+```sol
+<h1>شاي بالنعناع</h1>
+<a href="#steps">انزل للطريقة</a>
+<h2>المقادير</h2>
+<ul>
+  <li>شاي</li>
+  <li>نعناع</li>
+  <li>مية</li>
+</ul>
+<h2 id="steps">الطريقة</h2>
+<ol>
+  <li>اغلي المية</li>
+  <li>حط الشاي</li>
+  <li>زوّد النعناع واستنى 3 دقايق</li>
+</ol>
+```
+page: 340
+p: لينك بيروح لـ`#steps` :: attr("a", "href") => "#steps"
+p: عنوان الطريقة عليه `id="steps"` :: $("h2#steps") !== null => true
+p: عنوانين `h2` :: count("h2") => 2
+p: المقادير في `ul`، والطريقة 3 خطوات في `ol` :: count("ul > li") > 0 && count("ol > li") => 3
+p: اللينك قبل المقادير :: box("a").y < box("ul").y => true
+
+@q code html
+صلّح الصفحة دي من غير ما تمسح محتوى: فيها 4 غلطات.
+```start
+<h1>كافيه النيل<h1>
+<img href="img/coffee.jpg" alt="فنجان قهوة" width="200">
+<ul>
+  شاي
+  <li>قهوة</li>
+</ul>
+<a src="menu.html">المنيو</a>
+```
+```sol
+<h1>كافيه النيل</h1>
+<img src="img/coffee.jpg" alt="فنجان قهوة" width="200">
+<ul>
+  <li>شاي</li>
+  <li>قهوة</li>
+</ul>
+<a href="menu.html">المنيو</a>
+```
+page: 340
+p: عنوان واحد مقفول صح :: texts("h1") => ["كافيه النيل"]
+p: الصورة ظهرت :: $("img").naturalWidth > 0 => true
+p: القايمة فيها عنصرين :: texts("ul > li") => ["شاي", "قهوة"]
+p: اللينك بيودّي `menu.html` :: attr("a", "href") => "menu.html"
+
+@q essay
+صفحة منيو كل الأصناف فيها صور عليها الاسم والسعر، ومن غير أي كلام مكتوب ولا `alt`. قول 3 مشاكل في كده، وتصلّحها إزاي.
+model: أولًا اللي بيستخدم قارئ شاشة مش هيعرف أي صنف ولا سعر، لأن الكلام جوه الصورة. ثانيًا لو النت بطيء أو الصورة ما فتحتش، المنيو بيختفي كله. ثالثًا محرك البحث مش هيقرا الأصناف، والزائر مش هيعرف يعمل بحث في الصفحة أو ينسخ. الحل إن كل صنف يبقى عنوان، والسعر في فقرة، والقايمة في ul، والصورة تبقى للشكل ومعاها alt بيوصفها.
+r: قارئ الشاشة مش هيقرا الكلام اللي جوه الصور | 1.5
+r: لو الصور ما فتحتش المحتوى بيضيع | 1
+r: البحث والنسخ أو التعديل بيبقوا صعبين | 1
+r: الحل: كلام حقيقي في عناوين وفقرات وقوايم، ومعاه alt | 1.5
+
+@lec الجداول والفورمات والوسوم اللي ليها معنى
+goal: تعرض بيانات في جدول ; تعمل فورم بيتبعت صح ; تقسّم الصفحة بوسوم مفهومة
+vid: html 15 17 19 21 24 25 26 29 30 35
+key: الجدول صفوف `tr`، والصف جواه خلايا: `th` عنوان و`td` بيان.
+key: كل خانة في الفورم ليها `label` مربوطة بيها، و`name` عشان تتبعت.
+key: `type` بيختار الكيبورد والتحقق: `email` و`number` و`date` و`tel`.
+key: `header` و`nav` و`main` و`footer` بيقولوا كل جزء وظيفته إيه.
+key: `div` صندوق من غير معنى. آخر اختيار، مش أول واحد.
+do: اعمل فورم حجز ترابيزة: اسم، وعدد أفراد، وتاريخ، وملاحظات.
+do: قسّم صفحة الأكلة بتاعتك بـ`header` و`main` و`footer`.
+lab: web html
+
+@s code | الجدول صف صف
+```html
+<table>
+  <tr>
+    <th>الصنف</th>
+    <th>السعر</th>
+  </tr>
+  <tr>
+    <td>شاي</td>
+    <td>15</td>
+  </tr>
+  <tr>
+    <td>قهوة</td>
+    <td>35</td>
+  </tr>
+</table>
+```
+```+css
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #888;
+  padding: 6px 18px;
+}
+```
+page: 340
+n: 2 | `tr` صف كامل
+n: 3 | `th` خلية عنوان: تخينة وفي النص
+n: 7 | `td` خلية بيانات
+الجدول للبيانات. ما تستخدموش عشان تظبط مكان الحاجات في الصفحة.
+
+@s code | الفورم: خانات وزرار
+```html
+<form>
+  <label for="name">الاسم</label>
+  <input id="name" name="name" required>
+
+  <label for="age">السن</label>
+  <input id="age" name="age" type="number">
+
+  <button>ابعت</button>
+</form>
+```
+```+css
+label {
+  display: block;
+  margin-top: 8px;
+}
+```
+page: 340
+n: 2 | `for` بتقول الاسم ده بتاع أنهي خانة
+n: 3 | `name` هو الاسم اللي البيان بيتبعت بيه
+n: 6 | `number` بيقبل أرقام، وعلى الموبايل بيفتح كيبورد أرقام
+n: 8 | الزرار جوه الفورم بيبعته
+جرّب تبعته فاضي: `required` هتمنعك. واملاه وابعته، وشوف اللي بيطلع تحت.
+
+@s code | كل بيان وليه خانة
+```html
+<input type="email" placeholder="إيميلك">
+<input type="date">
+<label><input type="checkbox"> من غير سكر</label>
+<label><input type="radio" name="size"> صغير</label>
+<label><input type="radio" name="size"> كبير</label>
+<select>
+  <option>سخن</option>
+  <option>ساقع</option>
+</select>
+<textarea placeholder="ملاحظات"></textarea>
+```
+```+css
+input, select, textarea {
+  font: inherit;
+  margin: 6px;
+}
+```
+page: 340
+n: 3 | `checkbox`: اختار أي عدد
+n: 4 | `radio`: واحد بس، لأن الاتنين ليهم نفس الـ`name`
+n: 6 | `select`: قايمة بتنزل
+n: 10 | `textarea`: كلام طويل
+
+@s seq | لما تدوس «ابعت»
+who: المتصفح | السيرفر
+msg: 1>1 | بيتأكد من `required` والإيميل
+msg: 1>2 | `GET /search?q=شاي` | البيانات في العنوان: للبحث
+msg: 1>2 | `POST /login` | البيانات جوه الطلب: لتسجيل الدخول والحجز
+msg: 2>1 | صفحة جديدة أو رد
+اللي بيتبعت هو `name` والقيمة: `q=شاي`. الخانة اللي من غير `name` مش بتوصل.
+
+@s err | الاسم ما وصلش
+```html
+<form>
+  <input id="user" value="منى">
+  <input id="city" name="city" value="طنطا">
+  <button>ابعت</button>
+</form>
+```
+```fix
+<form>
+  <input id="user" name="user" value="منى">
+  <input id="city" name="city" value="طنطا">
+  <button>ابعت</button>
+</form>
+```
+quiet
+page: 340
+ابعت الاتنين وقارن. `id` للصفحة نفسها، و`name` للسيرفر. من غيره البيان مش بيتبعت.
+
+@s code | الصفحة ليها أجزاء، وكل جزء ليه اسم
+```html
+<header>كافيه النيل</header>
+<nav>الرئيسية · المنيو · اتصل</nav>
+<main>
+  <section>
+    <h2>المشروبات</h2>
+    <article>شاي: 15</article>
+    <article>قهوة: 35</article>
+  </section>
+</main>
+<footer>مفتوح لحد 12</footer>
+```
+```+css
+header, nav, main, footer, section, article {
+  border: 2px solid #0f6d5f;
+  border-radius: 6px;
+  padding: 4px 10px;
+  margin: 5px;
+}
+
+h2 {
+  margin: 0;
+}
+```
+page: 340
+n: 2 | لينكات التنقّل
+n: 3 | المحتوى الأساسي، ومرة واحدة في الصفحة
+n: 6 | `article` حاجة كاملة لوحدها: منتج أو خبر
+
+@s vs | ليه مش `div` وخلاص؟
+a: `<div>` كل حاجة | الشكل نفس الشكل | قارئ الشاشة بيقرا الصفحة كلها من الأول | واللي هيكمّل بعدك مش فاهم
+b: وسوم ليها معنى | قارئ الشاشة بينط على `main` على طول | محرك البحث فاهم إيه المهم | والكود بيشرح نفسه
+
+@s ask | سؤال على الطاير
+خانة «السن» مكتوب جنبها الكلمة في `<p>`، ولما تدوس على الكلمة مفيش حاجة بتحصل. الصح إيه؟
+* `label` مربوطة بالخانة بـ`for`
+- `h3` بدل `p`
+- `placeholder` بس، من غير كلمة
+> `label` بتكبّر المكان اللي بتدوس عليه، وقارئ الشاشة بيقراها مع الخانة. و`placeholder` بيختفي أول ما تكتب.
+
+@q mcq
+جدول فيه 3 صفوف وكل صف فيه عمودين. فيه كام `tr`؟
+* 3
+- 2
+- 6
+- 5
+> `tr` هو الصف. الخلايا هي اللي عددها 6.
+
+@q fill
+كمّل عشان الكلمة تبقى مربوطة بالخانة.
+```html
+<label ___="phone">الموبايل</label>
+<input id="phone" name="phone" type="tel">
+```
+= for
+> `for` بتاخد نفس اللي مكتوب في `id` الخانة.
+
+@q bug
+الفورم بيتبعت، بس الإيميل مش بيوصل. أنهي سطر؟
+```html
+<form>
+  <input name="user" value="علي">
+  <input id="email" value="a@b.com">
+  <button>ابعت</button>
+</form>
+```
+do: submit("form")
+= 3
+fix: <input id="email" name="email" value="a@b.com">
+> اللي بيتبعت هو الخانات اللي ليها `name` بس.
+
+@q mcq
+عايز الزائر يختار حجم واحد بس من 3. تستخدم إيه؟
+* 3 خانات `radio` ليهم نفس الـ`name`
+- 3 خانات `checkbox` ليهم نفس الـ`name`
+- 3 خانات `radio` كل واحدة ليها `name` مختلف
+- `textarea`
+> نفس الـ`name` هو اللي بيخلّيهم مجموعة، فاختيار واحد يلغي التاني.
+
+@q tf
+كلمة السر تتبعت بـ__GET__ عشان تبقى أأمن.
+= غلط | POST
+> `GET` بيحط البيانات في العنوان، فتتسجّل في تاريخ المتصفح. `POST` بيحطها جوه الطلب.
+
+@q match
+وصّل الوسم بالجزء بتاعه.
+~ `header` = اللوجو واسم الموقع
+~ `nav` = لينكات الصفحات
+~ `main` = المحتوى الأساسي
+~ `footer` = حقوق النشر والعنوان
+> الأسماء دي بتشرح الصفحة لقارئ الشاشة ولمحرك البحث.
+
+@q order
+رتّب عشان يطلع جدول فيه صف عناوين وبعده صف بيانات.
+```html
+<table>
+  <tr><th>الصنف</th><th>السعر</th></tr>
+  <tr><td>شاي</td><td>15</td></tr>
+</table>
+```
+> العناوين الأول، والصفوف كلها جوه `table`.
+
+@q mcq
+أنهي `type` بيتأكد إن المكتوب فيه `@`؟
+* `email`
+- `text`
+- `tel`
+- `url`
+> `email` بيرفض العنوان الناقص قبل ما الفورم يتبعت.
+
+@q mcq x
+الصفحة طلع فيها كده بعد ما اتبعت الفورم: `/search?q=laptop&max=5000`. إيه أسماء الخانات؟
+* `q` و`max`
+- `laptop` و`5000`
+- `search` و`q`
+- `q=laptop` و`max=5000`
+> اللي قبل `=` هو الـ`name`، واللي بعدها القيمة.
+
+@q tf x
+`main` بتتكتب __مرة واحدة__ في الصفحة.
+= صح
+> هي المحتوى الأساسي، وفيه أساسي واحد بس.
+
+@q multi x
+أنهي حاجات بتساعد اللي بيستخدم قارئ شاشة؟
+* `label` مربوطة بكل خانة
+* `alt` للصور
+* `main` و`nav` بدل `div`
+- `placeholder` بدل `label`
+- كل العناوين `h1` عشان تبقى كبيرة
+> `placeholder` بيختفي مع أول حرف، وتكرار `h1` بيضيّع ترتيب الصفحة.
+
+@q essay x
+معاك فورم تسجيل فيه 4 خانات، كل واحدة ليها `placeholder` بس ومن غير `label`. إيه المشاكل؟ واكتب خانة الإيميل بالشكل الصح.
+model: الـplaceholder بيختفي أول ما الواحد يكتب، فلو نسي الخانة دي بتاعت إيه لازم يمسح. وقارئ الشاشة ممكن ما يقراهوش. وكمان مفيش كلمة تدوس عليها تفتح الخانة. الصح: <label for="email">الإيميل</label> وبعدها <input id="email" name="email" type="email" required>. ولسه ينفع أسيب placeholder كمثال زي name@site.com.
+r: الـplaceholder بيختفي مع الكتابة | 1
+r: قارئ الشاشة محتاج label | 1
+r: كتب label وفيها for | 1
+r: الخانة فيها id بنفس الاسم وname | 1
+r: type="email" | 1
+
+@q code html x
+فورم حجز: خانة اسم `name`، وخانة عدد `people` بتقبل أرقام بس وإجبارية، وقايمة `time` فيها اختيارين على الأقل، وزرار. وكل خانة ليها `label`.
+```start
+<form>
+
+</form>
+```
+```sol
+<form>
+  <label for="name">الاسم</label>
+  <input id="name" name="name">
+  <label for="people">عدد الأفراد</label>
+  <input id="people" name="people" type="number" required>
+  <label for="time">الميعاد</label>
+  <select id="time" name="time">
+    <option>7 مساءً</option>
+    <option>9 مساءً</option>
+  </select>
+  <button>احجز</button>
+</form>
+```
+page: 340
+p: الخانات اسمها `name` و`people` و`time` :: ["name", "people", "time"].every(n => $("form").elements[n]) => true
+p: العدد أرقام بس وإجباري :: $("[name=people]").type + " " + $("[name=people]").required => "number true"
+p: الميعاد قايمة فيها اختيارين أو أكتر :: count("select[name=time] option") >= 2 => true
+p: كل خانة ليها `label` مربوطة بيها :: $$("input, select").every(e => e.labels.length > 0) => true
+p: فيه زرار بيبعت :: $("form button, form input[type=submit]") !== null => true
+
+@lec CSS: الألوان والخط والصندوق
+goal: تختار عنصر وتغيّر شكله ; تعرف أنهي قاعدة بتكسب ; تتحكم في مسافات الصندوق
+vid: css 1 2 5 7 8 9 23 24 41
+key: القاعدة: محدّد، وجواه سطور `الخاصية: القيمة;`.
+key: `p` للوسم، و`.price` للـ`class`، و`#cart` للـ`id`.
+key: الأقوى `id`، وبعده `class`، وبعده الوسم. ولو اتساووا، آخر واحد مكتوب بيكسب.
+key: `padding` جوه الإطار، و`margin` بره الإطار.
+key: `box-sizing: border-box` بيخلّي العرض اللي كتبته يشمل الـ`padding` والإطار.
+do: لوّن صفحة الأكلة بتاعتك بـ3 ألوان بس، وخط واحد.
+do: اعمل كارت فيه `padding` و`margin` وإطار، وغيّر رقم واحد كل مرة وشوف مين اتحرك.
+lab: web css
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>المنيو</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>كافيه النيل</h1>
+  <article class="card">
+    <h2>شاي بالنعناع</h2>
+    <p>أشهر مشروب عندنا.</p>
+    <p class="price">15 جنيه</p>
+  </article>
+</body>
+</html>
+```
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, sans-serif;
+}
+
+.card {
+  padding: 20px;
+}
+```
+```js
+```
+
+@s code | القاعدة: مين؟ وإيه؟ وبكام؟
+```css
+h1 {
+  color: #0f6d5f;
+}
+
+.price {
+  color: white;
+  background: #b3261e;
+}
+```
+```+html
+<h1>كافيه النيل</h1>
+<p>شاي بالنعناع</p>
+<p class="price">15 جنيه</p>
+```
+page: 340
+n: 1 | المحدّد: مين اللي هيتغيّر
+n: 2 | الخاصية، وبعدها قيمتها، وفي الآخر `;`
+n: 5 | النقطة معناها: كل اللي عليه `class="price"`
+
+@s boxes | 3 طرق تختار بيهم
+box: p = كل الفقرات اللي في الصفحة
+box: .price = أي عنصر عليه `class="price"`
+box: #cart = العنصر الوحيد اللي عليه `id="cart"`
+وينفع تجمعهم: `.card p` معناها الفقرات اللي جوه `card` بس.
+
+@s code | لو اتنين اتخانقوا، مين يكسب؟
+```css
+.price {
+  color: #b3261e;
+}
+
+p {
+  color: gray;
+  font-size: 22px;
+}
+```
+```+html
+<p>شاي بالنعناع</p>
+<p class="price">15 جنيه</p>
+```
+page: 340
+n: 1 | الـ`class` أقوى من الوسم، فالسعر فضل أحمر
+n: 6 | الرمادي كسب بس في الفقرة اللي مالهاش `class`
+n: 7 | مفيش خناقة على الحجم، فوصل للاتنين
+`id` أقوى من `class`، و`class` أقوى من الوسم. ولو اتساووا، اللي مكتوب آخر واحد بيكسب.
+
+@s ask | سؤال على الطاير
+الكلام هيطلع لونه إيه؟
+```css
+.a {
+  color: red;
+}
+
+.b {
+  color: green;
+}
+```
+```+html
+<p class="b a">أهلًا</p>
+```
+* أخضر، لأن `.b` مكتوبة آخر واحدة في ملف CSS
+- أحمر، لأن `a` مكتوبة آخر واحدة في الـ`class`
+- أسود، لأن الاتنين لغوا بعض
+> الاتنين `class`، يعني نفس القوة. الترتيب اللي بيتحسب هو ترتيبهم في ملف CSS.
+
+@s knobs | الصندوق: غيّر وشوف
+```css
+.card {
+  padding: 20px;
+  border: 4px solid #0f6d5f;
+  margin: 10px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="card">شاي بالنعناع</div>
+<div class="card">قهوة</div>
+```
+page: 340
+knob: padding | 20px | 0 | 48px
+knob: border | 4px solid #0f6d5f | none | 14px solid #0f6d5f
+knob: margin | 10px | 0 | 36px
+`padding` بيبعد الكلام عن الإطار، و`margin` بيبعد الصندوق عن جيرانه.
+
+@s err | كتبت 300 وطلع 360
+```css
+.card {
+  box-sizing: content-box;
+  width: 300px;
+  padding: 30px;
+  background: #fde9b8;
+}
+```
+```fix
+.card {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 30px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="card">الشاشة عرضها 330، وأنا طالع منها.</div>
+```
+quiet
+page: 330
+المتصفح لوحده ماشي بـ`content-box`: العرض للكلام بس، والـ`padding` زيادة عليه. عشان كده `border-box` بتتكتب لكل العناصر في أول أي ملف.
+
+@s code | الخط: 4 سطور بيفرقوا
+```css
+body {
+  font-family: Cairo, Tahoma, sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+h1 {
+  font-size: 2rem;
+}
+```
+```+html
+<h1>كافيه النيل</h1>
+<p>قهوة وشاي على الكورنيش، ومفتوحين لحد 12 بالليل كل يوم.</p>
+```
+page: 340
+n: 2 | لو أول خط مش عند الزائر، ياخد اللي بعده
+n: 4 | المسافة بين السطور. العربي بيرتاح من 1.6 لـ2
+n: 8 | `1rem` هو الحجم الأساسي للمتصفح: 16 بكسل
+
+@s err | الكلام موجود بس مش مقروء
+```css
+.sale {
+  padding: 16px;
+  background: #ffd24a;
+  color: white;
+}
+```
+```fix
+.sale {
+  padding: 16px;
+  background: #ffd24a;
+  color: #2b2140;
+}
+```
+```+html
+<p class="sale">خصم 20% لحد يوم الخميس</p>
+```
+quiet
+page: 340
+التباين بين الكلام والخلفية لازم يوصل 4.5. الأبيض على الأصفر ده 1.4 بس.
+
+@q mcq
+`.card` في ملف CSS بتمسك مين؟
+* أي عنصر عليه `class="card"`
+- العنصر اللي عليه `id="card"`
+- أي وسم اسمه `card`
+- أول عنصر في الصفحة بس
+> النقطة للـ`class`، و`#` للـ`id`، والاسم من غير علامة للوسم.
+
+@q match
+وصّل كل خاصية بشغلتها.
+~ `padding` = المسافة بين الكلام والإطار
+~ `margin` = المسافة بين الصندوق وجيرانه
+~ `border` = الخط اللي حوالين الصندوق
+~ `background` = اللون اللي ورا الكلام
+> من جوه لبره: الكلام، وبعده `padding`، وبعده `border`، وبعده `margin`.
+
+@q fill
+كمّل عشان السعر يبقى لونه أحمر وخطه 24.
+```css
+.price {
+  ___: #b3261e;
+  ___: 24px;
+}
+```
+```+html
+<p class="price">15 جنيه</p>
+```
+= color
+= font-size
+> `color` للون الكلام نفسه، و`background` للي وراه.
+
+@q bug
+الكارت طالع من غير مسافة ولا إطار. أنهي سطر السبب؟
+```css
+.card {
+  padding: 20px
+  border: 3px solid #0f6d5f;
+  color: #2b2140;
+}
+```
+```+html
+<div class="card">شاي بالنعناع</div>
+```
+= 2
+fix:   padding: 20px;
+> الفاصلة المنقوطة ناقصة، فالمتصفح قرا السطرين على إنهم قيمة واحدة ورماهم الاتنين.
+
+@q tf
+فقرة عليها `class="price"`، و`p` بتلوّنها أسود و`.price` بتلوّنها أحمر. لونها هيبقى __أحمر__.
+= صح
+> الـ`class` أقوى من اسم الوسم، مهما كان ترتيبهم.
+
+@q mcq
+العرض النهائي للصندوق كام بكسل؟
+```css
+.box {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+}
+```
+```+html
+<div class="box">شاي</div>
+```
+* 200
+- 225
+- 240
+- 250
+> مع `border-box` العرض اللي كتبته هو النهائي، والـ`padding` والإطار بيتاخدوا من جواه.
+
+@q order
+رتّب عشان الكارت يبقى خلفيته صفرا، وكلامه في النص، وحوافه مدوّرة.
+```css
+.card {
+  background: #fde9b8;
+  text-align: center;
+  border-radius: 12px;
+}
+```
+```+html
+<div class="card">شاي</div>
+```
+> المحدّد وفتحة القوس الأول، والقفلة آخر حاجة. وترتيب الخصايص بينهم مش فارق هنا.
+
+@q mcq
+أنهي كود رسم الكارت ده؟
+```css
+.card {
+  padding: 34px;
+  border: 3px solid #0f6d5f;
+}
+```
+```+html
+<div class="card">شاي</div>
+```
+look: 300
+* `padding: 34px; border: 3px solid #0f6d5f;`
+- `margin: 34px; border: 3px solid #0f6d5f;`
+- `padding: 0; border: 3px solid #0f6d5f;`
+- `padding: 34px; background: #0f6d5f;`
+> المسافة جوه الإطار، يعني `padding`. لو كانت `margin` كان الإطار نفسه هيبعد.
+
+@q mcq x
+الفقرة هيطلع لونها إيه؟
+```css
+#total {
+  color: green;
+}
+
+.price {
+  color: red;
+}
+
+p {
+  color: blue;
+}
+```
+```+html
+<p id="total" class="price">45 جنيه</p>
+```
+* أخضر
+- أحمر
+- أزرق
+- أسود
+> `id` أقوى واحد فيهم، فبيكسب حتى لو مكتوب الأول.
+
+@q fill x
+السطر اللي بيتكتب أول أي ملف CSS عشان العرض يبقى زي ما كتبته:
+```css
+* {
+  ___: border-box;
+}
+```
+= box-sizing
+> من غيره الـ`padding` والإطار بيتزوّدوا على العرض.
+
+@q multi x
+أنهي قيم كلها معناها أبيض؟
+* `white`
+* `#fff`
+* `rgb(255, 255, 255)`
+- `#000`
+- `rgb(0, 0, 0)`
+> 255 أعلى درجة من كل لون، والتلاتة مع بعض أبيض. والصفر أسود.
+
+@q essay x
+إيه الفرق بين `padding` و`margin`؟ هات مثال تستخدم فيه كل واحدة، واحسب العرض الكامل لصندوق `width: 200px` و`padding: 15px` من غير `border-box`.
+model: padding المسافة اللي جوه الصندوق بين الكلام والإطار، وبتاخد لون الخلفية. وmargin المسافة اللي بره الإطار بين الصندوق وجيرانه، وبتبقى شفافة. مثال: زرار الكلام فيه لازق في الحافة، أزوّد padding. وكارتين لازقين في بعض، أزوّد margin. والعرض: 200 + 15 يمين + 15 شمال = 230. ولو كتبت box-sizing: border-box هيفضل 200.
+r: padding جوه الإطار وmargin بره | 1.5
+r: مثال صح للـpadding | 1
+r: مثال صح للـmargin | 1
+r: العرض 230 | 1
+r: يذكر إن الخلفية بتغطي الـpadding بس، أو إن border-box بيثبّت العرض | 0.5
+
+@q code css x
+ظبط شكل كارت الخصم `.offer`: مسافة جوه 24، وإطار 3 بكسل متصل لونه `#0f6d5f`، وحواف مدوّرة 14، والكلام في النص، ولون الكلام مقروء على الخلفية.
+```start
+.offer {
+  background: #0f6d5f;
+}
+```
+```sol
+.offer {
+  padding: 24px;
+  border: 3px solid #0f6d5f;
+  border-radius: 14px;
+  text-align: center;
+  background: #e7f3ef;
+  color: #14302b;
+}
+```
+```+html
+<div class="offer">خصم 20% على القهوة</div>
+```
+page: 340
+p: المسافة جوه 24 :: px(".offer", "padding-top") => 24
+p: إطار متصل 3 بكسل باللون المطلوب :: css(".offer", "border-top-width") + " " + css(".offer", "border-top-style") + " " + (css(".offer", "border-top-color") === color("#0f6d5f")) => "3px solid true"
+p: الحواف مدوّرة 14 :: px(".offer", "border-top-left-radius") => 14
+p: الكلام في النص :: css(".offer", "text-align") => "center"
+p: الكلام مقروء: التباين 4.5 أو أكتر :: contrast(".offer") >= 4.5 => true
+hint: لو سبت الخلفية غامقة، خلّي الكلام فاتح.
+
+@hw 4 | شكل المنيو
+كل مسألة فيها HTML جاهز. إنت بتكتب CSS بس.
+
+@q code css
+ظبط صفحة المنيو: خلفية الصفحة `#f4f1ea`، والعنوان لونه `#0f6d5f` وفي النص، وكل `.item` خلفيته أبيض وجواه مسافة 16، وبين كل واحد والتاني 12 بكسل على الأقل، والسعر تخين.
+```start
+body {
+
+}
+
+.item {
+
+}
+```
+```sol
+body {
+  background: #f4f1ea;
+}
+
+h1 {
+  color: #0f6d5f;
+  text-align: center;
+}
+
+.item {
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-weight: bold;
+}
+```
+```+html
+<h1>كافيه النيل</h1>
+<div class="item">شاي <span class="price">15 جنيه</span></div>
+<div class="item">قهوة <span class="price">35 جنيه</span></div>
+<div class="item">كيك <span class="price">30 جنيه</span></div>
+```
+page: 340
+p: خلفية الصفحة :: css("body", "background-color") === color("#f4f1ea") => true
+p: العنوان باللون المطلوب وفي النص :: (css("h1", "color") === color("#0f6d5f")) + " " + css("h1", "text-align") => "true center"
+p: خلفية الصنف أبيض وجواه مسافة 16 :: (css(".item", "background-color") === color("white")) + " " + px(".item", "padding-top") => "true 16"
+p: بين الصنف والتاني 12 بكسل على الأقل :: box(".item:nth-of-type(2)").y - box(".item").bottom >= 12 => true
+p: السعر تخين :: Number(css(".price", "font-weight")) >= 600 => true
+
+@q code css
+الكارت ده طالع بره شاشة الموبايل، وكلامه مش مقروء. صلّح الاتنين من غير ما تغيّر `width` ولا `padding` ولا لون الخلفية.
+```start
+.card {
+  width: 100%;
+  padding: 24px;
+  background: #ffd24a;
+  color: #fff3c4;
+  box-sizing: content-box;
+}
+```
+```sol
+.card {
+  width: 100%;
+  padding: 24px;
+  background: #ffd24a;
+  color: #2b2140;
+  box-sizing: border-box;
+}
+```
+```+html
+<div class="card">عرض آخر الأسبوع: كوبايتين بسعر واحدة</div>
+```
+page: 340
+p[340]: الكارت كله جوه الشاشة :: box(".card").w <= 340 - 24 => true
+p: الـ`padding` زي ما هو :: px(".card", "padding-top") => 24
+p: لون الخلفية زي ما هو :: css(".card", "background-color") === color("#ffd24a") => true
+p: التباين 4.5 أو أكتر :: contrast(".card") >= 4.5 => true
+
+@q code css
+لوّن بالـ`class` بس: `.ok` كلامها `#0b6b3a`، و`.bad` كلامها `#b3261e`، وأي فقرة تانية `#444`. وكل الفقرات خطها 20.
+```start
+p {
+
+}
+```
+```sol
+p {
+  color: #444;
+  font-size: 20px;
+}
+
+.ok {
+  color: #0b6b3a;
+}
+
+.bad {
+  color: #b3261e;
+}
+```
+```+html
+<p>حالة الطلبات</p>
+<p class="ok">الشاي وصل</p>
+<p class="bad">القهوة اتلغت</p>
+```
+page: 340
+p: الوصول أخضر والإلغاء أحمر :: (css(".ok", "color") === color("#0b6b3a")) + " " + (css(".bad", "color") === color("#b3261e")) => "true true"
+p: الفقرة العادية `#444` :: css("p", "color") === color("#444") => true
+p: كل الفقرات خطها 20 :: $$("p").every(e => px(e, "font-size") === 20) => true
+
+@q essay
+كتبت `.title { color: red; }` والعنوان لسه أزرق. اكتب 4 أسباب ممكنة، وإزاي تتأكد من كل واحد.
+model: السبب الأول إن ملف CSS مش مربوط أصلًا، فأتأكد من سطر link واسم الملف. التاني إن العنصر مش عليه class="title"، أو مكتوبة غلط زي Title. التالت إن فيه قاعدة أقوى زي #main-title أو قاعدة بنفس القوة مكتوبة بعدها، وده بيبان في أدوات المطوّر، هلاقي السطر مشطوب. الرابع إن فيه فاصلة منقوطة أو قوس ناقص في القاعدة اللي قبلها، فالمتصفح رماها. وبفتح F12 وأختار العنصر وأشوف القواعد اللي وصلت له.
+r: الملف مش مربوط أو اسمه غلط | 1
+r: الـclass مش على العنصر أو مكتوب غلط | 1
+r: قاعدة أقوى أو مكتوبة بعدها | 1.5
+r: غلطة في الكتابة زي `;` أو قوس ناقص | 1
+r: يستخدم أدوات المطوّر عشان يتأكد | 0.5
+
+@lec Flexbox: حاجات جنب بعض
+goal: تحط العناصر جنب بعض ; توسّط أي حاجة بالعرض وبالطول ; توزّع المساحة الفاضية
+vid: css 11 46 47 48 50 51 52 53
+key: `display: flex` بتتكتب على الأب، فولاده يقفوا جنب بعض.
+key: `justify-content` بتوزّع على المحور الأساسي، و`align-items` على العكسي.
+key: `flex-direction: column` بتقلب المحاور.
+key: `gap` مسافة بين العناصر بس، مش في الأطراف.
+key: `flex-wrap: wrap` بتنزّل اللي مش لاقي مكان، و`flex: 1` بتاخد الفاضي.
+do: اعمل شريط علوي: اسم الموقع على ناحية، و3 لينكات على الناحية التانية.
+do: خلّص 12 مرحلة من لعبة Flexbox Froggy.
+lab: web css
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>شريط الموقع</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <b>كافيه النيل</b>
+    <a href="#">الرئيسية</a>
+    <a href="#">المنيو</a>
+    <a href="#">اتصل</a>
+  </nav>
+</body>
+</html>
+```
+```css
+* {
+  box-sizing: border-box;
+}
+
+nav {
+  padding: 12px;
+  background: #e7f3ef;
+}
+```
+```js
+```
+
+@s knobs | سطر واحد بيوقّفهم جنب بعض
+```css
+.bar {
+  display: block;
+  gap: 12px;
+}
+
+.bar div {
+  padding: 12px 18px;
+  background: #0f6d5f;
+  color: white;
+}
+```
+```+html
+<div class="bar">
+  <div>شاي</div>
+  <div>قهوة</div>
+  <div>كيك</div>
+</div>
+```
+page: 340x170
+knob: display | block | flex
+knob: gap | 12px | 0 | 30px
+`div` بياخد السطر كله لوحده. الأب لما يبقى `flex`، ولاده يقفوا في صف واحد.
+
+@s vs | محورين، وخاصيتين
+a: المحور الأساسي | اتجاه الصف نفسه | `justify-content` | من اليمين للشمال في صفحة عربي
+b: المحور العكسي | عمودي على الصف | `align-items` | من فوق لتحت
+`flex-direction: column` بتخلّي العناصر فوق بعض، فالمحورين يتبدّلوا.
+
+@s knobs | وزّع ووسّط
+```css
+.box {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 150px;
+  background: #e7f3ef;
+}
+
+.box div {
+  padding: 12px 18px;
+  background: #0f6d5f;
+  color: white;
+}
+```
+```+html
+<div class="box">
+  <div>شاي</div>
+  <div>قهوة</div>
+</div>
+```
+page: 340
+knob: justify-content | flex-start | center | space-between | space-evenly
+knob: align-items | flex-start | center | flex-end | stretch
+
+@s code | شريط الموقع في كل موقع بتدخله
+```css
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: #2b2140;
+  color: white;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+}
+```
+```+html
+<nav>
+  <b>كافيه النيل</b>
+  <div class="links">
+    <span>المنيو</span>
+    <span>اتصل</span>
+  </div>
+</nav>
+```
+page: 360
+n: 3 | أول واحد على ناحية، وآخر واحد على الناحية التانية
+n: 4 | الكل على نفس الخط
+n: 10 | اللينكات نفسها `flex` جوه `flex`
+
+@s ask | سؤال على الطاير
+زرار جوه مربع كبير، وعايزه في النص بالظبط، بالعرض وبالطول. تكتب إيه على المربع؟
+* `display: flex; justify-content: center; align-items: center;`
+- `text-align: center;`
+- `display: flex; justify-content: center;`
+> `text-align` بيوسّط بالعرض بس، و`justify-content` لوحدها كمان. الطول محتاج `align-items`.
+
+@s code | فوق بعض، وفي النص
+```css
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 190px;
+  background: #0f6d5f;
+  color: white;
+}
+```
+```+html
+<div class="hero">
+  <b>كافيه النيل</b>
+  <span>قهوة على الكورنيش</span>
+  <button>احجز ترابيزة</button>
+</div>
+```
+page: 340
+n: 3 | المحور الأساسي بقى من فوق لتحت
+n: 4 | فدي بقت بتوسّط بالطول
+n: 5 | ودي بقت بتوسّط بالعرض
+
+@s code | كروت بتنزل لوحدها
+```css
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu div {
+  flex: 1 1 120px;
+  padding: 14px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="menu">
+  <div>شاي</div>
+  <div>قهوة</div>
+  <div>عصير</div>
+  <div>كيك</div>
+</div>
+```
+page: 580, 320
+n: 3 | اللي مش لاقي مكان ينزل سطر جديد
+n: 8 | ابدأ من 120 بكسل، واكبر لو فيه مكان فاضي
+نفس الكود على شاشتين. الكروت هي اللي حسبت مكانها.
+
+@s err | كتبتها على الابن
+```css
+.item {
+  display: flex;
+  gap: 10px;
+}
+```
+```fix
+.menu {
+  display: flex;
+  gap: 10px;
+}
+```
+```+html
+<div class="menu">
+  <button class="item">شاي</button>
+  <button class="item">قهوة</button>
+  <button class="item">كيك</button>
+</div>
+```
+quiet
+page: 320
+`display: flex` بترتّب اللي جوه العنصر، مش العنصر نفسه. عايز الأصناف جنب بعض؟ اكتبها على اللي شايلهم.
+
+@q mcq
+عندك `ul` جواها 5 `li`، وعايزهم جنب بعض. تكتب `display: flex` فين؟
+* على `ul`
+- على كل `li`
+- على أول `li` بس
+- على `body`
+> `flex` بتتكتب على الأب، وبتأثر على ولاده المباشرين.
+
+@q match
+وصّل كل خاصية بشغلتها.
+~ `justify-content` = توزيع العناصر على طول الصف
+~ `align-items` = مكان العناصر من فوق لتحت
+~ `gap` = المسافة بين العنصر واللي جنبه
+~ `flex-wrap` = النزول لسطر جديد لو المكان ضاق
+> كلهم بيتكتبوا على الأب.
+
+@q mcq
+أنهي قيمة `justify-content` رسمت ده؟
+```css
+.row {
+  display: flex;
+  justify-content: space-between;
+  background: #e7f3ef;
+}
+
+.row b {
+  padding: 10px 16px;
+  background: #0f6d5f;
+  color: white;
+}
+```
+```+html
+<div class="row"><b>1</b><b>2</b><b>3</b></div>
+```
+look: 320
+* `space-between`
+- `space-evenly`
+- `center`
+- `flex-start`
+> أول واحد وآخر واحد لازقين في الأطراف، والمسافة كلها بينهم.
+
+@q fill
+كمّل عشان الزرار يقف في نص المربع بالظبط.
+```css
+.box {
+  display: flex;
+  justify-content: ___;
+  align-items: ___;
+  height: 150px;
+}
+```
+```+html
+<div class="box"><button>احجز</button></div>
+```
+= center
+= center
+> واحدة للعرض وواحدة للطول.
+
+@q tf
+مع `flex-direction: column`، `justify-content` بتوزّع العناصر __من فوق لتحت__.
+= صح
+> `justify-content` ماشية دايمًا مع المحور الأساسي، وهو بقى العمودي.
+
+@q bug free
+اللوجو واللينكات لسه لازقين في بعض، ومش كل واحد على ناحية. أنهي سطر؟
+```css
+nav {
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  background: #e7f3ef;
+}
+```
+```+html
+<nav><b>كافيه النيل</b><span>المنيو</span></nav>
+```
+= 3
+fix:   justify-content: space-between;
+> `between` لوحدها مش قيمة، فالمتصفح تجاهل السطر كله من غير ما يقولك.
+
+@q mcq
+الأب عرضه 500، و`flex-wrap: wrap`، ومن غير `gap`. وكل كارت `flex: 1 1 200px`. كام كارت في السطر؟
+* 2
+- 3
+- 1
+- 5
+> 200 + 200 = 400 يدخلوا، والتالت كان هيوصّلها 600 فينزل. والاتنين يكبروا ياخدوا الـ100 الفاضيين.
+
+@q order
+رتّب عشان الكلمتين يبقوا فوق بعض وفي النص.
+```css
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+```
+```+html
+<div class="box"><b>كافيه</b><b>النيل</b></div>
+```
+> المهم إن التلات خصايص يبقوا جوه القوسين.
+
+@q mcq x
+الصف ده فيه `align-items` بكام؟
+```css
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 110px;
+  background: #e7f3ef;
+}
+
+.row b {
+  padding: 10px 16px;
+  background: #0f6d5f;
+  color: white;
+}
+```
+```+html
+<div class="row"><b>1</b><b>2</b><b>3</b></div>
+```
+look: 300
+* `flex-end`
+- `center`
+- `flex-start`
+- `stretch`
+> العناصر لازقة تحت، يعني آخر المحور العمودي.
+
+@q tf x
+`gap: 20px` بيحط مسافة __قبل أول عنصر وبعد آخر عنصر__ كمان.
+= غلط | بين العناصر بس | بين العناصر
+> للأطراف استخدم `padding` على الأب.
+
+@q mcq x
+شريط بحث: خانة وزرار جنب بعض، وعايز الخانة تاخد كل المكان الفاضي. تكتب إيه على الخانة؟
+* `flex: 1`
+- `width: 1`
+- `gap: 1`
+- `justify-content: flex-end`
+> `flex: 1` معناها خُد اللي فاضل، والزرار ياخد حجمه الطبيعي.
+
+@q essay x
+اشرح لحد مبتدئ يعني إيه محور أساسي ومحور عكسي في Flexbox، وإيه اللي بيتغيّر لما تكتب `flex-direction: column`. استخدم مثال شريط الموقع.
+model: لما أكتب display: flex على الأب، العناصر بتقف في صف، والاتجاه ده هو المحور الأساسي، وjustify-content بتوزّع عليه. المحور العكسي عمودي عليه، وalign-items بتتحكم فيه. في شريط الموقع بكتب justify-content: space-between عشان اللوجو يروح على ناحية واللينكات على التانية، وalign-items: center عشان يبقوا على نفس الخط. لو كتبت flex-direction: column العناصر هتبقى فوق بعض، والأساسي هيبقى من فوق لتحت، فjustify-content تبقى للطول وalign-items للعرض.
+r: المحور الأساسي ومعاه justify-content | 1.5
+r: المحور العكسي ومعاه align-items | 1.5
+r: مثال صح من شريط الموقع | 1
+r: column بتبدّل المحورين | 1
+
+@q code css x
+ظبط شريط التطبيق `.bar`: التلات عناصر في صف، على نفس الخط بالطول، والاسم `.name` ياخد كل المكان اللي في النص، وبين كل عنصر والتاني 12 بكسل، وجوه الشريط مسافة 10 من كل ناحية.
+```start
+.bar {
+  background: #e7f3ef;
+}
+```
+```sol
+.bar {
+  background: #e7f3ef;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+}
+
+.name {
+  flex: 1;
+}
+```
+```+html
+<div class="bar">
+  <img src="img/logo.png" alt="لوجو المحل" width="56">
+  <b class="name">كافيه النيل</b>
+  <button>السلة</button>
+</div>
+```
+page: 340
+p: التلاتة في صف واحد بالترتيب :: box("img").x > box(".name").x && box(".name").x > box("button").x => true
+p: على نفس الخط بالطول :: Math.abs((box("img").y + box("img").bottom) - (box("button").y + box("button").bottom)) <= 3 => true
+p: الاسم واخد المكان الفاضي :: box(".bar").x + 10 === box("button").x => true
+p: بين العناصر 12 :: box("img").x - box(".name").right => 12
+p: جوه الشريط مسافة 10 :: px(".bar", "padding-top") => 10
+
+@lec Grid وشاشة الموبايل
+goal: تقسّم الصفحة أعمدة وصفوف ; تخلّي نفس الصفحة تظبط على كل شاشة ; تختار بين Flexbox وGrid
+vid: css 57 58 60 61 63 83 84 85
+key: `grid-template-columns` بتحدد الأعمدة، و`fr` نصيب من المساحة الفاضية.
+key: `repeat(auto-fill, minmax(150px, 1fr))` بتحسب عدد الأعمدة لوحدها.
+key: `@media (min-width: 700px)` كود بيشتغل لما الشاشة توصل للعرض ده.
+key: اكتب للموبايل الأول، وبعدين زوّد للشاشة الكبيرة.
+key: من غير سطر `viewport` في `head` الموبايل بيصغّر الصفحة كلها.
+do: اعمل معرض صور: عمود على الموبايل، و3 على اللابتوب.
+do: افتح أي موقع بتحبه، وصغّر الشاشة بالراحة، واكتب 3 حاجات اتغيّرت.
+lab: web css
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>المعرض</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="menu">
+    <div>شاي</div>
+    <div>قهوة</div>
+    <div>عصير</div>
+    <div>كيك</div>
+    <div>كشري</div>
+    <div>ميه</div>
+  </div>
+</body>
+</html>
+```
+```css
+* {
+  box-sizing: border-box;
+}
+
+.menu {
+  display: grid;
+  gap: 10px;
+}
+
+.menu div {
+  padding: 24px;
+  background: #fde9b8;
+}
+```
+```js
+```
+
+@s knobs | أعمدة بالمسطرة
+```css
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.menu div {
+  padding: 16px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="menu">
+  <div>شاي</div>
+  <div>قهوة</div>
+  <div>عصير</div>
+  <div>كيك</div>
+  <div>ميه</div>
+  <div>كشري</div>
+</div>
+```
+page: 360
+knob: grid-template-columns | 1fr 1fr | 1fr 2fr | repeat(3, 1fr) | 90px 1fr
+knob: gap | 8px | 0 | 22px
+`fr` معناها نصيب. `1fr 2fr` يعني التاني ياخد ضعف الأول.
+
+@s code | صفحة كاملة على 3 أجزاء
+```css
+.page {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas:
+    "top  top"
+    "side main";
+  gap: 8px;
+}
+
+header { grid-area: top; }
+aside { grid-area: side; }
+main { grid-area: main; }
+
+.page > * {
+  padding: 18px;
+  background: #cfe6df;
+}
+```
+```+html
+<div class="page">
+  <header>كافيه النيل</header>
+  <aside>الأقسام</aside>
+  <main>المنتجات</main>
+</div>
+```
+page: 380
+n: 4 | رسمة الصفحة بالكلام: كل اسم مكان
+n: 5 | `top` اتكررت مرتين، فأخدت العمودين
+n: 10 | وهنا بتقول مين يقعد فين
+
+@s code | سطر واحد لكل الشاشات
+```css
+.menu {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.menu div {
+  padding: 14px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="menu">
+  <div>شاي</div>
+  <div>قهوة</div>
+  <div>عصير</div>
+  <div>كيك</div>
+  <div>ميه</div>
+  <div>كشري</div>
+</div>
+```
+page: 500, 300
+n: 4 | حط أكبر عدد أعمدة، وكل واحد مش أقل من 110
+من غير ولا `@media`. المتصفح حسب عدد الأعمدة لوحده.
+
+@s ask | سؤال على الطاير
+`grid-template-columns: 1fr 3fr` والعرض الفاضي 400 بكسل. العمود التاني ياخد كام؟
+* 300
+- 200
+- 133
+> المجموع 4 أنصبة، والنصيب 100، والتاني ليه 3.
+
+@s code | لو الشاشة وسعت، غيّر
+```css
+.menu {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 500px) {
+  .menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.menu div {
+  padding: 14px;
+  background: #cfe6df;
+}
+```
+```+html
+<div class="menu">
+  <div>شاي</div>
+  <div>قهوة</div>
+  <div>عصير</div>
+</div>
+```
+page: 560, 260
+n: 1 | للموبايل: عمود واحد
+n: 6 | من أول 500 بكسل وانت طالع، الكود ده يشتغل
+
+@s vs | Flexbox ولا Grid؟
+a: Flexbox | اتجاه واحد: صف أو عمود | شريط الموقع، وزراير جنب بعض | المحتوى هو اللي بيحدد حجمه
+b: Grid | اتجاهين: صفوف وأعمدة | هيكل الصفحة، ومعرض المنتجات | إنت اللي بتحدد المساحة
+والموقع الواحد بيستخدم الاتنين: Grid للصفحة، وFlexbox جوه كل جزء.
+
+@s err | الصورة بوّظت الموبايل
+```css
+img {
+  width: 340px;
+}
+```
+```fix
+img {
+  width: 340px;
+  max-width: 100%;
+}
+```
+```+html
+<img src="img/nile.jpg" alt="النيل وقت الغروب">
+<p>رحلة نيلية كل يوم جمعة</p>
+```
+quiet
+page: 300
+رقم ثابت أكبر من الشاشة بيطلّع سكرول بالعرض. `max-width: 100%` معناها: ما تعدّيش اللي شايلك.
+
+@s list | الموبايل الأول
+- سطر `<meta name="viewport" content="width=device-width">` في `head`.
+- اكتب CSS للشاشة الصغيرة الأول، من غير `@media`.
+- وسّع الشاشة لحد ما الشكل يضايقك، وحط `@media` عند العرض ده.
+- أي حاجة بتتداس بالصباع: 44 بكسل على الأقل.
+
+@q mcq
+`grid-template-columns: repeat(4, 1fr)` بتعمل إيه؟
+* 4 أعمدة متساوية
+- 4 صفوف متساوية
+- عمود واحد عرضه 4 أضعاف
+- مسافة 4 بكسل بين الأعمدة
+> `repeat(4, 1fr)` هي نفسها `1fr 1fr 1fr 1fr`.
+
+@q mcq
+الكود ده هيطلّع كام عمود على شاشة عرضها 390؟
+```css
+.menu {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .menu {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+```
+```+html
+<div class="menu"><b>شاي</b><b>قهوة</b><b>كيك</b></div>
+```
+* 1
+- 3
+- 2
+- 6
+> الشاشة أقل من 600، فاللي جوه `@media` مش بيشتغل.
+
+@q fill
+كمّل عشان الكود يشتغل من أول 700 بكسل وانت طالع.
+```css
+@media (___: 700px) {
+  .menu {
+    display: flex;
+  }
+}
+```
+```+html
+<div class="menu"><b>شاي</b><b>قهوة</b></div>
+```
+= min-width
+> `min-width` يعني على الأقل. و`max-width` يعني لحد العرض ده وانت نازل.
+
+@q match
+وصّل كل موقف بالأنسب ليه.
+~ لوجو ولينكات في شريط واحد = Flexbox
+~ معرض 12 منتج في 3 أعمدة = Grid
+~ شكل مختلف للموبايل = `@media`
+~ صورة ما تعدّيش عرض الشاشة = `max-width: 100%`
+> اتجاه واحد Flexbox، واتجاهين Grid.
+
+@q bug
+الصورة طالعة بره شاشة الموبايل. أنهي سطر السبب؟
+```css
+.photo {
+  border-radius: 12px;
+  width: 700px;
+  display: block;
+}
+```
+```+html
+<img class="photo" src="img/nile.jpg" alt="النيل">
+```
+page: 340
+= 3
+fix:   width: 100%;
+> رقم ثابت أكبر من الشاشة. النسبة بتمشي مع أي عرض.
+
+@q tf
+في صفحة من غير سطر `viewport`، الموبايل __بيعرض الصفحة مصغّرة كأنها على كمبيوتر__.
+= صح
+> من غير السطر ده المتصفح بيفترض عرض حوالي 980 بكسل، ويصغّرها عشان تكفي.
+
+@q mcq
+العرض الفاضي 600، والكود `grid-template-columns: 200px 1fr 1fr`. العمود التالت كام؟
+* 200
+- 300
+- 600
+- 100
+> 200 للأول، والباقي 400 بيتقسم على نصيبين.
+
+@q order
+رتّب عشان الأصناف تبقى 3 أعمدة وبينهم مسافة.
+```css
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+```
+```+html
+<div class="menu"><b>شاي</b><b>قهوة</b><b>كيك</b></div>
+```
+> `display: grid` هي اللي بتشغّل الباقي، والقفلة آخر سطر.
+
+@q mcq x
+عندك `repeat(auto-fill, minmax(150px, 1fr))` من غير `gap`، والعرض 500. كام عمود؟
+* 3
+- 2
+- 4
+- 5
+> 3 × 150 = 450 يدخلوا، والرابع محتاج 600. والـ50 الفاضيين بيتوزعوا على التلاتة.
+
+@q fill x
+كمّل اسم المكان عشان `header` ياخد السطر الأول كله.
+```css
+.page {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas: "top ___" "side main";
+}
+
+header { grid-area: top; }
+aside { grid-area: side; }
+main { grid-area: main; }
+```
+```+html
+<div class="page"><header>راس</header><aside>جنب</aside><main>محتوى</main></div>
+```
+= top
+> الاسم لما يتكرر جنب بعضه، المكان بياخد العمودين.
+
+@q tf x
+«الموبايل الأول» معناها إنك تكتب CSS الأساسي للشاشة الصغيرة، وتزوّد للكبيرة بـ__`max-width`__.
+= غلط | min-width | `min-width`
+> `min-width` بيزوّد كل ما الشاشة توسع، فالموبايل بياخد أقل كود.
+
+@q essay x
+معاك صفحة منتجات شكلها حلو على اللابتوب، وعلى الموبايل فيها سكرول بالعرض والكلام صغير جدًا. اكتب خطة تصلّحها بيها، بالترتيب.
+model: أول حاجة أتأكد إن سطر viewport موجود في head، لأن غيابه بيصغّر الصفحة كلها. بعد كده أدوّر على أي عرض ثابت أكبر من الشاشة، زي width: 900px أو صورة كبيرة، وأخليه max-width: 100%. بعدين أخلي المنتجات عمود واحد في الأساس، وأزوّد الأعمدة بـ@media (min-width) أو أستخدم auto-fill مع minmax. وأراجع إن الخط 16 على الأقل والزراير 44. وفي الآخر أجرب على كذا عرض من 360 لحد 1280.
+r: سطر viewport | 1
+r: يدوّر على العرض الثابت ويصلّحه | 1.5
+r: عمود واحد للموبايل ويزوّد بـmin-width أو auto-fill | 1.5
+r: حجم الخط والزراير | 0.5
+r: يجرّب على أكتر من عرض | 0.5
+
+@q code css x
+معرض الصور `.gallery`: عمودين على الموبايل، و4 أعمدة من أول 700 بكسل، وبين الصور 10، والصور ما تعدّيش عرض العمود.
+```start
+.gallery {
+
+}
+```
+```sol
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+```
+```+html
+<div class="gallery">
+  <img src="img/tea.jpg" alt="شاي">
+  <img src="img/coffee.jpg" alt="قهوة">
+  <img src="img/koshary.jpg" alt="كشري">
+  <img src="img/nile.jpg" alt="النيل">
+</div>
+```
+page: 340
+p[360]: عمودين على الموبايل :: new Set($$("img").map(e => box(e).x)).size => 2
+p[900]: 4 أعمدة على الشاشة الكبيرة :: new Set($$("img").map(e => box(e).x)).size => 4
+p[360]: مفيش سكرول بالعرض :: wide() => true
+p[360]: بين الصورتين 10 بكسل :: Math.round(box("img").x - box("img:nth-child(2)").right) => 10
+
+@hw 6 | صفحة تظبط على أي شاشة
+جرّب كل حل على الموبايل والتابلت واللابتوب قبل ما تسلّم.
+
+@q code css
+كروت المنتجات `.shop`: عمود واحد على الموبايل، و2 من أول 500 بكسل، و3 من أول 800. وبين الكروت 16 بكسل.
+```start
+.shop {
+
+}
+```
+```sol
+.shop {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 500px) {
+  .shop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 800px) {
+  .shop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.shop article {
+  padding: 20px;
+  background: #fde9b8;
+}
+```
+```+html
+<div class="shop">
+  <article>سماعة</article>
+  <article>شنطة</article>
+  <article>لمبة</article>
+  <article>موبايل</article>
+  <article>لابتوب</article>
+  <article>كتاب</article>
+</div>
+```
+page: 340
+p[360]: عمود واحد على الموبايل :: new Set($$("article").map(e => box(e).x)).size => 1
+p[600]: عمودين على التابلت :: new Set($$("article").map(e => box(e).x)).size => 2
+p[1000]: 3 أعمدة على اللابتوب :: new Set($$("article").map(e => box(e).x)).size => 3
+p[360]: بين الكارت واللي تحته 16 :: box("article:nth-child(2)").y - box("article").bottom => 16
+
+@q code css
+شريط الموقع: على الموبايل الاسم فوق واللينكات تحته، والكل في النص. ومن أول 600 بكسل كل واحد على ناحية وعلى نفس الخط.
+```start
+.top {
+  padding: 12px;
+  background: #2b2140;
+  color: white;
+}
+```
+```sol
+.top {
+  padding: 12px;
+  background: #2b2140;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .top {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+```
+```+html
+<header class="top">
+  <b class="logo">كافيه النيل</b>
+  <div class="links"><span>المنيو</span><span>العروض</span><span>اتصل</span></div>
+</header>
+```
+page: 340
+p[360]: الاسم فوق اللينكات على الموبايل :: box(".logo").bottom <= box(".links").y => true
+p[360]: الاسم في نص الشاشة :: Math.abs(box(".logo").x + box(".logo").right - (box(".top").x + box(".top").right)) <= 4 => true
+p[800]: الاسم على ناحية واللينكات على التانية :: box(".top").right - box(".logo").right <= 40 && box(".links").x - box(".top").x <= 40 => true
+p[800]: الاتنين على نفس الخط :: Math.abs(box(".logo").y + box(".logo").bottom - box(".links").y - box(".links").bottom) <= 3 => true
+
+@q code css
+هيكل صفحة بـ`grid-template-areas`: الراس فوق واخد العرض كله، وبعده القايمة في عمود عرضه 120 والمحتوى جنبها، والفوتر تحت واخد العرض كله.
+```start
+.page {
+  display: grid;
+}
+
+.page > * {
+  padding: 12px;
+  background: #cfe6df;
+}
+```
+```sol
+.page {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  grid-template-areas:
+    "top top"
+    "side main"
+    "end end";
+  gap: 8px;
+}
+
+header { grid-area: top; }
+aside { grid-area: side; }
+main { grid-area: main; }
+footer { grid-area: end; }
+
+.page > * {
+  padding: 12px;
+  background: #cfe6df;
+}
+```
+```+html
+<div class="page">
+  <header>كافيه النيل</header>
+  <aside>الأقسام</aside>
+  <main>المنتجات</main>
+  <footer>اتصل بينا</footer>
+</div>
+```
+page: 420
+p: الراس واخد العرض كله :: box("header").w === box(".page").w => true
+p: القايمة عرضها 120 :: box("aside").w => 120
+p: القايمة والمحتوى جنب بعض :: box("aside").y === box("main").y && box("aside").x !== box("main").x => true
+p: الفوتر آخر حاجة وواخد العرض كله :: box("footer").y >= box("main").bottom && box("footer").w === box(".page").w => true
+
+@q essay
+زميلك بيعمل كل حاجة بـ`width: 1200px` و`position: absolute` عشان «يظبط مكان كل حاجة بالبكسل». إيه المشاكل؟ وتقترح عليه إيه؟
+model: أول مشكلة إن الأرقام دي ظابطة على شاشته هو بس، وعلى الموبايل هتطلع سكرول بالعرض وكلام مقصوص. تاني مشكلة إن العناصر اللي absolute خارجة من ترتيب الصفحة، فلو الكلام طوّل أو الخط كبر هتركب على بعض. تالت مشكلة إن أي تعديل صغير هيخليه يعيد حساب كل حاجة. الاقتراح: Grid لهيكل الصفحة، وFlexbox للصفوف جواها، وmax-width بدل width، و@media للشاشات الكبيرة. وabsolute لحاجة صغيرة فوق حاجة، زي علامة الخصم على الصورة.
+r: مش هيشتغل على شاشات تانية | 1.5
+r: العناصر ممكن تركب على بعض لو المحتوى اتغيّر | 1
+r: التعديل صعب | 0.5
+r: يقترح Grid أو Flexbox ومعاهم max-width أو @media | 1.5
+r: يذكر استخدام صح للـabsolute | 0.5
+
+@lec JavaScript: القيم والقرارات
+goal: تخزّن قيمة بـ`let` و`const` ; تحسب وتركّب كلام ; تخلّي الكود ياخد قرار
+vid: js 1 5 7 11 13 16 18 20 31 32 33 35
+key: `const` لقيمة ثابتة، و`let` لقيمة هتتغيّر. وسيب `var` القديمة.
+key: `console.log()` بتطبع في الكونسول. افتحه بـF12.
+key: الكلام المكتوب بعلامة الباك تيك بيقبل قيم جواه بـ`${ }`.
+key: `===` بتقارن القيمة والنوع. استخدمها دايمًا بدل `==`.
+key: بيتحسبوا «غلط» في `if`: `0` و`""` و`null` و`undefined` و`NaN`.
+do: اكتب كود بياخد درجة ويطبع التقدير: امتياز، أو جيد، أو راسب.
+do: اكتب 5 أسطر حساب، وخمّن الناتج قبل ما تشغّل.
+lab: js
+```js
+const price = 35;
+let count = 2;
+
+console.log(`الحساب ${price * count} جنيه`);
+```
+
+@s code run | أول 4 سطور JavaScript
+```js
+const name = "شاي";
+let price = 15;
+price = price + 5;
+console.log(name, price);
+```
+n: 1 | `const`: القيمة دي ثابتة
+n: 2 | `let`: القيمة دي ممكن تتغيّر
+n: 4 | بتطبع في الكونسول، مش في الصفحة
+
+@s boxes | 5 أنواع هتقابلهم كل يوم
+box: string = كلام: `"شاي"`
+box: number = رقم: `15` أو `2.5`
+box: boolean = `true` أو `false`
+box: undefined = لسه مالوش قيمة
+box: null = فاضي عن قصد
+`typeof` بتقولك النوع: `typeof 15` بترجّع `"number"`.
+
+@s code run | تركيب الكلام مع الأرقام
+```js
+const count = 3;
+const price = 15;
+
+console.log("الحساب " + count * price + " جنيه");
+console.log(`الحساب ${count * price} جنيه`);
+console.log(7 / 2, 7 % 2, 2 ** 3);
+```
+n: 4 | الضرب الأول، وبعده `+` بتلزق الكلام
+n: 5 | الباك تيك أسهل: القيمة جوه `${ }`
+n: 6 | قسمة، وباقي، وأُس
+
+@s err run | غيّرت الثابت
+```js
+const total = 45;
+total = total + 10;
+console.log(total);
+```
+```fix
+let total = 45;
+total = total + 10;
+console.log(total);
+```
+الرسالة صريحة: بتغيّر قيمة `const`. لو القيمة هتتغيّر، استخدم `let`.
+
+@s code run | الرقم اللي لابس كلام
+```js
+console.log("5" + 1);
+console.log("5" * 2);
+console.log(Number("5") + 1);
+console.log("5" == 5);
+console.log("5" === 5);
+```
+n: 1 | فيه كلمة، فـ`+` لزقت
+n: 2 | الضرب مالوش معنى للكلام، فحوّلها رقم
+n: 3 | حوّل بنفسك وارتاح
+n: 5 | النوع مختلف، يبقى مش زي بعض
+أي حاجة بيكتبها المستخدم في خانة بتوصلك كلام، حتى لو كتب رقم.
+
+@s trace | القرار خطوة خطوة
+```js
+const total = 120;
+let shipping = 30;
+
+if (total >= 200) {
+  shipping = 0;
+} else if (total >= 100) {
+  shipping = 15;
+}
+
+console.log(total + shipping);
+```
+أول شرط صح هو اللي بيتنفّذ، والباقي بيتخطّاه.
+
+@s code run | قرار في سطر واحد
+```js
+const stock = 0;
+const user = "";
+
+console.log(stock > 0 ? "متاح" : "خلص");
+console.log(user || "زائر");
+console.log(stock || "مش معروف");
+console.log(stock ?? "مش معروف");
+```
+n: 4 | شرط، وبعده لو صح، وبعده لو غلط
+n: 5 | لو الأول فاضي، خُد التاني
+n: 6 | الصفر بيتحسب «غلط»، فضاع
+n: 7 | `??` بتتدخل مع `null` و`undefined` بس
+
+@s ask | سؤال على الطاير
+الزائر كتب `10` في خانة الكمية، والكود عمل `quantity + 5`. طلع إيه؟
+* `"105"`
+- `15`
+- خطأ
+> الخانة بترجّع كلام، و`+` مع الكلام بتلزق. الحل `Number(quantity) + 5`.
+
+@q mcq run
+الكود ده هيطبع إيه؟
+```js
+let x = 4;
+x = x + 2;
+x = x * 2;
+console.log(x);
+```
+* `12`
+- `8`
+- `16`
+- `4 + 2 * 2`
+> 4 بقت 6، وبعدين 6 × 2.
+
+@q out
+اكتب اللي هيتطبع بالظبط.
+```js
+const a = "3";
+const b = 4;
+console.log(a + b);
+console.log(a * b);
+```
+> `+` مع الكلام بتلزق، والضرب بيحوّل الكلام لرقم.
+
+@q mcq
+عدّاد هيزيد كل ما المستخدم يدوس. تعرّفه بإيه؟
+* `let count = 0;`
+- `const count = 0;`
+- `count === 0;`
+- `if (count = 0)`
+> القيمة هتتغيّر، يبقى `let`. و`const` هتطلّع خطأ أول ما تزوّد.
+
+@q tf
+`5 === "5"` بترجّع __`true`__.
+= غلط | false | `false`
+> `===` بتقارن النوع كمان، وده رقم وده كلام.
+
+@q fill
+كمّل عشان يطبع: `عندك 3 رسايل`
+```js
+const n = 3;
+console.log(`عندك ${___} رسايل`);
+```
+= n
+> جوه `${ }` بتكتب أي كود، والناتج بيتحط مكانه.
+
+@q bug run
+الكود المفروض يقارن، بس بيطلّع خطأ. أنهي سطر السبب؟
+```js
+const total = 120;
+let message = "سعر عادي";
+if (total = 100) {
+  message = "سعر مميز";
+}
+console.log(message);
+```
+= 3
+fix: if (total === 100) {
+> `=` بتخزّن، و`===` بتقارن. هنا كان بيحاول يغيّر `total`، وهي `const`.
+
+@q order
+رتّب عشان يطبع `مجاني` لما المجموع يعدّي 200.
+```js
+const total = 250;
+if (total > 200) {
+  console.log("مجاني");
+} else {
+  console.log("30 جنيه");
+}
+```
+> القيمة تتعرّف الأول، وبعدها الشرط، وبعده الحالة التانية.
+
+@q mcq
+أنهي قيمة بتتحسب «صح» جوه `if`؟
+* `"0"`
+- `0`
+- `""`
+- `null`
+> `"0"` كلمة فيها حرف، يعني مش فاضية. إنما `0` الرقم بيتحسب غلط.
+
+@q mcq x run
+الكود ده هيطبع إيه؟
+```js
+const age = 15;
+const withParent = true;
+if (age >= 18 || withParent) {
+  console.log("ادخل");
+} else {
+  console.log("آسفين");
+}
+```
+* `ادخل`
+- `آسفين`
+- `true`
+- `ادخل ⏎ آسفين`
+> `||` يكفيها واحد صح. الأول غلط، والتاني صح.
+
+@q out x
+اكتب اللي هيتطبع بالظبط.
+```js
+let points = 7;
+points += 5;
+points -= 2;
+console.log(points % 4);
+console.log(points > 9 ? "كسبت" : "حاول تاني");
+```
+> 7 + 5 − 2 = 10، والباقي من القسمة على 4 هو 2.
+
+@q tf x
+`console.log(0 ?? 5)` بتطبع __0__.
+= صح
+> `??` بتاخد البديل مع `null` و`undefined` بس. لو كانت `||` كانت هتطبع 5.
+
+@q essay x
+اشرح الفرق بين `==` و`===`، وليه المبرمجين بيستخدموا التانية. وهات مثال خانة في فورم ممكن تطلع نتيجة غلط بسبب نوع القيمة.
+model: == بتحوّل النوع الأول وبعدين تقارن، فـ"5" == 5 بترجّع true، وكمان "" == 0 بترجّع true وده غريب. === بتقارن القيمة والنوع من غير تحويل، فالنتيجة متوقعة. مثال: خانة الكمية بترجّع كلام، فلو كتبت value + 1 والمستخدم كاتب 2 هيطلع "21" بدل 3. الحل إني أحوّل بـNumber(value) الأول، وبعدين أحسب وأقارن بـ===.
+r: == بتحوّل النوع قبل المقارنة | 1
+r: === بتقارن القيمة والنوع | 1
+r: مثال صح فيه نتيجة مختلفة بينهم | 1
+r: مثال الخانة وإن القيمة كلام | 1
+r: الحل Number | 1
+
+@q code js x
+اكتب `ticket(age)`: أقل من 5 سنين بترجّع 0، ومن 5 لحد 17 بترجّع 30، ومن 18 وطالع بترجّع 60.
+```start
+function ticket(age) {
+
+}
+```
+```sol
+function ticket(age) {
+  if (age < 5) {
+    return 0;
+  }
+  if (age < 18) {
+    return 30;
+  }
+  return 60;
+}
+```
+t: ticket(3) => 0
+t: ticket(5) => 30
+t: ticket(17) => 30
+t: ticket(18) => 60
+hint: `return` بترجّع القيمة. وابدأ بالسن الأصغر.
+
+@lec الحلقات والدوال
+goal: تكرر كود من غير ما تكتبه تاني ; تكتب دالة بتاخد قيم وبترجّع ناتج ; تعرف المتغير متشاف منين
+vid: js 48 49 51 54 57 59 60 66 67 68
+key: `for (const x of list)` بتعدّي على كل عنصر في القايمة.
+key: `for (let i = 0; i < n; i++)` فيها 3 أجزاء: بداية، وشرط، وخطوة.
+key: الدالة بترجّع الناتج بـ`return`. ومن غيرها بترجّع `undefined`.
+key: `(a, b) => a + b` دالة عادية، بس مكتوبة أقصر.
+key: المتغير اللي اتعرّف جوه `{ }` محدش بره شايفه.
+do: اكتب دالة بترجّع مجموع الأرقام من 1 لحد أي رقم.
+do: دوّر على كود كتبته مرتين، وحوّله لدالة واحدة.
+lab: js
+```js
+function total(price, count = 1) {
+  return price * count;
+}
+
+for (const n of [1, 2, 3]) {
+  console.log(n, total(15, n));
+}
+```
+
+@s trace | الحلقة بتلف، والقيم بتتغيّر
+```js
+let sum = 0;
+
+for (let i = 1; i <= 3; i++) {
+  sum += i;
+}
+
+console.log(sum);
+```
+`i++` معناها زوّد واحد. وأول ما الشرط يبقى غلط، الحلقة بتقف.
+
+@s code run | حلقتين هتستخدمهم كتير
+```js
+const cart = [15, 35, 30];
+
+for (const price of cart) {
+  console.log(price);
+}
+
+let left = 3;
+while (left > 0) {
+  left--;
+}
+console.log("فاضل", left);
+```
+n: 3 | `of` بتديك العنصر نفسه، من غير عدّاد
+n: 8 | `while`: كرر طول ما الشرط صح
+n: 9 | لازم حاجة تتغيّر جوه، وإلا هتلف للأبد
+
+@s err run | لفّة زيادة
+```js
+const names = ["منى", "علي"];
+
+for (let i = 0; i <= names.length; i++) {
+  console.log(names[i]);
+}
+```
+```fix
+const names = ["منى", "علي"];
+
+for (let i = 0; i < names.length; i++) {
+  console.log(names[i]);
+}
+```
+quiet
+العدّ بيبدأ من 0، فآخر عنصر رقمه `length - 1`. وعشان كده الشرط `<` مش `<=`.
+
+@s code run | الدالة: اكتب مرة، واستخدم ألف
+```js
+function total(price, count = 1) {
+  return price * count;
+}
+
+console.log(total(15, 3));
+console.log(total(35));
+```
+n: 1 | القيم بتوصل بالترتيب، ولو ما بعتّش العدد ياخد 1
+n: 2 | `return` بترجّع الناتج وبتنهي الدالة
+n: 5 | هنا بنناديها، وبتترمي مكانها 45
+
+@s trace | جوه الدالة
+```js
+function price(n) {
+  if (n >= 3) {
+    return n * 10;
+  }
+  return n * 15;
+}
+
+const small = price(2);
+const big = price(5);
+console.log(small, big);
+```
+بص على `n`: بتتولد مع كل نداء، وبتختفي لما الدالة تخلص.
+
+@s code run | نفس الدالة، بس أقصر
+```js
+const double = n => n * 2;
+const full = (first, last) => `${first} ${last}`;
+
+console.log(double(8));
+console.log(full("منى", "علي"));
+```
+n: 1 | قيمة واحدة: من غير أقواس، ومن غير `return`
+n: 2 | أكتر من قيمة: الأقواس لازم
+
+@s err run | المتغير محبوس جوه
+```js
+if (5 > 3) {
+  const msg = "أيوه أكبر";
+}
+
+console.log(msg);
+```
+```fix
+let msg = "";
+
+if (5 > 3) {
+  msg = "أيوه أكبر";
+}
+
+console.log(msg);
+```
+`let` و`const` بيعيشوا جوه `{ }` اللي اتعرّفوا فيها. محتاجها بره؟ عرّفها بره.
+
+@s ask | سؤال على الطاير
+`x` فيها إيه في الآخر؟
+```js
+function add(a, b) {
+  console.log(a + b);
+}
+
+const x = add(2, 3);
+```
+* `undefined`
+- `5`
+- `"2 + 3"`
+> الدالة طبعت 5 بس ما رجّعتهاش. الطباعة ليك، و`return` للكود.
+
+@q mcq run
+الكود ده هيطبع إيه؟
+```js
+let n = 0;
+for (let i = 0; i < 5; i += 2) {
+  n++;
+}
+console.log(n);
+```
+* `3`
+- `5`
+- `2`
+- `4`
+> `i` بتاخد 0 و2 و4، يعني 3 لفّات.
+
+@q out
+اكتب اللي هيتطبع بالظبط.
+```js
+for (const c of "abc") {
+  if (c === "b") continue;
+  console.log(c);
+}
+```
+> `continue` بتعدّي اللفّة دي بس، والحلقة بتكمّل.
+
+@q fill
+كمّل عشان يطبع 49.
+```js
+function square(n) {
+  ___ n * n;
+}
+console.log(square(7));
+```
+= return
+> من غير `return` الدالة هترجّع `undefined`.
+
+@q bug run
+المفروض يطبع 12، بس بيطبع `undefined`. أنهي سطر؟
+```js
+function area(w, h) {
+  const result = w * h;
+}
+console.log(area(3, 4));
+```
+= 2
+fix:   return w * h;
+> الحساب صح، بس الناتج ما رجعش لبره الدالة.
+
+@q tf
+`break` جوه حلقة بتوقف __الحلقة كلها__.
+= صح
+> و`continue` بتوقف اللفّة دي بس.
+
+@q order
+رتّب عشان يطبع: أهلًا منى
+```js
+function greet(name) {
+  const text = `أهلًا ${name}`;
+  return text;
+}
+console.log(greet("منى"));
+```
+> `text` لازم تتعرّف قبل ما ترجع، والنداء بره الدالة.
+
+@q match
+وصّل كل كلمة باللي بتعمله.
+~ `continue` = يعدّي اللفّة دي ويكمّل
+~ `break` = يخرج من الحلقة خالص
+~ `return` = يرجّع قيمة ويخرج من الدالة
+~ `i++` = يزوّد العدّاد واحد
+> `return` لو جوه حلقة جوه دالة، بتخرج من الاتنين.
+
+@q mcq
+أنهي سطر بيعمل نفس الدالة دي؟
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+* `const add = (a, b) => a + b;`
+- `const add = (a, b) => { a + b };`
+- `const add = a, b => a + b;`
+- `const add => (a, b) { a + b };`
+> لو فتحت `{ }` بعد السهم، لازم تكتب `return` بنفسك.
+
+@q mcq x run
+الكود ده هيطبع إيه؟
+```js
+let out = "";
+for (let i = 1; i <= 3; i++) {
+  out += i;
+}
+console.log(out);
+```
+* `123`
+- `6`
+- `1 2 3`
+- `321`
+> `out` كلام من الأول، فـ`+=` بتلزق مش بتجمع.
+
+@q out x
+اكتب اللي هيتطبع بالظبط.
+```js
+const f = (x, y = 10) => x + y;
+console.log(f(1));
+console.log(f(1, 2));
+```
+> القيمة الافتراضية بتشتغل لما ما تبعتش حاجة مكانها.
+
+@q tf x
+دالة مفيهاش `return` بترجّع __`null`__.
+= غلط | undefined | `undefined`
+> `null` لازم حد يكتبها. اللي محدش رجّعه بيبقى `undefined`.
+
+@q essay x
+عندك كود بيحسب السعر بعد الخصم مكتوب 5 مرات في 5 أماكن. إيه المشكلة؟ وتحلّها إزاي؟ اكتب الدالة.
+model: المشكلة إن لو نسبة الخصم اتغيّرت لازم أعدّل في 5 أماكن، ولو نسيت واحد هيطلع سعرين مختلفين. الحل إني أكتبها مرة واحدة في دالة وأناديها: function afterSale(price, percent) { return price - price * percent / 100; } وبعدين في كل مكان أكتب afterSale(200, 10) وترجّع 180. كده التعديل في سطر واحد، والاسم بيشرح الكود، وأقدر أجرّبها لوحدها.
+r: يذكر إن التعديل هيتكرر أو يتنسي | 1.5
+r: الحل دالة واحدة بتتنادى | 1
+r: الدالة بتاخد السعر والنسبة | 1
+r: فيها `return` بالحساب الصح | 1
+r: مثال نداء بناتجه | 0.5
+
+@q code js x
+اكتب `countBig(prices, limit)` بترجّع كام سعر في القايمة أكبر من `limit`.
+```start
+function countBig(prices, limit) {
+
+}
+```
+```sol
+function countBig(prices, limit) {
+  let n = 0;
+  for (const p of prices) {
+    if (p > limit) {
+      n++;
+    }
+  }
+  return n;
+}
+```
+t: countBig([15, 35, 30], 20) => 2
+t: countBig([15, 35, 30], 35) => 0
+t: countBig([], 5) => 0
+hint: ابدأ بعدّاد صفر، ولفّ على الأسعار.
+
+@lec القوايم والأوبجكت
+goal: تخزّن قايمة وتعدّل فيها ; توصف حاجة كاملة بأوبجكت ; تصفّي وتحوّل وتجمع
+vid: js 40 42 43 71 73 75 77 79 80
+vid: es6 7
+key: أول عنصر رقمه 0، و`length` بتقولك العدد.
+key: `push` بتزوّد في الآخر، و`includes` بتقولك موجود ولا لأ.
+key: الأوبجكت أسامي وقيم: `item.price`.
+key: `filter` بتصفّي، و`map` بتحوّل، و`reduce` بتلمّ في قيمة واحدة.
+key: `[...list]` نسخة جديدة. إنما `b = a` نفس القايمة باسم تاني.
+do: اعمل قايمة فيها 5 كتب، كل كتاب أوبجكت باسم وسعر، واطبع الأرخص من 100.
+do: احسب مجموع أسعارهم مرتين: مرة بحلقة، ومرة بـ`reduce`.
+lab: js
+```js
+const cart = [
+  { name: "شاي", price: 15 },
+  { name: "قهوة", price: 35 },
+];
+
+console.log(cart.map(x => x.name));
+console.log(cart.reduce((sum, x) => sum + x.price, 0));
+```
+
+@s code run | القايمة
+```js
+const menu = ["شاي", "قهوة", "كيك"];
+
+menu.push("عصير");
+console.log(menu[0], menu.length);
+console.log(menu.includes("كيك"));
+console.log(menu.indexOf("ميه"));
+```
+n: 3 | زوّد في الآخر
+n: 4 | أول واحد رقمه 0، والعدد بقى 4
+n: 6 | مش موجود، فرجّع `-1`
+
+@s code run | الأوبجكت: حاجة واحدة بكل تفاصيلها
+```js
+const item = {
+  name: "شاي",
+  price: 15,
+  hot: true,
+};
+
+item.price = 18;
+console.log(item.name, item.price);
+console.log(item.size);
+```
+n: 2 | الاسم قبل النقطتين، والقيمة بعدها
+n: 7 | `const` بتمنع تغيير `item` نفسه، مش اللي جواه
+n: 9 | اسم مش موجود بيرجّع `undefined`
+
+@s flow | خط إنتاج البيانات
+flow: القايمة كلها -> `filter` بيصفّي -> `map` بيحوّل -> `reduce` بيلمّ
+كل خطوة بتاخد قايمة، وبترجّع حاجة جديدة، من غير ما تبوّظ القايمة الأصلية.
+
+@s code run | التلاتة على سلة حقيقية
+```js
+const cart = [
+  { name: "شاي", price: 15 },
+  { name: "قهوة", price: 35 },
+  { name: "كيك", price: 30 },
+];
+
+const names = cart.map(x => x.name);
+const cheap = cart.filter(x => x.price < 32);
+const total = cart.reduce((sum, x) => sum + x.price, 0);
+
+console.log(names);
+console.log(cheap.length, total);
+```
+n: 7 | من كل صنف خُد الاسم: 3 دخلوا، 3 طلعوا
+n: 8 | سيب اللي الشرط معاه صح بس
+n: 9 | ابدأ من 0، وزوّد سعر كل واحد
+
+@s trace | `reduce` من جوه
+```js
+const prices = [15, 35, 30];
+
+const total = prices.reduce((sum, p) => {
+  return sum + p;
+}, 0);
+
+console.log(total);
+```
+`sum` هي اللي اتلمّ لحد دلوقتي، و`p` هو العنصر اللي عليه الدور.
+
+@s err run | نسختها؟ لأ، سمّيتها اسم تاني
+```js
+const a = ["شاي"];
+const b = a;
+
+b.push("قهوة");
+console.log(a);
+```
+```fix
+const a = ["شاي"];
+const b = [...a];
+
+b.push("قهوة");
+console.log(a);
+```
+quiet
+زوّدت في `b`، فـ`a` اتغيّرت معاها، لأنهم نفس القايمة. `[...a]` بتعمل قايمة جديدة بجد.
+
+@s code run | الترتيب ليه فخ
+```js
+const prices = [100, 15, 35];
+
+console.log([...prices].sort());
+console.log([...prices].sort((a, b) => a - b));
+
+const { name, price } = { name: "شاي", price: 15 };
+console.log(name, price);
+```
+n: 3 | من نفسها بترتّب كأنهم كلام، والواحد قبل التلاتة
+n: 4 | قول لها تقارن أرقام
+n: 6 | خُد القيم من الأوبجكت بأساميها في سطر
+
+@s ask | سؤال على الطاير
+الكود ده بيرجّع إيه؟
+```js
+[3, 1, 2]
+  .filter(x => x > 1)
+  .map(x => x * 10)
+```
+* `[30, 20]`
+- `[30, 10, 20]`
+- `50`
+> الأول اتصفّى الواحد، وبعدين كل اللي فضل اتضرب في 10، والترتيب زي ما هو.
+
+@q mcq run
+الكود ده هيطبع إيه؟
+```js
+const list = ["أ", "ب", "ج"];
+console.log(list[1], list.length);
+```
+* `ب 3`
+- `أ 3`
+- `ب 2`
+- `أ 2`
+> العدّ من 0، فرقم 1 هو التاني. و`length` عدد العناصر كلها.
+
+@q match
+وصّل كل دالة بشغلتها.
+~ `map` = تحوّل كل عنصر لحاجة تانية
+~ `filter` = تسيب اللي ينطبق عليه الشرط
+~ `reduce` = تلمّ القايمة في قيمة واحدة
+~ `includes` = تقولك موجود ولا لأ
+> `map` بترجّع نفس العدد، و`filter` ممكن ترجّع أقل.
+
+@q fill
+كمّل عشان يطبع مجموع الأسعار: 50
+```js
+const cart = [{ price: 15 }, { price: 35 }];
+const total = cart.reduce((sum, x) => sum + x.___, ___);
+console.log(total);
+```
+= price
+= 0
+> الصفر هو البداية اللي `sum` بتبدأ منها.
+
+@q out
+اكتب اللي هيتطبع بالظبط.
+```js
+const a = [1, 2];
+const b = a;
+b.push(3);
+console.log(a.length);
+```
+> `b` و`a` نفس القايمة، فالزيادة بانت في الاتنين.
+
+@q bug run
+المفروض يطبع أسامي الأصناف، بس بيطبع `[undefined, undefined]`. أنهي سطر؟
+```js
+const menu = [{ name: "شاي" }, { name: "كيك" }];
+const names = menu.map(x => x.title);
+console.log(names);
+```
+= 2
+fix: const names = menu.map(x => x.name);
+> الاسم جوه الأوبجكت `name`. لما تطلب اسم مش موجود بيرجّع `undefined` من غير خطأ.
+
+@q tf
+`[...list]` بتعمل __قايمة جديدة__ فيها نفس العناصر.
+= صح
+> فلو زوّدت في الجديدة، القديمة ما بتتغيّرش.
+
+@q order
+رتّب عشان يطبع: [50, 70]
+```js
+const prices = [20, 50, 70];
+const big = prices.filter(p => p > 30);
+console.log(big);
+```
+> القايمة الأول، وبعدها التصفية، وبعدها الطباعة.
+
+@q mcq
+عندك قايمة منتجات وعايز اللي سعرهم أقل من 100 بس. تستخدم إيه؟
+* `products.filter(p => p.price < 100)`
+- `products.map(p => p.price < 100)`
+- `products.push(p => p.price < 100)`
+- `products.includes(100)`
+> `map` هنا كانت هترجّع `true` و`false` لكل منتج، مش المنتجات نفسها.
+
+@q mcq x run
+الكود ده هيطبع إيه؟
+```js
+const x = [1, 2, 3, 4]
+  .filter(n => n % 2 === 0)
+  .map(n => n * n)
+  .reduce((a, b) => a + b, 0);
+console.log(x);
+```
+* `20`
+- `30`
+- `10`
+- `[4, 16]`
+> الزوجي 2 و4، ومربعهم 4 و16، ومجموعهم 20.
+
+@q out x
+اكتب اللي هيتطبع بالظبط.
+```js
+const user = { name: "سارة", city: "طنطا" };
+const { city } = user;
+user.city = "دمياط";
+console.log(city, user.city);
+```
+> `city` خدت القيمة وقتها. التغيير بعد كده في الأوبجكت بس.
+
+@q fill x
+كمّل عشان يترتّبوا من الصغير للكبير: `[9, 10, 200]`
+```js
+const n = [10, 9, 200];
+n.sort((a, b) => ___);
+console.log(n);
+```
+= a - b | a-b
+> من غيرها كانت هترتّبهم كأنهم كلام: 10 وبعدها 200 وبعدها 9.
+
+@q essay x
+اشرح `map` و`filter` و`reduce` لحد ما شافهمش قبل كده، بمثال واحد على قايمة طلبات مطعم.
+model: عندي قايمة طلبات، وكل طلب أوبجكت فيه اسم الصنف وسعره وهل اتوصّل. filter بتصفّي: orders.filter(o => o.done) تديني الطلبات اللي اتوصّلت بس، فممكن العدد يقل. map بتحوّل: orders.map(o => o.price) تديني قايمة أسعار بنفس العدد. reduce بتلمّ: prices.reduce((sum, p) => sum + p, 0) تديني رقم واحد هو إيراد اليوم. وينفع أركّبهم ورا بعض: صفّي، وحوّل، ولمّ.
+r: filter بتصفّي والعدد ممكن يقل | 1
+r: map بتحوّل ونفس العدد | 1
+r: reduce بترجّع قيمة واحدة | 1
+r: مثال واحد ماشي على التلاتة | 1
+r: كود صح لواحدة منهم على الأقل | 1
+
+@q code js x
+اكتب `cheapest(products)` بترجّع اسم أرخص منتج. ولو القايمة فاضية بترجّع `null`.
+```start
+function cheapest(products) {
+
+}
+```
+```sol
+function cheapest(products) {
+  if (products.length === 0) {
+    return null;
+  }
+  let best = products[0];
+  for (const p of products) {
+    if (p.price < best.price) {
+      best = p;
+    }
+  }
+  return best.name;
+}
+```
+t: cheapest([{ name: "شاي", price: 15 }, { name: "ميه", price: 7 }, { name: "كيك", price: 30 }]) => "ميه"
+t: cheapest([{ name: "قهوة", price: 35 }]) => "قهوة"
+t: cheapest([]) => null
+hint: افترض إن الأول هو الأرخص، ولفّ على الباقي.
+
+@hw 9 | عقل المتجر
+الدوال دي هي اللي هتشغّل متجرك في الآخر. من غير صفحة دلوقتي، كود بس.
+
+@q code js
+اكتب `cartTotal(cart)`: كل عنصر فيه `price` و`count`. ترجّع مجموع السعر × العدد.
+```start
+function cartTotal(cart) {
+
+}
+```
+```sol
+function cartTotal(cart) {
+  return cart.reduce((sum, x) => sum + x.price * x.count, 0);
+}
+```
+t: cartTotal([{ price: 15, count: 2 }, { price: 35, count: 1 }]) => 65
+t: cartTotal([{ price: 30, count: 3 }]) => 90
+t: cartTotal([]) => 0
+
+@q code js
+اكتب `search(products, text)`: ترجّع أسامي المنتجات اللي في اسمها `text`، بنفس الترتيب.
+```start
+function search(products, text) {
+
+}
+```
+```sol
+function search(products, text) {
+  return products
+    .filter(p => p.name.includes(text))
+    .map(p => p.name);
+}
+```
+t: search([{ name: "شاي أخضر" }, { name: "قهوة" }, { name: "شاي كشري" }], "شاي") => ["شاي أخضر", "شاي كشري"]
+t: search([{ name: "قهوة" }], "كيك") => []
+t: search([{ name: "كيك" }, { name: "ميه" }], "") => ["كيك", "ميه"]
+hint: الكلام كمان عنده `includes`.
+
+@q code js
+اكتب `addItem(cart, name)`: لو الصنف موجود زوّد `count` بتاعه واحد، ولو مش موجود ضيفه بـ`count: 1`. ورجّع السلة.
+```start
+function addItem(cart, name) {
+
+  return cart;
+}
+```
+```sol
+function addItem(cart, name) {
+  const old = cart.find(x => x.name === name);
+  if (old) {
+    old.count++;
+  } else {
+    cart.push({ name, count: 1 });
+  }
+  return cart;
+}
+```
+t: addItem([], "شاي") => [{ name: "شاي", count: 1 }]
+t: addItem([{ name: "شاي", count: 1 }], "شاي") => [{ name: "شاي", count: 2 }]
+t: addItem([{ name: "شاي", count: 2 }], "كيك") => [{ name: "شاي", count: 2 }, { name: "كيك", count: 1 }]
+hint: `cart.find(x => ...)` بترجّع أول عنصر ينطبق عليه الشرط، أو `undefined`.
+
+@q code js
+اكتب `byCategory(products)`: ترجّع أوبجكت فيه عدد المنتجات في كل قسم.
+```start
+function byCategory(products) {
+  const out = {};
+
+  return out;
+}
+```
+```sol
+function byCategory(products) {
+  const out = {};
+  for (const p of products) {
+    out[p.cat] = (out[p.cat] ?? 0) + 1;
+  }
+  return out;
+}
+```
+t: byCategory([{ cat: "سخن" }, { cat: "ساقع" }, { cat: "سخن" }]) => { "سخن": 2, "ساقع": 1 }
+t: byCategory([{ cat: "حلو" }]) => { "حلو": 1 }
+t: byCategory([]) => {}
+hint: `out[p.cat]` بتوصل للخانة اللي اسمها جوه متغير.
+
+@lec DOM: الكود يمسك الصفحة
+goal: تجيب أي عنصر من الصفحة ; تغيّر كلامه وشكله ; ترسم قايمة من بيانات
+vid: js 86 87 88 89 90 91 95 96 97
+key: `document.querySelector(".price")` بترجّع أول عنصر، أو `null` لو مفيش.
+key: `querySelectorAll` بترجّعهم كلهم، وتلف عليهم بـ`for...of`.
+key: `textContent` للكلام، و`classList` لتشغيل شكل أو إلغائه.
+key: `createElement` بتعمل عنصر، و`append` بتحطه في الصفحة.
+key: خلّي البيانات هي الأساس، والدالة ترسم منها.
+do: اعمل قايمة فيها 4 أصناف في JavaScript، وارسمها في `ul` فاضية.
+do: افتح الكونسول في أي موقع، واكتب `document.querySelector("h1").textContent`.
+lab: web js
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>المنيو</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>المنيو</h1>
+  <ul id="menu"></ul>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+```css
+li {
+  padding: 8px;
+}
+```
+```js
+const menu = ["شاي", "قهوة"];
+const list = document.querySelector("#menu");
+
+for (const name of menu) {
+  const li = document.createElement("li");
+  li.textContent = name;
+  list.append(li);
+}
+```
+
+@s tree | المتصفح بيحوّل الصفحة لأوبجكت
+tree: document
+tree:   head
+tree:     title
+tree:   body
+tree:     h1
+tree:     ul
+tree:       li
+tree:       li
+الشجرة دي اسمها DOM. كل فرع فيها أوبجكت، والكود بتاعك يقدر يقراه ويغيّره.
+
+@s code | هات العنصر، وغيّره
+```js
+const title = document.querySelector("h1");
+title.textContent = "منيو الشتا";
+
+const price = document.querySelector(".price");
+price.textContent = 15 * 2;
+```
+```+html
+<h1>المنيو</h1>
+<p>السعر: <b class="price">15</b> جنيه</p>
+```
+page: 340
+n: 1 | نفس محدّدات CSS: وسم، أو `.class`، أو `#id`
+n: 2 | الكلام القديم اتشال، والجديد اتحط مكانه
+n: 5 | السعر في HTML كان 15. الكود هو اللي غيّره
+
+@s code | الخصايص والشكل
+```js
+const img = document.querySelector("img");
+img.src = "img/coffee.jpg";
+img.alt = "فنجان قهوة";
+
+const p = document.querySelector("p");
+p.classList.add("sale");
+```
+```+html
+<img src="img/tea.jpg" alt="كوباية شاي" width="150">
+<p>خصم النهارده</p>
+```
+```+css
+.sale {
+  padding: 10px;
+  background: #b3261e;
+  color: white;
+}
+```
+page: 340
+n: 2 | أي خاصية في HTML ليها اسم في الكود
+n: 6 | الشكل متكتب في CSS، والكود بيشغّله بس
+`classList.remove` بتشيله، و`toggle` بتقلبه.
+
+@s err | مالقاش العنصر
+```js
+const t = document.querySelector(".titel");
+t.textContent = "منيو الشتا";
+```
+```fix
+const t = document.querySelector(".title");
+t.textContent = "منيو الشتا";
+```
+```+html
+<h1 class="title">المنيو</h1>
+```
+page: 340
+أشهر خطأ في الويب: المحدّد غلط، فرجع `null`، وإنت بتغيّر في حاجة مش موجودة.
+
+@s code | ارسم القايمة من البيانات
+```js
+const menu = [
+  { name: "شاي", price: 15 },
+  { name: "قهوة", price: 35 },
+  { name: "كيك", price: 30 },
+];
+const list = document.querySelector("#menu");
+
+for (const item of menu) {
+  const li = document.createElement("li");
+  li.textContent = `${item.name}: ${item.price} جنيه`;
+  list.append(li);
+}
+```
+```+html
+<h2>المنيو</h2>
+<ul id="menu"></ul>
+```
+page: 340
+n: 9 | عنصر جديد، لسه بره الصفحة
+n: 11 | دلوقتي دخل الصفحة
+زوّد صنف في القايمة، والصفحة تزيد لوحدها.
+
+@s code | كلهم مرة واحدة
+```js
+const prices = document.querySelectorAll(".price");
+
+for (const p of prices) {
+  if (Number(p.textContent) > 30) {
+    p.classList.add("high");
+  }
+}
+```
+```+html
+<p>شاي <b class="price">15</b></p>
+<p>قهوة <b class="price">35</b></p>
+<p>عصير <b class="price">45</b></p>
+```
+```+css
+.high {
+  color: #b3261e;
+}
+```
+page: 340
+n: 1 | قايمة فيها كل اللي عليهم `class="price"`
+n: 4 | الكلام اللي في الصفحة كلام، فحوّله رقم
+
+@s flow | البيانات هي الأساس
+flow: البيانات اتغيّرت -> نادي الدالة اللي بترسم -> الصفحة اتحدّثت
+ما تدوّرش على السعر في الصفحة عشان تحسب. البيانات عندك في الكود، والصفحة مجرد مراية ليها.
+
+@s ask | سؤال على الطاير
+الصفحة مفيهاش أي عنصر عليه `class="cart"`. إيه اللي هيرجع من `document.querySelector(".cart")`؟
+* `null`
+- `undefined`
+- قايمة فاضية
+> `querySelector` بترجّع `null`. و`querySelectorAll` هي اللي بترجّع قايمة فاضية.
+
+@q mcq
+عايز تجيب العنصر اللي عليه `id="total"`. تكتب إيه؟
+* `document.querySelector("#total")`
+- `document.querySelector(".total")`
+- `document.querySelector("total")`
+- `document.querySelector(id = "total")`
+> `#` للـ`id`، والنقطة للـ`class`، والاسم لوحده للوسم.
+
+@q fill
+كمّل عشان الكلام يبقى «السلة فاضية».
+```js
+const msg = document.querySelector("#msg");
+msg.___ = "السلة فاضية";
+```
+```+html
+<p id="msg">بنحمّل…</p>
+```
+= textContent | innerText
+> `textContent` بتغيّر الكلام اللي جوه العنصر.
+
+@q order
+رتّب عشان يظهر عنصر جديد «كيك» في القايمة.
+```js
+const list = document.querySelector("ul");
+const li = document.createElement("li");
+li.textContent = "كيك";
+list.append(li);
+```
+```+html
+<ul><li>شاي</li></ul>
+```
+> العنصر لازم يتعمل قبل ما يتكتب فيه أو يتحط في الصفحة.
+
+@q match
+وصّل كل سطر باللي بيعمله.
+~ `document.createElement("li")` = يعمل عنصر جديد بره الصفحة
+~ `list.append(li)` = يحط العنصر جوه القايمة
+~ `el.classList.toggle("open")` = يشغّل الشكل لو مطفي ويطفيه لو شغال
+~ `el.remove()` = يشيل العنصر من الصفحة
+> عمل العنصر حاجة، ودخوله الصفحة حاجة تانية.
+
+@q bug
+العنوان مش بيتغيّر، والكونسول فيه خطأ `null`. أنهي سطر؟
+```js
+const name = "كافيه النيل";
+const h = document.querySelector("#title");
+h.textContent = name;
+```
+```+html
+<h1 class="title">أهلًا</h1>
+```
+= 2
+fix: const h = document.querySelector(".title");
+> العنوان عليه `class` مش `id`، فالمحدّد لازم يبدأ بنقطة.
+
+@q tf
+`querySelectorAll` لو مالقتش حاجة بترجّع __`null`__.
+= غلط | قايمة فاضية
+> عشان كده تقدر تلف عليها من غير ما تطلّع خطأ.
+
+@q mcq
+الصفحة هتطلع إزاي بعد الكود ده؟
+```js
+const list = document.querySelector("ul");
+for (const n of [1, 2, 3]) {
+  const li = document.createElement("li");
+  li.textContent = n * 10;
+  list.append(li);
+}
+```
+```+html
+<ul></ul>
+```
+* 3 عناصر: 10 و20 و30
+- عنصر واحد فيه 30
+- 3 عناصر: 1 و2 و3
+- قايمة فاضية
+> كل لفّة عملت عنصر جديد وضافته، والرقم اتضرب في 10 قبل ما يتكتب.
+
+@q multi
+أنهي سطور بتغيّر شكل العنصر أو كلامه؟
+* `el.classList.add("big")`
+* `el.textContent = "تم"`
+* `el.style.color = "red"`
+- `el.textContent`
+- `document.querySelector(".big")`
+> آخر اتنين بيقروا بس، من غير ما يغيّروا حاجة.
+
+@q mcq x
+الصفحة فيها 3 فقرات `p`. الكود ده هيغيّر كام واحدة؟
+```js
+document.querySelector("p").textContent = "تم";
+```
+```+html
+<p>واحد</p>
+<p>اتنين</p>
+<p>تلاتة</p>
+```
+* الأولى بس
+- التلاتة
+- الأخيرة بس
+- ولا واحدة
+> `querySelector` بتجيب أول واحد. للكل استخدم `querySelectorAll` وحلقة.
+
+@q fill x
+كمّل عشان الشكل اللي في `.active` يشتغل على الزرار.
+```js
+const b = document.querySelector("button");
+b.___.___("active");
+```
+```+html
+<button>ابدأ</button>
+```
+```+css
+.active {
+  background: #0f6d5f;
+  color: white;
+}
+```
+= classList
+= add | toggle
+> الشكل في CSS، والكود بيشغّله ويطفيه.
+
+@q tf x
+العنصر اللي اتعمل بـ`createElement` بيظهر في الصفحة __لوحده على طول__.
+= غلط | لازم append | بعد append | لما نعمل append
+> بيفضل في الذاكرة لحد ما `append` تحطه في مكان.
+
+@q essay x
+ليه الأحسن إن البيانات تبقى في الكود والصفحة تترسم منها، بدل ما نقرا الأسعار من الصفحة نفسها؟ هات مثال.
+model: لأن الصفحة شكل بس، والكلام اللي فيها كلام مش أرقام: لو السعر مكتوب «15 جنيه» لازم أقصّه وأحوّله، ولو المصمم غيّر الشكل الكود هيقف. لما البيانات في قايمة products، الحساب والبحث والترتيب بيبقوا سهلين، ودالة render واحدة بترسم الصفحة من جديد. مثال: لما أمسح صنف، بشيله من القايمة وأنادي render، فالعدد والمجموع والقايمة كلهم يتحدّثوا مرة واحدة ومفيش حاجة تتنسي.
+r: الكلام اللي في الصفحة كلام مش أرقام ومحتاج تحويل | 1
+r: لو الشكل اتغيّر الكود هيبوظ | 1
+r: دالة واحدة بترسم من البيانات | 1.5
+r: مثال صح | 1.5
+
+@q code js x
+ارسم الطلبات في `#orders`: كل طلب `li` فيه الاسم والعدد كده: `شاي × 2`. واللي `done` بتاعه `true` ياخد `class="done"`. وفي `#left` اكتب عدد الطلبات اللي لسه.
+```start
+const orders = [
+  { name: "شاي", count: 2, done: true },
+  { name: "قهوة", count: 1, done: false },
+  { name: "كيك", count: 3, done: false },
+];
+```
+```sol
+const orders = [
+  { name: "شاي", count: 2, done: true },
+  { name: "قهوة", count: 1, done: false },
+  { name: "كيك", count: 3, done: false },
+];
+const list = document.querySelector("#orders");
+
+for (const o of orders) {
+  const li = document.createElement("li");
+  li.textContent = `${o.name} × ${o.count}`;
+  if (o.done) {
+    li.classList.add("done");
+  }
+  list.append(li);
+}
+
+const left = orders.filter(o => !o.done);
+document.querySelector("#left").textContent = left.length;
+```
+```+html
+<h2>الطلبات (<span id="left">0</span> لسه)</h2>
+<ul id="orders"></ul>
+```
+```+css
+.done {
+  color: gray;
+  text-decoration: line-through;
+}
+```
+page: 340
+p: 3 طلبات بالشكل المطلوب :: texts("#orders li") => ["شاي × 2", "قهوة × 1", "كيك × 3"]
+p: اللي خلص بس عليه `done` :: texts("#orders li.done") => ["شاي × 2"]
+p: عدد اللي لسه :: text("#left") => "2"
+
+@lec الأحداث والفورم
+goal: تخلّي الزرار يعمل حاجة ; تقرا اللي المستخدم كتبه وتتأكد منه ; تتعامل مع قايمة بتتغيّر
+vid: js 92 93 94 98 100
+key: `addEventListener("click", save)`: لما يحصل كذا، نادي كذا. من غير قوسين بعد الاسم.
+key: `event.preventDefault()` بتمنع الفورم يحمّل الصفحة من جديد.
+key: `input.value` دايمًا كلام. حوّلها بـ`Number()` قبل ما تحسب.
+key: قايمة بتتغيّر؟ حط المستمع على الأب، واعرف مين اتداس بـ`event.target.closest()`.
+key: الترتيب دايمًا: غيّر البيانات، وبعدها ارسم.
+do: اعمل زرارين + و−، وعدّاد ما ينزلش تحت الصفر.
+do: زوّد لأي فورم رسالة خطأ بالعربي لو الاسم فاضي.
+lab: web js
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>العدّاد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="n">0</h1>
+  <button id="plus">زوّد</button>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+```css
+button {
+  font-size: 18px;
+  padding: 12px 20px;
+}
+```
+```js
+let n = 0;
+
+document.querySelector("#plus").addEventListener("click", () => {
+  n++;
+  document.querySelector("#n").textContent = n;
+});
+```
+
+@s code | لما يدوس، اعمل
+```js
+let count = 0;
+const out = document.querySelector("#n");
+const plus = document.querySelector("#plus");
+
+function render() {
+  out.textContent = count;
+}
+
+plus.addEventListener("click", () => {
+  count++;
+  render();
+});
+```
+```+html
+<h1 id="n">0</h1>
+<button id="plus">زوّد واحد</button>
+```
+page: 320
+n: 9 | استنى دوسة، ونفّذ اللي جوه
+n: 10 | البيانات الأول
+n: 11 | وبعدها الرسم
+دوس على الزرار اللي في الصفحة وجرّب.
+
+@s seq | مين بينادي مين؟
+who: المستخدم | المتصفح | الكود بتاعك
+msg: 1>2 | دوسة على الزرار
+msg: 2>3 | `click` | فيه حد مستني؟
+msg: 3>3 | غيّر البيانات
+msg: 3>2 | ارسم من جديد
+الكود مش واقف مستني. المتصفح هو اللي بيناديه لما الحدث يحصل.
+
+@s code | اسمع الكتابة حرف حرف
+```js
+const input = document.querySelector("input");
+const out = document.querySelector("#hello");
+
+input.addEventListener("input", () => {
+  out.textContent = `أهلًا ${input.value}`;
+});
+```
+```+html
+<label>اسمك: <input></label>
+<p id="hello">أهلًا</p>
+```
+page: 340
+n: 4 | `input` بيحصل مع كل حرف
+n: 5 | `value` هي اللي مكتوب في الخانة دلوقتي
+
+@s code | الفورم: امنع، اتأكد، نفّذ
+```js
+const form = document.querySelector("form");
+const msg = document.querySelector("#msg");
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const people = Number(form.people.value);
+
+  if (people < 1 || people > 10) {
+    msg.textContent = "العدد من 1 لـ10 بس";
+    return;
+  }
+  msg.textContent = `حجزنا ترابيزة لـ${people}`;
+});
+```
+```+html
+<form>
+  <label>عدد الأفراد: <input name="people"></label>
+  <button>احجز</button>
+</form>
+<p id="msg"></p>
+```
+page: 340
+n: 5 | من غير السطر ده الصفحة هتتحمّل من جديد وتضيّع كل حاجة
+n: 6 | الخانة بتيجي بالـ`name` بتاعها، وقيمتها كلام
+n: 10 | الغلط يقف هنا، فالباقي ما يتنفّذش
+
+@s err | نادى الدالة بدل ما يسلّمها
+```js
+const msg = document.querySelector("#msg");
+const save = () => {
+  msg.textContent = "اتحفظ";
+};
+
+const b = document.querySelector("button");
+b.addEventListener("click", save());
+```
+```fix
+const msg = document.querySelector("#msg");
+const save = () => {
+  msg.textContent = "اتحفظ";
+};
+
+const b = document.querySelector("button");
+b.addEventListener("click", save);
+```
+```+html
+<button>احفظ</button>
+<p id="msg">لسه ما اتحفظش</p>
+```
+quiet
+page: 320
+`save()` بتشتغل دلوقتي حالًا، قبل أي دوسة. `save` من غير قوسين معناها: دي الدالة، ناديها إنت لما يحصل.
+
+@s code | مستمع واحد لقايمة كاملة
+```js
+const list = document.querySelector("ul");
+
+list.addEventListener("click", event => {
+  const b = event.target.closest(".del");
+  if (!b) return;
+  b.closest("li").remove();
+});
+```
+```+html
+<ul>
+  <li>شاي <button class="del">امسح</button></li>
+  <li>قهوة <button class="del">امسح</button></li>
+  <li>كيك <button class="del">امسح</button></li>
+</ul>
+```
+page: 320
+n: 3 | المستمع على الأب، مش على كل زرار
+n: 4 | مين اللي اتداس؟ أو مين الزرار اللي حواليه؟
+n: 6 | اطلع للصف اللي فيه الزرار، وشيله
+وبيشتغل كمان على أي عنصر هيتضاف بعدين.
+
+@s boxes | أحداث هتقابلها كتير
+box: click = دوسة بالماوس أو الصباع
+box: input = حرف اتكتب
+box: change = اختيار اتغيّر
+box: submit = الفورم اتبعت
+box: keydown = زرار في الكيبورد: `event.key`
+`submit` بيمسك زرار Enter كمان، فهو أحسن من `click` على زرار الفورم.
+
+@s ask | سؤال على الطاير
+كل ما تدوس «احجز» الصفحة بتفضى وترجع زي أول ما فتحت. إيه الناقص؟
+* `event.preventDefault()` في أول دالة الـ`submit`
+- `return false` في آخر الملف
+- `location.reload()`
+> المتصفح لوحده بيبعت الفورم ويحمّل الصفحة من جديد. السطر ده بيقوله سيبها عليا.
+
+@q mcq
+أنهي سطر بيشغّل `save` لما الزرار يتداس؟
+* `btn.addEventListener("click", save)`
+- `btn.addEventListener("click", save())`
+- `btn.addEventListener(save, "click")`
+- `btn.click = save()`
+> بتسلّم الدالة باسمها من غير قوسين، والمتصفح يناديها.
+
+@q fill
+كمّل عشان الصفحة ما تتحمّلش من جديد لما الفورم يتبعت.
+```js
+const form = document.querySelector("form");
+form.addEventListener("___", event => {
+  event.___();
+});
+```
+```+html
+<form>
+  <input aria-label="الاسم">
+  <button>ابعت</button>
+</form>
+```
+= submit
+= preventDefault
+> `submit` بيحصل بالزرار وبـEnter.
+
+@q match
+وصّل كل حدث بوقته.
+~ `click` = لما الزرار يتداس
+~ `input` = مع كل حرف بيتكتب
+~ `submit` = لما الفورم يتبعت
+~ `keydown` = لما زرار في الكيبورد ينزل
+> كلهم بيتسمعوا بنفس الطريقة: `addEventListener`.
+
+@q bug
+الزرار المفروض يزوّد واحد، بس كل دوسة بتلزق رقم: 01، وبعدها 011. أنهي سطر؟
+```js
+const out = document.querySelector("#n");
+const btn = document.querySelector("button");
+btn.addEventListener("click", () => {
+  out.textContent = out.textContent + 1;
+});
+```
+```+html
+<p id="n">0</p>
+<button>زوّد</button>
+```
+do: click("button") ; click("button")
+= 4
+fix:   out.textContent = Number(out.textContent) + 1;
+> `textContent` كلام، فـ`+` لزقت. الأحسن كمان تخزّن العدد في متغير.
+
+@q order
+رتّب عشان كل دوسة تزوّد العدد في الصفحة.
+```js
+let n = 0;
+const b = document.querySelector("button");
+b.addEventListener("click", () => {
+  n++;
+  b.textContent = n;
+});
+```
+```+html
+<button>0</button>
+```
+do: click("button") ; click("button")
+> العدد بره المستمع، ولو كان جوه كان هيرجع صفر مع كل دوسة.
+
+@q tf
+`input.value` لخانة `type="number"` بترجّع __رقم__.
+= غلط | كلام | string
+> كل اللي في الخانات كلام. حوّله بـ`Number()`.
+
+@q mcq
+قايمة مهام بتزيد وتنقص، وكل مهمة فيها زرار مسح. أحسن حل إيه؟
+* مستمع واحد على `ul`، ونعرف الزرار بـ`event.target.closest()`
+- مستمع على كل زرار وقت ما الصفحة تفتح
+- `onclick` في كل سطر HTML
+- نحمّل الصفحة من جديد بعد كل مسح
+> الزراير اللي هتتضاف بعدين مش هيبقى عليها مستمع. الأب موجود من الأول.
+
+@q mcq
+الدالة دي مين بيناديها؟
+```js
+btn.addEventListener("click", () => {
+  console.log("تم");
+});
+```
+* المتصفح، لما الزرار يتداس
+- الكود بتاعك، أول ما الصفحة تفتح
+- السيرفر
+- محدش، لازم تكتب اسمها
+> إنت سلّمتها للمتصفح، وهو اللي بيختار الوقت.
+
+@q mcq x
+دوست على الزرار مرتين. هيظهر إيه؟
+```js
+const b = document.querySelector("button");
+b.addEventListener("click", () => {
+  let n = 0;
+  n++;
+  b.textContent = n;
+});
+```
+```+html
+<button>ابدأ</button>
+```
+* 1
+- 2
+- 0
+- ابدأ
+> `n` بتتعرّف من جديد جوه كل دوسة، فدايمًا بتوصل لـ1.
+
+@q fill x
+كمّل عشان يعرف أنهي صف فيه الزرار اللي اتداس.
+```js
+const list = document.querySelector("ul");
+list.addEventListener("click", event => {
+  const row = event.___.___("li");
+  row.remove();
+});
+```
+```+html
+<ul>
+  <li>شاي <button>امسح</button></li>
+  <li>كيك <button>امسح</button></li>
+</ul>
+```
+= target
+= closest
+> `target` هو اللي اتداس بالظبط، و`closest` بتطلع لفوق لحد أول `li`.
+
+@q tf x
+لو المستمع على `form` بيسمع `submit`، زرار Enter جوه الخانة __هيشغّله كمان__.
+= صح
+> وده السبب إن `submit` أحسن من `click` على الزرار.
+
+@q essay x
+اشرح خطوات فورم تسجيل من أول ما المستخدم يدوس «سجّل» لحد ما يشوف رسالة، سواء كتب صح أو غلط.
+model: المستخدم بيدوس أو يضغط Enter، فالمتصفح بيطلّع حدث submit. المستمع بتاعي بيشتغل، وأول سطر event.preventDefault() عشان الصفحة ما تتحمّلش. بعدين بقرا القيم من الخانات بـvalue وأشيل المسافات بـtrim. بتأكد: الاسم مش فاضي، والإيميل فيه @، والسن رقم. لو فيه غلط بكتب رسالة واضحة جنب الخانة وأوقف بـreturn. لو كله تمام بضيف البيانات للقايمة أو أبعتها للسيرفر، وأرسم من جديد، وأفضّي الفورم، وأكتب رسالة إنه تم.
+r: حدث submit وpreventDefault | 1.5
+r: قراية القيم وتحويلها | 1
+r: شرط أو أكتر للتأكد | 1
+r: رسالة خطأ واضحة ووقوف | 1
+r: اللي بيحصل لما كله صح | 0.5
+
+@q code js x
+عدّاد الكمية: `#plus` يزوّد، و`#minus` ينقّص لكن ما ينزلش تحت 1، و`#total` فيها العدد × 35.
+```start
+let count = 1;
+```
+```sol
+let count = 1;
+const n = document.querySelector("#n");
+const total = document.querySelector("#total");
+
+function render() {
+  n.textContent = count;
+  total.textContent = count * 35;
+}
+
+document.querySelector("#plus").addEventListener("click", () => {
+  count++;
+  render();
+});
+
+document.querySelector("#minus").addEventListener("click", () => {
+  if (count > 1) {
+    count--;
+  }
+  render();
+});
+
+render();
+```
+```+html
+<h2>قهوة</h2>
+<button id="minus">−</button>
+<b id="n">1</b>
+<button id="plus">+</button>
+<p>الحساب: <span id="total">35</span> جنيه</p>
+```
+page: 320
+p: دوستين على + :: click("#plus") ; click("#plus") ; text("#n") + " " + text("#total") => "3 105"
+p: + وبعدها − :: click("#plus") ; click("#minus") ; text("#n") + " " + text("#total") => "1 35"
+p: ما ينزلش تحت 1 :: click("#minus") ; click("#minus") ; text("#n") => "1"
+p: بعد ما وقف عند 1، بيزيد عادي :: click("#minus") ; click("#plus") ; text("#n") => "2"
+hint: خلّي العدد في متغير، ودالة واحدة ترسم.
+
+@hw 11 | قايمة المهام
+مسألة مسألة هتبني تطبيق مهام كامل. HTML جاهز في كل واحدة.
+
+@q code js
+لما الفورم يتبعت: ضيف المهمة في آخر `#list` كـ`li`، وفضّي الخانة. ولو الخانة فاضية أو فيها مسافات بس، ما تضيفش حاجة.
+```start
+const form = document.querySelector("form");
+const list = document.querySelector("#list");
+```
+```sol
+const form = document.querySelector("form");
+const list = document.querySelector("#list");
+const input = document.querySelector("#task");
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) {
+    return;
+  }
+  const li = document.createElement("li");
+  li.textContent = text;
+  list.append(li);
+  input.value = "";
+});
+```
+```+html
+<form>
+  <input id="task" aria-label="مهمة جديدة">
+  <button>ضيف</button>
+</form>
+<ul id="list"></ul>
+```
+page: 340
+p: مهمتين ورا بعض :: type("#task", "ذاكر") ; submit("form") ; type("#task", "نام") ; submit("form") ; texts("#list li") => ["ذاكر", "نام"]
+p: الخانة بتفضى بعد الإضافة :: type("#task", "ذاكر") ; submit("form") ; value("#task") => ""
+p: مسافات بس ما تتضافش :: type("#task", "   ") ; submit("form") ; count("#list li") => 0
+hint: `trim()` بتشيل المسافات من الأول والآخر.
+
+@q code js
+دوسة على أي مهمة بتقلب `class="done"` عليها، وزرار `.del` بيمسحها. و`#left` فيها عدد اللي لسه ما خلصش. لازم يشتغل حتى على اللي يتضاف بعدين.
+```start
+const list = document.querySelector("#list");
+const left = document.querySelector("#left");
+```
+```sol
+const list = document.querySelector("#list");
+const left = document.querySelector("#left");
+
+function render() {
+  left.textContent = list.querySelectorAll("li:not(.done)").length;
+}
+
+list.addEventListener("click", event => {
+  const li = event.target.closest("li");
+  if (!li) {
+    return;
+  }
+  if (event.target.closest(".del")) {
+    li.remove();
+  } else {
+    li.classList.toggle("done");
+  }
+  render();
+});
+
+render();
+```
+```+html
+<p>فاضل <b id="left">0</b></p>
+<ul id="list">
+  <li><span>ذاكر</span> <button class="del">امسح</button></li>
+  <li><span>كُل</span> <button class="del">امسح</button></li>
+  <li><span>نام</span> <button class="del">امسح</button></li>
+</ul>
+```
+```+css
+.done span {
+  text-decoration: line-through;
+  color: gray;
+}
+```
+page: 340
+p: في الأول 3 :: text("#left") => "3"
+p: دوسة بتخلّصها :: click("#list li span") ; count("#list li.done") + " " + text("#left") => "1 2"
+p: دوستين بترجّعها :: click("#list li span") ; click("#list li span") ; count("#list li.done") => 0
+p: المسح بيشيل الصف بتاعه :: click("#list li:nth-child(2) .del") ; texts("#list li span") => ["ذاكر", "نام"]
+p: بيشتغل على اللي اتضاف بعدين :: $("#list").insertAdjacentHTML("beforeend", "<li><span>العب</span> <button class='del'>امسح</button></li>") ; click("#list li:last-child .del") ; count("#list li") => 3
+
+@q code js
+خانة البحث `#q`: مع كل حرف، سيب ظاهر بس اللي في اسمه المكتوب، وخبّي الباقي بـ`hidden`. ولو مفيش ولا نتيجة، أظهر `#none`.
+```start
+const q = document.querySelector("#q");
+```
+```sol
+const q = document.querySelector("#q");
+const none = document.querySelector("#none");
+const items = document.querySelectorAll("li");
+
+q.addEventListener("input", () => {
+  let found = 0;
+  for (const li of items) {
+    const ok = li.textContent.includes(q.value.trim());
+    li.hidden = !ok;
+    if (ok) {
+      found++;
+    }
+  }
+  none.hidden = found > 0;
+});
+```
+```+html
+<input id="q" aria-label="دوّر على صنف">
+<ul>
+  <li>شاي أخضر</li>
+  <li>قهوة</li>
+  <li>شاي كشري</li>
+</ul>
+<p id="none" hidden>مفيش حاجة بالاسم ده</p>
+```
+page: 340
+p: بيصفّي بالاسم :: type("#q", "شاي") ; $$("li").filter(e => seen(e.hidden ? "#zz" : "li")).length => 2
+p: الاسم اللي ظاهر هو المطلوب :: type("#q", "قهوة") ; $$("li").filter(e => !e.hidden).map(e => e.textContent) => ["قهوة"]
+p: رسالة لما مفيش نتيجة :: type("#q", "كيك") ; $("#none").hidden => false
+p: لما يمسح البحث كله يرجع :: type("#q", "كيك") ; type("#q", "") ; $$("li").filter(e => !e.hidden).length + " " + $("#none").hidden => "3 true"
+
+@q essay
+زميلك كاتب `document.querySelector("button").addEventListener("click", ...)`، والصفحة فيها 5 زراير، وزراير تانية بتتضاف بالكود. إيه اللي هيشتغل وإيه اللي لأ؟ واكتب حل يغطّي الكل.
+model: querySelector بتجيب أول زرار بس، فهو الوحيد اللي هيشتغل، والأربعة التانيين لأ. ولو استخدم querySelectorAll وحلقة، الخمسة هيشتغلوا، بس اللي بيتضافوا بعدين لأ، لأن المستمع اتحط قبل ما يتولدوا. الحل إن المستمع يبقى على الأب اللي موجود من الأول: list.addEventListener("click", event => { const b = event.target.closest("button"); if (!b) return; ... }). الدوسة على أي زرار بتطلع لفوق وتوصل للأب، فمستمع واحد بيكفي الكل.
+r: أول زرار بس هو اللي هيشتغل | 1
+r: حتى مع querySelectorAll الجديد مش هيشتغل | 1
+r: الحل مستمع على الأب | 1.5
+r: استخدام event.target أو closest | 1
+r: السبب: الحدث بيطلع للأب | 0.5
