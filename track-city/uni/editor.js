@@ -9,8 +9,8 @@ export const editor = ({ lang = 'py', value = '', file, on, label = 'اكتب ا
   const ta = h('textarea', { class: 'code', dir: 'ltr', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': label, 'data-gramm': 'false' }), under = h('div', { class: 'under', 'aria-hidden': 'true' }), nums = h('div', { class: 'nums', 'aria-hidden': 'true' });
   const say = h('span', { class: 'state', role: 'status' }), area = h('div', { class: 'area' }, nums, h('div', { class: 'pane' }, under, ta));
   const el = h('div', { class: 'ide edit' }, h('div', { class: 'cap', dir: 'ltr' }, h('i'), h('i'), h('i'), file && file.nodeType ? file : h('span', {}, file || fileOf(lang)), say), area, h('div', { class: 'keys', dir: 'ltr' }, ['⇥', ...keys].map(k => h('button', { type: 'button', tabindex: '-1', 'aria-label': k === '⇥' ? 'مسافة بداية السطر' : k, onpointerdown: e => { e.preventDefault(); ta.focus(); put(k === '⇥' ? pad : k); } }, k))));
-  let bad = 0, free = false;
-  const draw = () => { const t = ta.value, L = linesOf(paint(t, lang)); under.innerHTML = L.map((l, i) => `<div class="${i + 1 === bad ? 'bad' : ''}">${l || ' '}</div>`).join(''); nums.innerHTML = L.map((_, i) => `<div class="${i + 1 === bad ? 'bad' : ''}">${i + 1}</div>`).join(''); ta.rows = Math.max(rows, L.length + 1); };
+  let bad = 0, free = false, least = rows;
+  const draw = () => { const t = ta.value, L = linesOf(paint(t, lang)); under.innerHTML = L.map((l, i) => `<div class="${i + 1 === bad ? 'bad' : ''}">${l || ' '}</div>`).join(''); nums.innerHTML = L.map((_, i) => `<div class="${i + 1 === bad ? 'bad' : ''}">${i + 1}</div>`).join(''); ta.rows = Math.max(least, L.length + (least ? 1 : 0)); };
   const put = s => { if (!document.execCommand || !document.execCommand('insertText', false, s)) { ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); } };
   ta.value = value; draw();
   ta.addEventListener('input', () => { bad = 0; draw(); on && on(ta.value); });
@@ -27,7 +27,7 @@ export const editor = ({ lang = 'py', value = '', file, on, label = 'اكتب ا
   });
   const words = { waking: lang === 'py' ? 'بايثون بيصحى…' : `${langOf(lang).name} بيجهز…`, ready: '', off: '', dead: 'المشغّل واقف' }; const hear = (k, s) => { if (k === lang) say.textContent = words[s] || ''; }; onEngine(hear);
   ta.addEventListener('focus', () => warm(lang), { once: true });
-  return { el, ta, get value() { return ta.value; }, set value(v) { ta.value = v; bad = 0; draw(); on && on(v); }, mark: n => { bad = n || 0; draw(); } };
+  return { el, ta, get value() { return ta.value; }, set value(v) { ta.value = v; bad = 0; draw(); on && on(v); }, mark: n => { bad = n || 0; draw(); }, rest: () => { ta.disabled = true; least = 0; el.classList.add('rest'); $('.keys', el).remove(); draw(); } };
 };
 
 /* what a run gave: the printed text or the rows, and in plain words what went wrong */

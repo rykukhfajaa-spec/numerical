@@ -119,7 +119,7 @@ const kinds = {
   },
   /* who sends what to whom, in order */
   seq: s => {
-    const n = s.who.length, rows = s.m.map(([a, b, t, note], i) => h('li', { 'data-b': i, class: a === b ? 'own1' : b < a ? 'back' : 'go', style: { '--a': Math.min(a, b) - 1, '--l': Math.max(1, Math.abs(a - b)) } }, h('div', { class: 'hop' }, h('span', { dir: 'auto', html: rich(t) }), note ? h('small', { html: rich(note) }) : null, h('i', { 'aria-hidden': 'true' }))));
+    const n = s.who.length, rows = s.m.map(([a, b, t, note], i) => h('li', { 'data-b': i, class: a === b ? 'own1' : (b < a ? 'back' : 'go') + ((a + b - 1) / 2 / n < 0.42 ? ' lft' : (a + b - 1) / 2 / n > 0.58 ? ' rgt' : ''), style: { '--a': Math.min(a, b) - 1, '--l': Math.max(1, Math.abs(a - b)) } }, h('div', { class: 'hop' }, h('span', { dir: 'auto', html: rich(t) }), note ? h('small', { html: rich(note) }) : null, h('i', { 'aria-hidden': 'true' }))));
     return { el: h('div', {}, h('div', { class: 'seq', dir: 'ltr', style: { '--n': n } }, h('div', { class: 'who1' }, s.who.map(w => h('b', { dir: 'auto', html: rich(w) }))), h('div', { class: 'lanes', 'aria-hidden': 'true' }, s.who.map((_, i) => h('i', { style: { left: `${(i + 0.5) * 100 / n}%` } }))), h('ol', {}, rows)), p(s.p, s.m.length)), n: s.m.length - 1 + (s.p ? 1 : 0) };
   },
   /* the language courses */

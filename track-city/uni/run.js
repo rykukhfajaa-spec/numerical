@@ -21,8 +21,8 @@ const wake = kind => {
 const stop = (kind, j) => { const E = engines[kind]; E.w.terminate(); E.w = null; tell(kind, 'off'); E.jobs.splice(E.jobs.indexOf(j), 1); j.done({ slow: true }); if (E.jobs.length) { const N = wake(kind); E.jobs.forEach(x => N.w.postMessage(x.msg)); } };
 const job = (kind, msg) => new Promise(done => { let E; try { E = wake(kind); } catch (e) { done({ dead: String(e.message || e) }); return; } const j = { msg: { ...msg, id: ++E.n }, done }; E.jobs.push(j); E.w.postMessage(j.msg); });
 
-/* name: 'run' (code, input), 'check' (code, tests) or 'walk' (code, input) */
-export const program = (lang, name, ...args) => job(lang, { name, args });
+/* name: 'run' (code, input), 'check' (code, tests) or 'walk' (code, input). JavaScript also takes the answers of the server it talks to */
+export const program = (lang, name, ...args) => job(lang, { name, args: lang === 'js' ? args : args.slice(0, 2) });
 export const query = (make, sql) => job('sql', { make, sql });
 export const warm = kind => { if (HOW[kind]) try { wake(kind); } catch { /* the first run will say so */ } };
 

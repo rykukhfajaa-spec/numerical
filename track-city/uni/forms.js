@@ -61,7 +61,7 @@ export const register = ({ go, c, edit }) => {
   };
   const row = (t, hint, ...kids) => h('section', { class: 'fs' }, h('h2', {}, t), hint ? h('p', { class: 'mini' }, hint) : null, kids);
   const draw = () => {
-    const days1 = WEEK.map(d => [d, INITIAL[d], DAYS[d]]), days2 = h('div', {}), dayRow = () => days2.replaceChildren(pickRow('أيام المذاكرة', WEEK.map(d => [d, INITIAL[d], DAYS[d], F.days.includes(d)]), F.st, v => { F.st = v; paint(); }, { many: true, cls: 'seven' })); dayRow();
+    const named = d => [d, INITIAL[d], DAYS[d].replace('ال', '')], days1 = WEEK.map(named), days2 = h('div', {}), dayRow = () => days2.replaceChildren(pickRow('أيام المذاكرة', WEEK.map(d => [...named(d), F.days.includes(d)]), F.st, v => { F.st = v; paint(); }, { many: true, cls: 'seven' })); dayRow();
     const t0 = today(Date.now()), next = plus(sat(t0), 7), day = h('input', { type: 'date', id: 'uFrom', value: F.from, min: t0, 'aria-label': 'تاريخ البداية' }); day.addEventListener('change', () => { if (day.value && day.value >= t0) { F.from = day.value; paint(); } });
     const nm = h('input', { type: 'text', id: 'uName', class: 'hand', value: name, maxlength: '40', autocomplete: 'off', placeholder: 'اكتب اسمك' }); nm.addEventListener('input', () => { name = nm.value; });
     form.replaceChildren(...[

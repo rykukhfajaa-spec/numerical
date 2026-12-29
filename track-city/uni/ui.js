@@ -29,8 +29,10 @@ export const spokenText = el => { const c = el.cloneNode(true); c.querySelectorA
 /* course text: `code`, ‹foreign words›, __underlined__, ___ for a blank, and line breaks; everything else is shown as it is.
    Code is set aside first, so the underscores of `__init__` stay underscores */
 const GAP = '<span class="gap" role="img" aria-label="فراغ"></span>';
+/* Arabic words between quotes keep their place in a list that is read from left to right */
+const iso = c => /[\u0600-\u06ff]/.test(c) ? c.replace(/(&quot;|&#39;|"|')((?:(?!\1).)*[\u0600-\u06ff](?:(?!\1).)*)\1/g, '$1<bdi>$2</bdi>$1') : c;
 export const rich = s => {
-  const kept = [], text = esc(s || '').replace(/`([^`]+)`/g, (_, c) => `\u0001${kept.push(`<code dir="ltr"${c.length < 24 ? ' class="nb"' : ''}>${c.replace(/(^|[^_])_{3}(?!_)/g, `$1${GAP}`).replace(/ ⏎ |\n/g, '<br>')}</code>`) - 1}\u0001`);
+  const kept = [], text = esc(s || '').replace(/`([^`]+)`/g, (_, c) => `\u0001${kept.push(`<code dir="ltr" class="${c.length < 24 ? 'nb' : 'lb'}">${iso(c).replace(/(^|[^_])_{3}(?!_)/g, `$1${GAP}`).replace(/ ⏎ |\n/g, '<br>')}</code>`) - 1}\u0001`);
   return text.replace(/‹([^›]+)›/g, (_, w) => `<bdi dir="ltr"${/[\u3400-\u9fff]/.test(w) ? ' lang="zh"' : ''} class="fw${w.length < 24 ? ' nb' : ''}">${han(w)}</bdi>`).replace(/_{3}/g, GAP).replace(/__(.+?)__/g, '<u>$1</u>').replace(/ ⏎ |\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => kept[i]);
 };
 /* the same text as a plain label, for a screen reader */

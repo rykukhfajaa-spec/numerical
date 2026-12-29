@@ -100,7 +100,9 @@ export const course = async (file, fail) => {
       q.s = b.code.start || ''; q.sol = b.code.sol; if (!q.sol || !q.x) { fail(at, 'no solution or tests'); return q; }
       const got = async c => page ? (r => r.slow ? q.x.map(() => ({ ok: false, got: 'the page never answers' })) : r.value)(await testPage(partsOf(q, c), q.x, { api })) : check(G, c, q.x, api), said = e => e ? ' ' + errText(e) : '';
       (await got(q.sol)).forEach((r, i) => { if (!r.ok) fail(at, `solution fails test ${i + 1}: ${JSON.stringify(q.x[i])} got ${r.got}${said(r.err)}${said(r.page)}`); else if (r.page) fail(at, 'the solution page says' + said(r.page)); });
-      if ((await got(q.s)).every(r => r.ok)) fail(at, 'the starter already passes'); if (page) { if (!flags.includes('free')) await spelled(partsOf(q, q.sol), at); q.pg = await measure(partsOf(q, q.sol), q.pg || [[420]], at); }
+      const idle = await got(q.s), none = await got(''); if (idle.every(r => r.ok)) fail(at, 'the starter already passes');
+      /* tests that pass before he writes anything give no marks */
+      const all = q.x.map((_, i) => i), either = all.filter(i => idle[i].ok || none[i].ok), free = either.length < q.x.length ? either : all.filter(i => idle[i].ok); if (free.length) q.z = free; if (page) { if (!flags.includes('free')) await spelled(partsOf(q, q.sol), at); q.pg = await measure(partsOf(q, q.sol), q.pg || [[420]], at); }
       if (page !== q.x.some(x => x[0] === 'p')) fail(at, page ? 'a page needs page tests (p:)' : 'page tests need a page');
     } else if (k === 'sql') { q.s = b.code.start || ''; q.sol = b.code.sol; try { const r = Q(C.make, q.sol); q.a = r; if (!r.rows.length) fail(at, 'empty result'); } catch (e) { fail(at, e.message); } if (flags.includes('ord')) q.ord = 1; }
     else if (k === 'essay') { if (!q.model || !q.r) fail(at, 'no model answer or rubric'); }
