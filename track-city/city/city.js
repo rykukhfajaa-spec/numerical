@@ -1,4 +1,4 @@
-/* The whole city: island, streets, two trains, sea, clouds, the ten landmarks, the monument and the big letters.
+/* The whole city: island, streets, two trains, sea, clouds, one landmark for every stop, the monument and the big letters.
    City.start(options) returns the handles the page uses: setTheme, setShare, setLogo, setTour, replay, stop. */
 (() => {
   const T = window.THREE, { Kit, plaster, glow, rng } = window.CityKit, L = window.CityLandmarks;
@@ -6,15 +6,16 @@
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
   const back = t => { t = clamp(t); const q = t - 1; return 1 + 2.4 * q * q * q + 1.4 * q * q; };
-  const RING = 40, LAND = 59, ISLE = 90;
-  const angleOf = i => (198 + i * 36) * D;                      // first district sits at the back, then round to the left
+  const RING = 40, LAND = 59, ISLE = 90; let N = 10;
+  /* districts run round from the back to the left. The front stays free for the big letters, and an odd count puts the last district at the back, facing them */
+  const angleOf = i => (180 + (i + (N % 2 ? 1 : 0.5)) * 360 / N) * D;
   const coast = a => ISLE * (1 + 0.04 * sin(3 * a + 1) + 0.028 * sin(5 * a + 2.2) + 0.014 * sin(9 * a));
 
   const DAY = { top: '#7cc7da', low: '#e4f4f1', sea: '#2a9fad', shoal: '#8fdcd3', foam: '#ffffff', sun: '#fff1d8', sunI: 2.5, sky: '#ffffff', gnd: '#b4cbbd', hemi: 2.0, glow: 0.0, win: '#6e93a0', lit: 0.55, dim: 0, cloud: '#ffffff', stars: 0, fog: [130, 640] };
   const NIGHT = { top: '#03161d', low: '#1c4f55', sea: '#072f38', shoal: '#17656a', foam: '#7fd6cc', sun: '#9fd4e6', sunI: 0.75, sky: '#5f9fb0', gnd: '#10312f', hemi: 0.55, glow: 0.42, win: '#0c272d', lit: 1.9, dim: 0.17, cloud: '#3f757c', stars: 1, fog: [120, 560] };
 
   function start(o) {
-    const canvas = o.canvas, stops = o.stops, still = !!o.still;
+    const canvas = o.canvas, stops = o.stops, still = !!o.still; N = stops.length;
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: still });
     renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.NeutralToneMapping;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -65,7 +66,7 @@
     const slab = (off, y, h, c) => land.add(new T.ExtrudeGeometry(blob(off), { depth: h, bevelEnabled: false, curveSegments: 1 }).rotateX(-Math.PI / 2), c, new T.Matrix4().makeTranslation(0, y, 0));
     slab(0, -2.4, 1.9, '#e7d7ae'); slab(-2.6, -0.6, 0.5, '#93c795'); slab(-6.5, -0.2, 0.22, '#e8ebe3');
     land.disc(0, 0.05, 0, 14.2, '#f6f7f3', 64).ring(0, 0.07, 0, 12.6, 13.2, '#e5412d', 90);
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < N; i++) {
       const a = angleOf(i), c = stops[i].hue; land.push(0, 0, 0, a);
       land.box(0, 0.03, 31, 5.4, 0.03, 34, '#f8f8f5').box(-2.35, 0.05, 31, 0.22, 0.03, 34, c).box(2.35, 0.05, 31, 0.22, 0.03, 34, c);
       land.disc(0, 0.06, LAND, 11.6, '#f8f8f5', 56).ring(0, 0.08, LAND, 10.9, 11.25, c, 72); land.pop();
@@ -76,7 +77,7 @@
     const landMesh = land.mesh(mat, false); city.add(landMesh);
 
     /* ---- buildings ---- */
-    const r = rng(20), B = [], RF = [], TR = [], near = (x, z) => { let m = 0, d = 1e9; for (let i = 0; i < 10; i++) { const a = angleOf(i), q = Math.hypot(x - sin(a) * LAND, z - cos(a) * LAND); if (q < d) { d = q; m = i; } } return [m, d]; };
+    const r = rng(20), B = [], RF = [], TR = [], near = (x, z) => { let m = 0, d = 1e9; for (let i = 0; i < N; i++) { const a = angleOf(i), q = Math.hypot(x - sin(a) * LAND, z - cos(a) * LAND); if (q < d) { d = q; m = i; } } return [m, d]; };
     const roofs = { german: '#c65a3e', french: '#6d8798', spanish: '#dc9261', italian: '#c96f4c', chinese: '#4e6268', english: '#8f5c49' };
     for (let q = 17.5; q < 88; q += 4.5) {
       const n = Math.floor(PI2 * q / 4.6), off = r() * 6;
@@ -124,7 +125,7 @@
     RF.forEach((b, i) => { put(hips, i, b); hips.setColorAt(i, b.c); }); hips.castShadow = hips.receiveShadow = true; hips.frustumCulled = false; city.add(hips);
 
     /* ---- trees ---- */
-    for (let i = 0; i < 10; i++) { const a = angleOf(i), ca = cos(a), sa = sin(a);
+    for (let i = 0; i < N; i++) { const a = angleOf(i), ca = cos(a), sa = sin(a);
       for (let q = 17; q < 47; q += 3.3) if (Math.abs(q - RING) > 3.4) for (const s of [-1, 1]) TR.push([sa * q + ca * s * 3.6, ca * q - sa * s * 3.6, 0.72 + r() * 0.25, r()]);
       for (let j = 0; j < 14; j++) { const b = j / 14 * PI2 + 0.2, x = sa * LAND + sin(b) * 12.4, z = ca * LAND + cos(b) * 12.4; if (Math.hypot(x, z) > 50) TR.push([x, z, 0.8 + r() * 0.5, r()]); } }
     for (let i = 0; i < 170; i++) { const a = r() * PI2, q = coast(a) - 4.6 - r() * 2.6; if (!(cos(a) * q > 70 && Math.abs(sin(a) * q) < 36)) TR.push([sin(a) * q, cos(a) * q, 0.7 + r() * 0.7, r()]); }
@@ -133,13 +134,13 @@
     const treeAt = (i, s) => trees.setMatrixAt(i, M.compose(P.set(TR[i][0], 0, TR[i][1]), Q.setFromAxisAngle(Y, TR[i][3] * 6), S.setScalar(Math.max(0.0001, TR[i][2] * s))));
     TR.forEach((t, i) => { treeAt(i, 1); trees.setColorAt(i, greens[t[3] > 0.95 ? 4 : Math.floor(t[3] * 4.2) % 4]); }); trees.castShadow = true; trees.frustumCulled = false; city.add(trees);
 
-    /* ---- the elevated double track with ten stations ---- */
+    /* ---- the elevated double track, with a station for every district ---- */
     const way = new Kit(), lath = (pts, c) => way.add(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), 140), c);
     const sign = new T.CylinderGeometry(1, 1, 1, 20).rotateX(Math.PI / 2).toNonIndexed();
     const H = 4.4; lath([[RING - 2.3, H - 0.55], [RING + 2.3, H - 0.55], [RING + 2.3, H], [RING - 2.3, H], [RING - 2.3, H - 0.55]], '#f5f6f2');
     for (const q of [-1.65, -0.65, 0.65, 1.65]) lath([[RING + q - 0.07, H], [RING + q + 0.07, H], [RING + q + 0.07, H + 0.1], [RING + q - 0.07, H + 0.1]], '#3f5a60');
-    for (let i = 0; i < 40; i++) { const a = angleOf(0) + (i + 0.5) * 9 * D; way.push(sin(a) * RING, 0, cos(a) * RING, a).box(0, 0, 0, 0.7, H - 1.1, 1.3, '#e4e7e0').slab(0, H - 1.15, 0, [[-0.4, 0], [0.4, 0], [0.4, 0.6], [-0.4, 0.6]], 3.4, '#e4e7e0').pop(); }
-    for (let i = 0; i < 10; i++) { const a = angleOf(i), c = stops[i].hue; way.push(sin(a) * RING, H, cos(a) * RING, a);
+    for (let i = 0; i < 4 * N; i++) { const a = angleOf(0) + (i + 0.5) * 90 / N * D; way.push(sin(a) * RING, 0, cos(a) * RING, a).box(0, 0, 0, 0.7, H - 1.1, 1.3, '#e4e7e0').slab(0, H - 1.15, 0, [[-0.4, 0], [0.4, 0], [0.4, 0.6], [-0.4, 0.6]], 3.4, '#e4e7e0').pop(); }
+    for (let i = 0; i < N; i++) { const a = angleOf(i), c = stops[i].hue; way.push(sin(a) * RING, H, cos(a) * RING, a);
       for (const s of [-1, 1]) { way.box(0, -0.3, s * 3.0, 10.4, 0.55, 1.5, '#f5f6f2').box(0, 0.25, s * 2.35, 10.4, 0.05, 0.2, c);
         for (const x of [-4.3, 4.3]) { way.box(x, 0.25, s * 3.45, 0.14, 1.9, 0.14, '#3f5a60').slab(x, 2.1, s * 3.1, [[-0.75 * s, 0], [0.7 * s, 0.25], [0.7 * s, 0.37], [-0.75 * s, 0.12]], 1.9, c, Math.PI / 2); }
         way.at(sign, c, 0, 1.75, s * 3.6, 0.55, 0.55, 0.16).at(sign, '#ffffff', 0, 1.75, s * 3.6, 0.33, 0.33, 0.2).box(0, 0.2, s * 3.6, 0.1, 1.2, 0.1, '#3f5a60'); }
@@ -152,7 +153,7 @@
     const car = (i, a, q) => cars.setMatrixAt(i, M.compose(P.set(sin(a) * q, H + 0.05, cos(a) * q), Q.setFromAxisAngle(Y, a + Math.PI / 2), S.setScalar(1)));
 
     /* ---- landmarks and the monument ---- */
-    const marks = stops.slice(0, 10).map((s, i) => { const m = L[s.id](), a = angleOf(i); m.group.position.set(sin(a) * LAND, 0.05, cos(a) * LAND); m.group.rotation.y = a + Math.PI; city.add(m.group); return m; });
+    const marks = stops.map((s, i) => { const m = L[s.id](), a = angleOf(i); m.group.position.set(sin(a) * LAND, 0.05, cos(a) * LAND); m.group.rotation.y = a + Math.PI; city.add(m.group); return m; });
     const monument = L.monument(); city.add(monument.group);
     const ripple = new T.Mesh(new T.RingGeometry(0.94, 1, 90).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#e5412d', transparent: true, opacity: 0, depthWrite: false })); ripple.position.y = 0.2; city.add(ripple);
 
@@ -171,8 +172,8 @@
     const poolG = new T.CircleGeometry(1, 40).rotateX(-Math.PI / 2), poolU = { uK: { value: 0 } };
     const pools = new T.InstancedMesh(poolG, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: 2, uniforms: poolU,
       vertexShader: 'varying vec2 vU; varying vec3 vC; void main(){ vU = position.xz; vC = instanceColor; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying vec2 vU; varying vec3 vC; uniform float uK; void main(){ float d = 1.0 - length(vU); gl_FragColor = vec4(vC * d * d * uK, 1.0); }' }), 11);
-    for (let i = 0; i < 11; i++) { const a = angleOf(i), q = i < 10 ? LAND : 0, z = i < 10 ? 15 : 19; pools.setMatrixAt(i, M.compose(P.set(sin(a) * q, 0.3, cos(a) * q), Q.identity(), S.set(z, 1, z))); pools.setColorAt(i, new T.Color(i < 10 ? stops[i].hue : '#ffd9b0').lerp(new T.Color('#ffe9c9'), 0.45)); }
+      fragmentShader: 'varying vec2 vU; varying vec3 vC; uniform float uK; void main(){ float d = 1.0 - length(vU); gl_FragColor = vec4(vC * d * d * uK, 1.0); }' }), N + 1);
+    for (let i = 0; i <= N; i++) { const a = angleOf(i), q = i < N ? LAND : 0, z = i < N ? 15 : 19; pools.setMatrixAt(i, M.compose(P.set(sin(a) * q, 0.3, cos(a) * q), Q.identity(), S.set(z, 1, z))); pools.setColorAt(i, new T.Color(i < N ? stops[i].hue : '#ffd9b0').lerp(new T.Color('#ffe9c9'), 0.45)); }
     pools.frustumCulled = false; city.add(pools);
     letters.forEach((m, i) => { m.userData.delay = 2.5 + (m.userData.dot ? 0.55 : 0) + (1 - (m.position.x + 32) / 64) * 0.7; });
 
@@ -195,19 +196,19 @@
       glow.value = p.glow; lit.uWin.value.set(p.win); lit.uLit.value = p.lit; lit.uDim.value = p.dim; cloudMat.color.set(p.cloud); cloudMat.emissive.set(p.cloud); cloudMat.emissiveIntensity = p.stars ? 0.1 : 0.2; poolU.uK.value = p.stars * 0.95; pools.visible = p.stars > 0; letterMat.emissive.set('#f4513a'); letterMat.emissiveIntensity = p.stars * 0.42; dirty = true; };
     const setShare = (id, v) => { const k = stops.findIndex(s => s.id === id); if (k < 0) return; B.forEach((b, i) => { if (b.k === k) hue[i * 4 + 3] = clamp(v) * 0.94; }); boxG.attributes.aHue.needsUpdate = true; dirty = true; };
 
-    /* ---- camera: hero, square, ten stops, overview ---- */
+    /* ---- camera: hero, square, every stop, overview ---- */
     const V = (x, y, z) => new T.Vector3(x, y, z); let W = 1, HH = 1, tall = false, spin = 0, spinTo = 0, tour = 0, dirty = true;
     const eye = V(0, 0, 0), look = V(0, 0, 0), eA = V(0, 0, 0), lA = V(0, 0, 0);
     const pose = (j, e, l) => {   // one resting place
-      if (j <= 0 || j >= 12) { if (tall) { const z = 1 + liftA / HH * 0.42; e.set(0, 176 * z, 262 * z); l.set(0, 4, 26); } else { const z = 1 + liftA / HH * 0.9; e.set(0, 78 * z, 200 * z); l.set(0, 6, 14); } return; }
+      if (j <= 0 || j >= N + 2) { if (tall) { const z = 1 + liftA / HH * 0.42; e.set(0, 176 * z, 262 * z); l.set(0, 4, 26); } else { const z = 1 + liftA / HH * 0.9; e.set(0, 78 * z, 200 * z); l.set(0, 6, 14); } return; }
       if (j === 1) { if (tall) { e.set(0, 21, 47); l.set(0, 6, 0); } else { e.set(0, 15.5, 33); l.set(0, 6.4, 0); } return; }
       const a = angleOf(j - 2), top = marks[Math.round(j) - 2] ? marks[Math.round(j) - 2].top : 14, q = tall ? 2 : 20; e.set(sin(a) * q, tall ? 23 : 17.5, cos(a) * q); l.set(sin(a) * LAND, 1.6 + top * 0.32, cos(a) * LAND); };
     const place = u => {
-      const j = Math.floor(clamp(u, 0, 11.999)), f = u - j, t = smooth((f - 0.2) / 0.6);
+      const j = Math.floor(clamp(u, 0, N + 1.999)), f = u - j, t = smooth((f - 0.2) / 0.6);
       pose(j, eye, look); pose(j + 1, eA, lA);
-      if (j >= 2 && j < 11) { const a0 = angleOf(j - 2), a = a0 + t * 36 * D, q = tall ? 2 : 20, h = mix(eye.y, eA.y, t) + sin(t * Math.PI) * 1.5; eye.set(sin(a) * q, h, cos(a) * q); look.set(sin(a) * LAND, mix(look.y, lA.y, t) , cos(a) * LAND); }
-      else { const hop = j === 1 ? 12 : j === 11 ? 10 : 0; eye.lerp(eA, t); eye.y += sin(t * Math.PI) * hop; look.lerp(lA, j === 1 ? smooth(t * 0.9 + 0.1 * t) : t); if (j === 1) { const g = clamp(t * 1.25); look.y = mix(6.4, lA.y, g); } }
-      const far = j === 0 ? 1 - t : j === 11 ? t : 0, side = o.side ? o.side(u) : 0;
+      if (j >= 2 && j < N + 1) { const a0 = angleOf(j - 2), a = a0 + t * 360 / N * D, q = tall ? 2 : 20, h = mix(eye.y, eA.y, t) + sin(t * Math.PI) * 1.5; eye.set(sin(a) * q, h, cos(a) * q); look.set(sin(a) * LAND, mix(look.y, lA.y, t) , cos(a) * LAND); }
+      else { const hop = j === 1 ? 12 : j === N + 1 ? 10 : 0; eye.lerp(eA, t); eye.y += sin(t * Math.PI) * hop; look.lerp(lA, j === 1 ? smooth(t * 0.9 + 0.1 * t) : t); if (j === 1) { const g = clamp(t * 1.25); look.y = mix(6.4, lA.y, g); } }
+      const far = j === 0 ? 1 - t : j === N + 1 ? t : 0, side = o.side ? o.side(u) : 0;
       return { hero: far, side };
     };
     /* cover: how much of a tall screen the card of each stop hides from below; the landmark is centred in what is left */
@@ -231,7 +232,7 @@
 
     /* ---- labels over the landmarks ---- */
     const pin = V(0, 0, 0); let pins = o.pins || [], spots = [];
-    const placePins = hero => { spots = []; const boxes = []; const list = marks.map((m, i) => { const a = angleOf(i) + spin; pin.set(sin(a) * LAND, m.top + 3.2, cos(a) * LAND); const d = pin.distanceTo(camera.position); pin.project(camera); const x = (pin.x + 1) / 2 * W, y = (1 - pin.y) / 2 * HH; pin.set(sin(a) * LAND, m.top * 0.45, cos(a) * LAND).project(camera); spots.push({ i, x: (pin.x + 1) / 2 * W, y: (1 - pin.y) / 2 * HH, d, r: Math.max(26, HH * 11 / d) }); return { i, x, y, d }; }).sort((a, b) => a.d - b.d);
+    const placePins = hero => { spots = []; const boxes = []; const list = marks.map((m, i) => { const a = angleOf(i) + spin; pin.set(sin(a) * LAND, m.top + 3.2, cos(a) * LAND); const d = pin.distanceTo(camera.position); pin.project(camera); const x = (pin.x + 1) / 2 * W, y = (1 - pin.y) / 2 * HH; pin.set(sin(a) * LAND, m.top * 0.45, cos(a) * LAND).project(camera); spots.push({ i, x: (pin.x + 1) / 2 * W, y: (1 - pin.y) / 2 * HH, d, r: Math.max(26, HH * 11 / d) }); return { i, x, y, d }; }).sort((a, b) => (b.i === o.first) - (a.i === o.first) || a.d - b.d);
       for (const q of list) { const el = pins[q.i]; if (!el) continue; const w = (el._w || (el._w = el.offsetWidth || 80)) / 2 + 3, out = q.x < w + 4 || q.x > W - w - 4 || q.y < (o.topSafe || 70) || q.y > HH * (tall ? 0.7 : 0.86); const hit = !out && boxes.some(b => Math.abs(b[0] - q.x) < b[2] + w && Math.abs(b[1] - q.y) < 40); const show = hero > 0.55 && intro < 0 && !out && !hit; if (show) boxes.push([q.x, q.y, w]); el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translate(-50%,-100%)`; if (el._on !== show) { el._on = show; el.classList.toggle('on', show); el.tabIndex = show ? 0 : -1; el.setAttribute('aria-hidden', String(!show)); } } };
 
     /* ---- frame ---- */
@@ -242,13 +243,13 @@
       if (intro >= 0) { intro += beat; if (intro >= INTRO) finish(); else { rise(intro); part(intro); if (!small || shadowTick++ % 3 === 0) renderer.shadowMap.needsUpdate = true; } }
       seaU.uT.value = clock; clouds.rotation.y = clock * 0.0035; spin += (spinTo - spin) * Math.min(1, dt * 7);
       let hero = 1; if (intro >= 0) introCam(intro); else hero = place(tour).hero;
-      const outward = intro < 0 && tour > 1.62 && tour < 11.2; if (sign3.visible === outward) sign3.visible = !outward;
+      const outward = intro < 0 && tour > 1.62 && tour < N + 1.2; if (sign3.visible === outward) sign3.visible = !outward;
       city.rotation.y = spin * hero; const g = pal.now.fog;   // the free turn belongs to the first view only
       const thick = intro >= 0 ? smooth((intro - 0.5) / 2.3) : 1; scene.fog.near = mix(6, g[0], thick) * (tall && hero > 0.5 ? 1.75 : 1); scene.fog.far = mix(120, g[1], thick) * (tall && hero > 0.5 ? 1.5 : 1); seaU.uNear.value = scene.fog.near; seaU.uFar.value = scene.fog.far;
       camera.position.copy(eye); sky.position.copy(eye); camera.lookAt(look); shift(hero); camera.updateMatrixWorld();
       // the outer train follows the reader, the inner one runs by itself
-      const want = tour <= 2 ? angleOf(0) - (2 - tour) * 0.12 : angleOf(clamp(Math.floor(tour) - 2 + smooth((tour - Math.floor(tour) - 0.2) / 0.6), 0, 9)); trainNow.a += (want - trainNow.a) * Math.min(1, dt * 5);
-      const w = clock * 0.055, own = -(w + 0.085 * sin(10 * w)); for (let i = 0; i < 5; i++) { car(i, trainNow.a + (2 - i) * 0.0965, RING + 1.15); car(5 + i, own + i * 0.099, RING - 1.15); } cars.instanceMatrix.needsUpdate = true;
+      const want = tour <= 2 ? angleOf(0) - (2 - tour) * 0.12 : angleOf(clamp(Math.floor(tour) - 2 + smooth((tour - Math.floor(tour) - 0.2) / 0.6), 0, N - 1)); trainNow.a += (want - trainNow.a) * Math.min(1, dt * 5);
+      const w = clock * 0.055, own = -(w + 0.85 / N * sin(N * w)); for (let i = 0; i < 5; i++) { car(i, trainNow.a + (2 - i) * 0.0965, RING + 1.15); car(5 + i, own + i * 0.099, RING - 1.15); } cars.instanceMatrix.needsUpdate = true;
       BO.forEach((b, i) => { const a = b[0] + clock * b[2]; boats.setMatrixAt(i, M.compose(P.set(sin(a) * b[1], -1.95 + sin(clock * 1.3 + i) * 0.12, cos(a) * b[1]), Q.setFromAxisAngle(Y, a + (b[2] > 0 ? 0 : Math.PI)), S.setScalar(b[3]))); }); boats.instanceMatrix.needsUpdate = true;
       balloons.forEach((m, i) => { const b = m.userData; m.position.set(b[0] + sin(clock * 0.07 + i) * 5, b[1] + sin(clock * 0.35 + i * 2) * 1.2, b[2]); });
       marks.forEach(m => m.tick && m.tick(clock)); if (!o.freeze) monument.tick(clock);
@@ -266,7 +267,7 @@
     if (still) { pause(); }
     return {
       setTheme: n => { paint(n ? NIGHT : DAY); if (!running) draw(performance.now()); }, setShare, setPins: p => { pins = p; }, setLift: (a, b, c) => { liftA = a; liftB = b; cover = c || []; dirty = true; }, resize: () => { size(); if (!running) draw(performance.now()); },
-      setTour: u => { tour = clamp(u, 0, 12); if (!running) draw(performance.now()); }, turn: d => { spinTo += d; if (calm) { spin = spinTo; draw(performance.now()); } },
+      setTour: u => { tour = clamp(u, 0, N + 2); if (!running) draw(performance.now()); }, turn: d => { spinTo += d; if (calm) { spin = spinTo; draw(performance.now()); } },
       setLogo: url => { if (!url) { monument.setLogo(null); dirty = true; return; } new T.TextureLoader().load(url, tx => { tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4; const im = tx.image, q = im.width / im.height; if (q > 1) { tx.repeat.set(1, q); tx.offset.set(0, (1 - q) / 2); } else { tx.repeat.set(1 / q, 1); tx.offset.set((1 - 1 / q) / 2, 0); } monument.setLogo(tx); dirty = true; if (!running) draw(performance.now()); }); },
       pick: (x, y) => { let best = null; for (const s of spots) if (Math.hypot(s.x - x, s.y - y) < s.r && (!best || s.d < best.d)) best = s; return best ? best.i : -1; },
       skip: () => { if (intro >= 0) finish(); }, replay, play, pause, get playing() { return intro >= 0; }, draw: () => draw(performance.now()), at: t => { intro = t; rise(t); part(t); renderer.shadowMap.needsUpdate = true; draw(last + 0.0001); }, info: () => ({ tris: renderer.info.render.triangles, calls: renderer.info.render.calls, buildings: B.length, trees: TR.length, ratio }),

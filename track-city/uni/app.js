@@ -29,7 +29,7 @@ const room = async p => { const v = await p; return v.el.classList.contains('roo
 const dress = ({ c, k }) => {
   const root = document.documentElement; root.toggleAttribute('data-hall', !c); $('#top').hidden = !c; if (!c) return; const C = K.C(c), has = !!K.en.map[c]; Object.entries(K.ink(c)).forEach(([a, b]) => root.style.setProperty(a, b));
   const who = $('#who'); who.href = `#${c}`; who.replaceChildren(h('b', {}, `سيستم ${C.short}`));
-  tabs.forEach(a => { const t = a.dataset.tab; a.href = `#${c}${t === 'course' ? '' : '-' + t}`; a.hidden = !has && ['plan', 'marks'].includes(t); if (t === 'today') a.lastChild.textContent = has ? 'النهارده' : 'التسجيل'; if (TAB[k] === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  tabs.forEach(a => { const t = a.dataset.tab; if (t === 'lab') $('path', a).setAttribute('d', K.spoken(c) ? 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4ZM20 14h-3v6h3Z' : 'M5 6l5 6-5 6M12 18h7'); a.href = `#${c}${t === 'course' ? '' : '-' + t}`; a.hidden = !has && ['plan', 'marks'].includes(t); if (t === 'today') a.lastChild.textContent = has ? 'النهارده' : 'التسجيل'; if (TAB[k] === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 };
 const render = async quiet => {
   const id = ++turnNo, r = read(), y = scrollY; let v; if (!quiet) { stopNow(); }

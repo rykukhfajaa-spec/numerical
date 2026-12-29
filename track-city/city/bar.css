@@ -12,8 +12,11 @@
 /* The other districts, at the end of every inner page */
 .citybar *,.citynext *{box-sizing:border-box}.citynext{display:block;background:#0b3038;color:#eef7f4;padding:clamp(40px,6vw,72px) max(16px,3vw);font:400 16px/1.5 "Readex Pro",Tahoma,sans-serif}
 .citynext h2{font:900 clamp(26px,3.4vw,38px)/1.35 Kufam,"Readex Pro",Tahoma,sans-serif;letter-spacing:0;color:inherit;margin:0 auto 20px;max-width:1160px}
-.citynext ul{list-style:none;margin:0 auto;padding:0;max-width:1160px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.citynext li{display:grid;margin:0;padding:0;min-width:0}.citynext li:first-child{grid-area:span 2/span 2}
+.citynext ul{list-style:none;margin:0 auto;padding:0;max-width:1160px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.citynext li{display:grid;margin:0;padding:0;min-width:0}.citynext li:first-child{grid-area:span 2/span 3}
+/* the way from a district to its own system */
+.citynext a.sys{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto 44px;padding:20px 24px;background:#ffc62e;color:#1d2b20}.citynext a.sys:hover{background:#ffd65f}.citynext a.sys>span{display:grid;gap:2px}.citynext a.sys b{font-size:24px}.citynext a.sys svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.citybar a.sys{margin-inline-start:auto;color:#ffd76a}@media(max-width:520px){.citybar a.sys~.map{display:none}}
 .citynext a{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:14px;overflow:hidden;background:#164650;transition:background-color .15s}
 .citynext a:hover{background:#1f6170}.citynext a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .citynext a:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
@@ -22,7 +25,7 @@
 .citynext .lab{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 14px 13px}
 .citynext b{font:700 19px/1.4 Kufam,"Readex Pro",Tahoma,sans-serif}.citynext small{font-size:15px;color:#a9c6c5}
 .citynext .lit{display:flex;gap:4px;flex-basis:100%}.citynext i{width:9px;height:12px;border-radius:2px;background:#2f626d}.citynext i.on{background:var(--hue)}
-@media(max-width:780px){.citynext ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.citynext li:first-child{grid-area:auto/span 2}.citynext li:first-child img{flex:none;height:auto;aspect-ratio:2/1}.citynext .lab{padding:10px 12px 12px}.citynext b{font-size:18px}}
+@media(max-width:780px){.citynext ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.citynext li:first-child{grid-area:auto/span 2}.citynext li:first-child img{flex:none;height:auto;aspect-ratio:2/1}.citynext li:last-child:nth-child(even){grid-area:auto/span 2}.citynext li:last-child:nth-child(even) img{aspect-ratio:2/1}.citynext a.sys{padding:16px 18px;margin-bottom:32px}.citynext a.sys b{font-size:21px}.citynext .lab{padding:10px 12px 12px}.citynext b{font-size:18px}}
 /* touch: a link inside a row answers on the free space above and below it, without moving anything */
 @media(pointer:coarse){
 #ma li a,#loc a,.pl .t>a,tbody td>a:not([class]),#s1 a,#s2 a,article li a{padding-block:15px}

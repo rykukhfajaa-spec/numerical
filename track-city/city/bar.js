@@ -99,12 +99,14 @@ window.CityLink = (() => {
 
   const night = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || t === 'light' ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
   const onTheme = f => { let was = night(); const go = () => { const n = night(); if (n !== was) { was = n; f(n); } }; new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', go); };
-  /* the other nine districts at the end of a page; the wide card is the next stop of the train */
+  /* a district that also has its own system at the university links to it, in the bar and before the other districts */
+  const lead = s => { if (!s || !s.sys) return ''; const [hash, short, what] = s.sys, url = `${root}uni/index.html#${hash}`; document.querySelectorAll('.citybar > a[href$="#districts"]').forEach(a => { const x = document.createElement('a'); x.className = 'sys'; x.href = url; x.textContent = short; a.before(x); a.classList.add('map'); }); return `<a class="sys" href="${url}"><span><b>${what}</b><span>جدول بمواعيد، وكويز قبل كل محاضرة، وميدترم وفاينل، ودرجات.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>`; };
+  /* the other districts at the end of a page; the wide card is the next stop of the train */
   const onward = () => document.querySelectorAll('[data-next]').forEach(el => {
     const S = window.CITY_STOPS || [], at = S.findIndex(s => s.id === el.dataset.next); if (at < 0) return;
     const rest = [...S.slice(at + 1), ...S.slice(0, at)], pic = s => `${root}city/shot/${s.id}-${night() ? 'night' : 'day'}-s.jpg`;
-    el.innerHTML = '<h2>كمّل في حي تاني</h2><ul>' + rest.map((s, i) => `<li><a href="${root}${s.url}" style="--hue:${s.hue}"><img src="${pic(s)}" width="600" height="400" alt="" loading="lazy"><span class="lab"><b>${s.name}</b>${i ? '' : '<small>المحطة الجاية</small>'}<span class="lit" aria-hidden="true">${'<i></i>'.repeat(10)}</span></span></a></li>`).join('') + '</ul>';
-    onShare(all => el.querySelectorAll('a').forEach((a, i) => { const v = all[rest[i].id], n = v && v.total && v.done ? Math.max(1, Math.round(Math.min(1, v.done / v.total) * 10)) : 0; a.querySelectorAll('.lit i').forEach((x, j) => x.classList.toggle('on', j < n)); }));
+    el.innerHTML = lead(S[at]) + '<h2>كمّل في حي تاني</h2><ul>' + rest.map((s, i) => `<li><a href="${root}${s.url}" style="--hue:${s.hue}"><img src="${pic(s)}" width="600" height="400" alt="" loading="lazy"><span class="lab"><b>${s.name}</b>${i ? '' : '<small>المحطة الجاية</small>'}<span class="lit" aria-hidden="true">${'<i></i>'.repeat(10)}</span></span></a></li>`).join('') + '</ul>';
+    onShare(all => el.querySelectorAll('li a').forEach((a, i) => { const v = all[rest[i].id], n = v && v.total && v.done ? Math.max(1, Math.round(Math.min(1, v.done / v.total) * 10)) : 0; a.querySelectorAll('.lit i').forEach((x, j) => x.classList.toggle('on', j < n)); }));
     onTheme(() => el.querySelectorAll('img').forEach((im, i) => { im.src = pic(rest[i]); }));
   });
   const boot = () => { paintLogo(); leftovers(); onward(); };

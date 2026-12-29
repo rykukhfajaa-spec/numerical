@@ -24,8 +24,15 @@ export const reading = s => String(s || '').replace(/[\u3400-\u9fff]+\[([^\]]*)\
 /* the words of an element without the reading over them */
 export const spokenText = el => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(x => x.remove()); return c.textContent.trim(); };
 
-/* course text: `code`, ‹foreign words›, __underlined__, ___ for a blank, and line breaks; everything else is shown as it is */
-export const rich = s => esc(s || '').replace(/`([^`]+)`/g, (_, c) => `<code dir="ltr"${c.length < 24 ? ' class="nb"' : ''}>${c}</code>`).replace(/‹([^›]+)›/g, (_, w) => `<bdi dir="ltr"${/[\u3400-\u9fff]/.test(w) ? ' lang="zh"' : ''} class="fw${w.length < 24 ? ' nb' : ''}">${han(w)}</bdi>`).replace(/_{3}/g, '<span class="gap" role="img" aria-label="فراغ"></span>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/ ⏎ /g, '<br>').replace(/\n/g, '<br>');
+/* course text: `code`, ‹foreign words›, __underlined__, ___ for a blank, and line breaks; everything else is shown as it is.
+   Code is set aside first, so the underscores of `__init__` stay underscores */
+const GAP = '<span class="gap" role="img" aria-label="فراغ"></span>';
+export const rich = s => {
+  const kept = [], text = esc(s || '').replace(/`([^`]+)`/g, (_, c) => `\u0001${kept.push(`<code dir="ltr"${c.length < 24 ? ' class="nb"' : ''}>${c.replace(/(^|[^_])_{3}(?!_)/g, `$1${GAP}`).replace(/ ⏎ |\n/g, '<br>')}</code>`) - 1}\u0001`);
+  return text.replace(/‹([^›]+)›/g, (_, w) => `<bdi dir="ltr"${/[\u3400-\u9fff]/.test(w) ? ' lang="zh"' : ''} class="fw${w.length < 24 ? ' nb' : ''}">${han(w)}</bdi>`).replace(/_{3}/g, GAP).replace(/__(.+?)__/g, '<u>$1</u>').replace(/ ⏎ |\n/g, '<br>').replace(/\u0001(\d+)\u0001/g, (_, i) => kept[i]);
+};
+/* the same text as a plain label, for a screen reader */
+export const plain = s => String(s || '').replace(/`([^`]+)`/g, '$1').replace(/[‹›]/g, '').replace(/(^|[^_])__([^_]+)__(?!_)/g, '$1$2');
 /* an option that is one printed answer: each line of the output on its own */
 export const option = s => /^`[^`]*`$/.test(s) ? `<code dir="ltr" class="lines">${esc(s.slice(1, -1)).replace(/ ⏎ /g, '\n')}</code>` : rich(s);
 

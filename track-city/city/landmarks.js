@@ -1,4 +1,4 @@
-/* The ten landmarks and the monument. Each function returns { group, top, tick? }:
+/* One landmark for every stop, and the monument. Each function returns { group, top, tick? }:
    top is the height used by the map labels, tick(time) moves the parts that move. */
 (() => {
   const T = window.THREE, { Kit, plaster, rng } = window.CityKit;
@@ -268,6 +268,41 @@
     return { group: G(k.mesh(mat), head, sweep), top: 12.6, tick: t => { head.rotation.y = t * 0.7; sweep.rotation.y = t * 0.7 - PI * 0.66; } };
   }
 
+  /* ---------- The university: a domed hall, a clock tower on the visitor's own time, and a court paved as an answer sheet ---------- */
+  function uni() {
+    const k = new Kit(), w = '#f6efe0', w2 = '#dccdaf', roof = '#3f8c86', rib = '#2f6f6a', shade = '#6b7f82', ink = '#2b2a2f';
+    k.box(0, 0, -2.6, 17.4, 0.36, 9.6, '#dfe2da'); for (let i = 0; i < 4; i++) k.box(0, 0.1 + i * 0.2, 3.1 - i * 0.42, 7.2, 0.2, 0.9, w2);
+    // the hall
+    k.box(0, 0.36, -2.7, 7.6, 5.3, 7.2, w).box(0, 5.66, -2.7, 8.1, 0.36, 7.7, w2).box(0, 6.02, -2.7, 7.2, 0.5, 6.8, w);
+    for (const x of [-2.7, -1.62, -0.54, 0.54, 1.62, 2.7]) k.box(x, 0.9, 1.75, 0.66, 0.24, 0.66, w2).cyl(x, 1.14, 1.75, 0.25, 3.6, w, 12, 0.86).box(x, 4.74, 1.75, 0.6, 0.2, 0.6, w2);
+    k.box(0, 0.7, 1.2, 6.6, 0.2, 2.2, w2).box(0, 4.94, 1.3, 6.7, 0.6, 1.9, w).slab(0, 5.54, 1.3, [[-3.5, 0], [3.5, 0], [0, 1.35]], 1.9, w2);
+    for (const x of [-1.9, 0, 1.9]) k.box(x, 0.9, 0.95, 0.95, x ? 2.3 : 3.0, 0.08, shade);
+    // drum, dome and lantern
+    k.cyl(0, 6.4, -2.7, 3.15, 1.7, w, 36).cyl(0, 8.1, -2.7, 3.4, 0.28, w2, 36);
+    for (let i = 0; i < 16; i++) { const a = i * PI / 8; k.box(sin(a) * 3.12, 6.75, -2.7 + cos(a) * 3.12, 0.5, 1.0, 0.14, shade, a); }
+    const arc = Array.from({ length: 13 }, (_, i) => { const a = i / 12 * PI / 2; return [cos(a) * 3.12, sin(a) * 3.35]; }); k.lathe(0, 8.38, -2.7, arc, roof, 40);
+    for (let i = 0; i < 16; i++) { const a = i * PI / 8 + PI / 16; let l = null; for (const [r, y] of arc.filter((_, j) => j % 2 === 0)) { const p = [sin(a) * (r + 0.03), 8.38 + y, -2.7 + cos(a) * (r + 0.03)]; if (l) k.beam(l, p, 0.09, rib); l = p; } }
+    k.cyl(0, 11.6, -2.7, 0.62, 0.95, w, 12).cone(0, 12.55, -2.7, 0.78, 0.8, roof, 12).ball(0, 13.5, -2.7, 0.2, GOLD, 1).cyl(0, 13.5, -2.7, 0.04, 0.9, GOLD, 5);
+    // two wings with tall windows
+    for (const s of [-1, 1]) { const x = s * 6.0; k.box(x, 0.36, -3.4, 4.4, 3.5, 5.4, w).box(x, 3.86, -3.4, 4.8, 0.28, 5.8, w2).box(x, 4.14, -3.4, 4.0, 0.3, 5.0, w); for (let i = 0; i < 4; i++) k.box(x - 1.575 + i * 1.05, 0.95, -0.67, 0.5, 2.3, 0.08, shade); for (let i = 0; i < 3; i++) k.box(x - 1.05 + i * 1.05, 0.36, -0.66, 0.16, 3.5, 0.1, w2); }
+    // the court: an answer sheet, some of it already filled in
+    k.box(0, 0.02, 7.2, 5.8, 0.06, 6.6, '#ffffff'); for (let i = 0; i < 6; i++) k.box(3.3, 0.03, 4.5 + i * 1.08, 0.34, 0.07, 0.5, ink);
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { const x = 1.95 - c * 1.3, z = 4.5 + r * 1.08, on = [1, 3, 0, 2, 1, -1][r] === c; if (on) k.disc(x, 0.11, z, 0.43, ink, 18); else k.ring(x, 0.11, z, 0.31, 0.43, '#c93f6d', 20); }
+    for (const s of [-1, 1]) { k.box(s * 6.3, 0.03, 5.6, 4.6, 0.06, 5.6, GRASS); for (const z of [3.8, 7.4]) k.cyl(s * 6.3, 0.05, z, 0.14, 1.1, '#7a5a3e', 6).ball(s * 6.3, 2.0, z, 1.0, '#4f9f72', 1, 1.15); }
+    // the clock tower
+    const X = 7.9, Z = 1.3, Y = 11.2; k.box(X, 0, Z, 2.9, 0.6, 2.9, w2).box(X, 0.6, Z, 2.2, 9.2, 2.2, w); for (let f = 0; f < 4; f++) { k.push(X, 0, Z, f * PI / 2); for (const x of [-0.98, 0.98]) k.box(x, 0.6, 1.02, 0.28, 9.2, 0.28, w2); for (const y of [2.0, 4.6, 7.2]) k.box(0, y, 1.1, 0.42, 1.6, 0.06, shade); k.pop(); }
+    k.box(X, 9.8, Z, 2.75, 0.24, 2.75, w2).box(X, 10.04, Z, 2.45, 2.36, 2.45, w).box(X, 12.4, Z, 2.85, 0.24, 2.85, w2);
+    for (const x of [-0.85, 0.85]) for (const z of [-0.85, 0.85]) k.cyl(X + x, 12.64, Z + z, 0.17, 1.4, w, 8); k.box(X, 14.04, Z, 2.3, 0.2, 2.3, w2).lathe(X, 14.24, Z, arc.map(([r, y]) => [r * 0.33, y * 0.42]), roof, 20).ball(X, 15.8, Z, 0.14, GOLD, 1).cyl(X, 15.75, Z, 0.03, 0.7, GOLD, 5);
+    const group = G(k.mesh(mat)), hands = [], face = new T.MeshBasicMaterial({ color: '#fffaf0' }), dark = new T.MeshBasicMaterial({ color: ink });
+    for (let f = 0; f < 4; f++) {
+      const p = new T.Group(); p.rotation.y = f * PI / 2; p.position.set(X, Y, Z); const d = new T.Mesh(new T.CircleGeometry(0.98, 32), face), e = new T.Mesh(new T.RingGeometry(0.9, 1.06, 32), dark); d.position.z = 1.24; e.position.z = 1.25; p.add(d, e);
+      const tk = new Kit(); for (let i = 0; i < 12; i++) { const a = i * PI / 6; tk.ball(sin(a) * 0.74, cos(a) * 0.74, 1.24, i % 3 ? 0.035 : 0.07, ink, 0); } p.add(new T.Mesh(tk.geometry(), dark));
+      const H = new T.Mesh(new T.PlaneGeometry(0.12, 0.5).translate(0, 0.19, 0), dark), M = new T.Mesh(new T.PlaneGeometry(0.07, 0.78).translate(0, 0.31, 0), dark); H.position.z = 1.27; M.position.z = 1.28; p.add(H, M); hands.push([H, M]); group.add(p);
+    }
+    let shown = -1; const tick = () => { const t = new Date(), m = t.getHours() * 60 + t.getMinutes(); if (m === shown) return; shown = m; for (const [H, M] of hands) { M.rotation.z = -(m % 60) / 60 * PI * 2; H.rotation.z = -(m % 720) / 720 * PI * 2; } }; tick();
+    return { group, top: 16.4, tick };
+  }
+
   /* ---------- the monument: a letter ta laid as a railway track, its two dots are stations ---------- */
   function markPath(n = 60) {   // the bowl of the letter: tall right end, flat floor, short raised left end
     const c = new T.CatmullRomCurve3([[5, 5.4], [5.02, 3.4], [4.75, 1.4], [3.5, 0.25], [1.2, 0.05], [-1.4, 0.05], [-3.7, 0.35], [-5.1, 1.45], [-5.5, 2.9]].map(p => new T.Vector3(p[0], p[1], 0)), false, 'catmullrom', 0.5);
@@ -297,5 +332,5 @@
     return { group: G(base.mesh(mat), spin), top: 11, spin, setLogo, tick: t => { spin.rotation.y = sin(t * 0.35) * 0.55; } };
   }
 
-  window.CityLandmarks = { german, french, spanish, italian, chinese, english, metro, data, problems, radar, monument, markPath, RANK, materials: [mat, matD] };
+  window.CityLandmarks = { german, french, spanish, italian, chinese, english, metro, data, problems, radar, uni, monument, markPath, RANK, materials: [mat, matD] };
 })();

@@ -11,7 +11,8 @@
   const paint = s => E(s).replace(/&#39;[^&]*&#39;|&#34;[^&]*&#34;/g, m => `<span class="s">${m}</span>`).replace(/[\u0600-\u06ff][\u0600-\u06ff ]*[\u0600-\u06ff]/g, m => `<span class="ar">${m}</span>`).replace(/(#(?!\d).*)$/, '<span class="c">$1</span>').replace(/\b(SELECT|AS|cout|git)\b/g, '<span class="k">$1</span>').replace(/\b(print|pull)\b/g, '<span class="f">$1</span>');
 
   /* ---- cards, board, footer ---- */
-  const hello = s => s.code ? `<p class="hi"><button type="button" data-say="${E(s.hi)}" data-lang="${s.code}" aria-label="اسمع ${E(s.hi)}"><bdi lang="${s.code}">${E(s.hi)}</bdi>${SPK}</button><span>${E(s.hiAr)}</span></p>`
+  const SHEET = '<p class="mcq" aria-hidden="true"><b>1</b><i>أ</i><i class="on">ب</i><i>ج</i><i>د</i></p>';
+  const hello = s => s.id === 'uni' ? SHEET : s.code ? `<p class="hi"><button type="button" data-say="${E(s.hi)}" data-lang="${s.code}" aria-label="اسمع ${E(s.hi)}"><bdi lang="${s.code}">${E(s.hi)}</bdi>${SPK}</button><span>${E(s.hiAr)}</span></p>`
     : `<figure class="code" dir="ltr"><figcaption><i></i><i></i><i></i>${FILE[s.lang]}</figcaption><pre><code>${paint(s.hi)}</code></pre></figure>`;
   const wins = id => `<div class="wins" data-wins="${id}">${'<b></b>'.repeat(10)}<span></span></div>`;
   $('stops').innerHTML = STOPS.map((s, i) => `<article class="step" id="s-${s.id}" style="--hue:${s.hue}"><div class="card"><h2>${E(s.name)}</h2>${hello(s)}<p>${E(s.text)}</p><p class="in2">${E(s.in)}</p>${wins(s.id)}
@@ -80,7 +81,7 @@
     try { const F = ['vendor/three.min.js', 'city/kit.js', 'city/landmarks.js', 'city/title.js', 'city/city.js']; lamps(2); for (let i = 0; i < F.length; i++) { await script(F[i]); lamps([6, 7, 8, 9, 10][i]); } await new Promise(r => requestAnimationFrame(() => setTimeout(r, 60))); } catch { flat(); return; }
     const intro = !calm && !seen && scrollY < innerHeight * 0.5 && location.hash.length < 2;
     try {
-      city = window.City.start({ canvas: $('scene'), stops: STOPS, night: LINK.night(), calm, intro, pins: [...$('pins').children], topSafe: 44,
+      city = window.City.start({ canvas: $('scene'), stops: STOPS, night: LINK.night(), calm, intro, pins: [...$('pins').children], first: STOPS.findIndex(s => s.id === 'uni'), topSafe: 44,
         onIntroEnd: () => { $('skip').hidden = true; document.body.classList.add('live'); }, onSlow: () => flat(true) });
     } catch (e) { console.error(e); flat(); return; }
     mode = 'live'; for (const s of STOPS) { const v = share[s.id]; if (v && v.total) city.setShare(s.id, clamp(v.done / v.total)); }
