@@ -3708,10 +3708,10 @@ form.addEventListener("submit", event => {
   const people = Number(form.people.value);
 
   if (people < 1 || people > 10) {
-    msg.textContent = "العدد من 1 لـ10 بس";
+    msg.textContent = "العدد من 1 إلى 10";
     return;
   }
-  msg.textContent = `حجزنا ترابيزة لـ${people}`;
+  msg.textContent = `اتحجزت. العدد: ${people}`;
 });
 ```
 ```+html
@@ -4114,3 +4114,1341 @@ r: حتى مع querySelectorAll الجديد مش هيشتغل | 1
 r: الحل مستمع على الأب | 1.5
 r: استخدام event.target أو closest | 1
 r: السبب: الحدث بيطلع للأب | 0.5
+
+@lec JSON والـAPI: هات البيانات من السيرفر
+goal: تقرا JSON وتكتبه ; تجيب بيانات بـ`fetch` وترسمها ; تتصرّف لما السيرفر يغلط أو النت يقطع
+vid: json 1 2 3 5 6
+vid: es6 43 44 45 47 50
+key: JSON كلام، والأسامي فيه بين علامتين تنصيص مزدوجة `"`.
+key: `JSON.parse` من كلام لأوبجكت، و`JSON.stringify` بالعكس.
+key: `await` بتستنى الرد، ومكانها جوه دالة `async`.
+key: `fetch` بترمي خطأ لو النت مقطوع بس. رد زي 404 أو 500 لازم تكشفه إنت بـ`res.ok`.
+key: أي صفحة بتجيب بيانات ليها 3 أشكال: بتحمّل، وتمام، وفشلت.
+do: افتح أدوات المطوّر، تبويب Network، وادخل موقع بتستخدمه، وشوف الطلبات وهي طالعة.
+do: اعمل صفحة بتعرض منتجات `/api/products`، وخلّي فيها رسالة واضحة لو فشلت.
+lab: web js
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>المنتجات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>المنتجات</h1>
+  <p id="msg">بنحمّل…</p>
+  <ul id="list"></ul>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+```css
+li {
+  padding: 8px;
+}
+```
+```js
+const msg = document.querySelector("#msg");
+const list = document.querySelector("#list");
+
+async function load() {
+  const res = await fetch("/api/products");
+  const products = await res.json();
+  msg.textContent = "";
+
+  for (const p of products) {
+    const li = document.createElement("li");
+    li.textContent = p.name;
+    list.append(li);
+  }
+}
+
+load();
+```
+
+@s code | JSON: أوبجكت مكتوب كلام
+```json
+{
+  "id": 1,
+  "name": "شاي",
+  "price": 15,
+  "tags": ["سخن", "نعناع"],
+  "size": null
+}
+```
+n: 2 | الأسامي لازم بين `"` و`"`
+n: 5 | القوايم والأوبجكت بيدخلوا جوه بعض عادي
+n: 6 | آخر سطر من غير فاصلة بعده
+مفيش جواه دوال ولا تعليقات. بيانات بس، وأي لغة في الدنيا بتقراه.
+
+@s code run | رايح جاي
+```js
+const text = '{"name":"tea","price":15}';
+const item = JSON.parse(text);
+console.log(item.price + 5);
+
+item.price = 18;
+console.log(JSON.stringify(item));
+```
+n: 2 | من كلام لأوبجكت
+n: 3 | السعر رقم بجد، فاتجمع
+n: 6 | من أوبجكت لكلام، عشان يتبعت أو يتحفظ
+
+@s seq | الطلب بياخد وقت
+who: الكود بتاعك | المتصفح | السيرفر
+msg: 1>2 | `fetch("/api/products")`
+msg: 2>3 | `GET /api/products`
+msg: 3>2 | `200` ومعاه JSON | ممكن ياخد ثانية
+msg: 2>1 | الرد وصل، كمّل من عند `await`
+الصفحة ما بتقفش في الوقت ده. الدالة بتاعتك بس هي اللي مستنية.
+
+@s code | هات المنتجات وارسمها
+```js
+const list = document.querySelector("ul");
+
+async function load() {
+  const res = await fetch("/api/products");
+  const products = await res.json();
+
+  for (const p of products) {
+    const li = document.createElement("li");
+    li.textContent = `${p.name}: ${p.price}`;
+    list.append(li);
+  }
+}
+
+load();
+```
+```+html
+<h2>المنتجات</h2>
+<ul></ul>
+```
+page: 340
+n: 3 | `async` هي اللي بتسمح بـ`await` جواها
+n: 4 | استنى الرد
+n: 5 | واستنى لحد ما الـJSON يتقري كله
+
+@s code run | مين هيتطبع الأول؟
+```js
+async function load() {
+  console.log("طلبت");
+  const res = await fetch("/api/products");
+  const list = await res.json();
+  console.log("وصل", list.length);
+}
+
+load();
+console.log("كمّلت شغلي");
+```
+n: 3 | الدالة بتقف هنا، والبرنامج بيكمّل من بعد النداء
+n: 9 | عشان كده السطر ده اتطبع قبل ما البيانات توصل
+
+@s code | 3 أشكال لأي صفحة
+```js
+const box = document.querySelector("#box");
+
+async function load(url) {
+  box.textContent = "بنحمّل…";
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    box.textContent = `عندنا ${data.length} أصناف`;
+  } catch {
+    box.textContent = "ما عرفناش نجيبهم. جرّب تاني.";
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.dataset.url) load(e.target.dataset.url);
+});
+```
+```+html
+<button data-url="/api/products">شغّال</button>
+<button data-url="/api/broken">السيرفر غلط</button>
+<button data-url="/api/offline">النت مقطوع</button>
+<p id="box">دوس على زرار</p>
+```
+page: 360
+n: 4 | الشكل الأول: مستنيين
+n: 7 | 404 و500 ردود عادية عند `fetch`، فاكشفها بنفسك
+n: 10 | أي مشكلة فوق بتوصل هنا
+دوس على التلاتة وشوف الفرق.
+
+@s err | نسي `await`
+```js
+async function load() {
+  const res = fetch("/api/products");
+  const list = await res.json();
+  console.log(list.length);
+}
+
+load();
+```
+```fix
+async function load() {
+  const res = await fetch("/api/products");
+  const list = await res.json();
+  console.log(list.length);
+}
+
+load();
+```
+من غير `await` اللي في إيدك وعد بالرد (Promise)، مش الرد نفسه. والوعد مالوش `json`.
+
+@s code run | ابعت بيانات للسيرفر
+```js
+async function send(order) {
+  const res = await fetch("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(order),
+  });
+  console.log(res.ok, await res.json());
+}
+
+send({ name: "tea", count: 2 });
+```
+n: 3 | `GET` بتجيب، و`POST` بتبعت
+n: 4 | قول للسيرفر إن اللي جاي JSON
+n: 5 | اللي بيتبعت لازم يبقى كلام
+
+@s ask | سؤال على الطاير
+السيرفر رد بـ404، والكود فيه `try` و`catch` بس، من غير `res.ok`. إيه اللي هيحصل؟
+* هيكمّل عادي كأن الرد سليم
+- هيروح على `catch`
+- الصفحة هتتحمّل من جديد
+> `fetch` شايف إن السيرفر رد، فمهمته خلصت. رقم الرد مسؤوليتك.
+
+@q mcq
+أنهي واحد JSON سليم؟
+* `{"name": "tea", "price": 15}`
+- `{name: "tea", price: 15}`
+- `{'name': 'tea', 'price': 15}`
+- `{"name": "tea", "price": 15,}`
+> الأسامي بين علامتين مزدوجتين، ومفيش فاصلة بعد آخر حاجة.
+
+@q fill
+كمّل عشان يطبع عدد المنتجات.
+```js
+async function load() {
+  const res = ___ fetch("/api/products");
+  const list = await res.___();
+  console.log(list.length);
+}
+
+load();
+```
+= await
+= json
+> مرتين استنى: مرة للرد، ومرة لحد ما محتواه يتقري.
+
+@q out
+اكتب اللي هيتطبع بالظبط، وبالترتيب.
+```js
+async function f() {
+  console.log(1);
+  await fetch("/api/products");
+  console.log(2);
+}
+
+f();
+console.log(3);
+```
+> الدالة وقفت عند `await`، فالبرنامج كمّل وطبع 3، وبعد الرد رجع وطبع 2.
+
+@q bug run
+العنوان ده مش موجود على السيرفر، ومع ذلك بيطبع «تمام». أنهي سطر؟
+```js
+async function load() {
+  const res = await fetch("/api/nothing");
+  if (res) {
+    console.log("تمام");
+  } else {
+    console.log("مش موجود");
+  }
+}
+
+load();
+```
+= 3
+fix:   if (res.ok) {
+> الرد موجود حتى لو 404، فـ`res` دايمًا صح. `res.ok` هي اللي بتقولك نجح ولا لأ.
+
+@q order
+رتّب عشان يطبع: سارة
+```js
+async function show() {
+  const res = await fetch("/api/users/7");
+  const user = await res.json();
+  console.log(user.name);
+}
+show();
+```
+> الرد الأول، وبعده محتواه، وبعده الاسم.
+
+@q match
+وصّل كل واحدة بشغلتها.
+~ `JSON.parse(text)` = من كلام لأوبجكت
+~ `JSON.stringify(item)` = من أوبجكت لكلام
+~ `res.ok` = الرد نجح ولا لأ
+~ `res.status` = رقم الرد، زي 404
+> أول اتنين لتحويل البيانات، والتانيين لحالة الرد.
+
+@q tf
+`fetch` بترمي خطأ يوصل لـ`catch` لما __السيرفر يرد بـ500__.
+= غلط | النت يقطع | النت يقع | النت مقطوع | مفيش نت | الشبكة تقع | الاتصال يقطع
+> 500 رد عادي عندها. إنت اللي بتكشفه: `if (!res.ok)`.
+
+@q mcq run
+الكود ده هيطبع إيه؟
+```js
+console.log(JSON.stringify({ a: 1, b: "2" }));
+```
+* `{"a":1,"b":"2"}`
+- `{a: 1, b: "2"}`
+- `{"a":"1","b":"2"}`
+- `[object Object]`
+> الرقم بيفضل رقم، والكلام بيفضل بين علامتين، والأسامي كمان.
+
+@q mcq x
+الزائر بيشوف صفحة بيضا 5 ثواني قبل ما المنتجات تظهر. تعمل إيه الأول؟
+* تكتب «بنحمّل» قبل `await`، وتشيلها لما البيانات توصل
+- تشيل `await` عشان تبقى أسرع
+- تنادي `fetch` مرتين
+- تكبّر الخط
+> من غير `await` البيانات مش هتوصل أسرع. المهم الزائر يعرف إن فيه حاجة بتحصل.
+
+@q fill x
+كمّل عشان يطبع: طنطا
+```js
+const saved = '{"name":"سارة","city":"طنطا"}';
+const user = JSON.___(saved);
+console.log(user.city);
+```
+= parse
+> `saved` كلام، ومالوش `city`. لازم يتحوّل لأوبجكت الأول.
+
+@q out x
+اكتب اللي هيتطبع بالظبط.
+```js
+async function price(id) {
+  const res = await fetch("/api/products/" + id);
+  if (!res.ok) {
+    return 0;
+  }
+  const item = await res.json();
+  return item.price;
+}
+
+async function main() {
+  console.log(await price(1));
+  console.log(await price(99));
+}
+
+main();
+```
+> المنتج رقم 1 سعره 15. ورقم 99 مش موجود، فالدالة رجّعت صفر.
+
+@q essay x
+صفحة بتعرض طلبات المطعم من السيرفر. اشرح الـ3 أشكال اللي لازم تتعمل لهم حساب، والمستخدم يشوف إيه في كل واحد، ومكان كل واحد في الكود.
+model: الشكل الأول «بيحمّل»: قبل await بكتب «بنجيب الطلبات» عشان المستخدم يعرف إن فيه حاجة شغالة. الشكل التاني «تمام»: بعد ما الرد يوصل وres.ok تبقى صح بقرا الـjson وأرسم الطلبات، ولو القايمة فاضية بقول «مفيش طلبات لسه». الشكل التالت «فشل»: لو res.ok غلط برمي خطأ بنفسي، ولو النت مقطوع fetch بترمي لوحدها، والاتنين بيوصلوا لـcatch، وهناك بكتب رسالة مفهومة وزرار «جرّب تاني».
+r: شكل التحميل ومكانه قبل await | 1
+r: شكل النجاح ومكانه بعد قراية الرد | 1
+r: شكل الفشل ومكانه catch | 1
+r: كشف رقم الرد بـres.ok | 1
+r: رسالة مفهومة للمستخدم في كل واحد | 1
+
+@q code js x
+اكتب `show(url)`: تكتب «استنى» في `#msg` وتفضّي `#list`، وتجيب المنتجات من `url` وتحط أساميهم `li` في `#list`، وبعدها تكتب عددهم في `#msg`. ولو الرد مش تمام أو النت مقطوع، تكتب «فشل» في `#msg`.
+```start
+async function show(url) {
+
+}
+
+show("/api/products");
+```
+```sol
+const msg = document.querySelector("#msg");
+const list = document.querySelector("#list");
+
+async function show(url) {
+  msg.textContent = "استنى";
+  list.textContent = "";
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(res.status);
+    }
+    const products = await res.json();
+    for (const p of products) {
+      const li = document.createElement("li");
+      li.textContent = p.name;
+      list.append(li);
+    }
+    msg.textContent = products.length;
+  } catch {
+    msg.textContent = "فشل";
+  }
+}
+
+show("/api/products");
+```
+```+html
+<h2>المنتجات</h2>
+<p id="msg"></p>
+<ul id="list"></ul>
+```
+page: 340
+p: الأربع منتجات ظهروا :: after(2000) ; texts("#list li") => ["شاي", "قهوة", "عصير مانجا", "كيك"]
+p: العدد اتكتب :: after(2000) ; text("#msg") => "4"
+p: وهو مستني بيقول «استنى» :: after(2000) ; void show("/api/products") ; text("#msg") + count("#list li") => "استنى0"
+p: السيرفر رد بـ500 :: after(2000) ; void show("/api/broken") ; after(2000) ; text("#msg") + count("#list li") => "فشل0"
+p: النت مقطوع :: after(2000) ; void show("/api/offline") ; after(2000) ; text("#msg") => "فشل"
+hint: كل اللي ممكن يفشل يبقى جوه `try`.
+
+@lec الحفظ والأمان وتقسيم الكود
+goal: الصفحة تفتكر الزائر بعد ما يقفلها ; تلاقي الغلطة في دقايق ; تحمي موقعك من كلام المستخدمين
+vid: gamal 6 69
+vid: tarmeez 97
+vid: es6 38 39 40
+key: `localStorage` بيخزّن كلام بس. بتحفظ بـ`JSON.stringify` وبتقرا بـ`JSON.parse`.
+key: أول زيارة بيرجّع `null`، فحط بديل بـ`??`.
+key: كلام المستخدم يتحط بـ`textContent`، عمره ما يتحط بـ`innerHTML`.
+key: ملف لكل شغلانة: `export` من ملف، و`import` في التاني.
+key: الغلطة: اقرا الرسالة، وافتح السطر، واطبع القيم اللي قبله.
+do: خلّي قايمة المهام بتاعتك تفتكر المهام بعد ما تقفل الصفحة.
+do: بوّظ الكود بتاعك 3 مرات بقصد، واقرا كل رسالة خطأ واكتب معناها بكلامك.
+lab: web js
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>مذكّرة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>مذكّرة بتفتكر</h1>
+  <textarea id="note" rows="6" aria-label="اكتب هنا"></textarea>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+```css
+textarea {
+  width: 100%;
+  font-size: 18px;
+}
+```
+```js
+const note = document.querySelector("#note");
+note.value = localStorage.getItem("note") ?? "";
+
+note.addEventListener("input", () => {
+  localStorage.setItem("note", note.value);
+});
+```
+
+@s code | الصفحة بتفتكر
+```js
+const input = document.querySelector("input");
+input.value = localStorage.getItem("name") ?? "";
+
+input.addEventListener("input", () => {
+  localStorage.setItem("name", input.value);
+});
+```
+```+html
+<label>اسمك: <input></label>
+<p>اكتب، ودوس زرار التحديث اللي فوق.</p>
+```
+page: 340
+n: 2 | أول زيارة مفيش حاجة، فابدأ بكلام فاضي
+n: 5 | احفظ مع كل حرف
+المحفوظ بيفضل على جهاز الزائر ده، في المتصفح ده بس.
+
+@s code run | الأوبجكت محتاج تحويل
+```js
+const cart = [{ name: "tea", count: 2 }];
+localStorage.setItem("cart", JSON.stringify(cart));
+
+const text = localStorage.getItem("cart");
+const saved = JSON.parse(text) ?? [];
+console.log(text);
+console.log(saved[0].count);
+console.log(localStorage.getItem("theme"));
+```
+n: 2 | حفظ: حوّل لكلام
+n: 5 | قراية: حوّل لأوبجكت
+n: 8 | اسم ما اتحفظش قبل كده بيرجّع `null`
+
+@s err run | حفظ الأوبجكت زي ما هو
+```js
+const user = { name: "منى" };
+localStorage.setItem("user", user);
+
+console.log(localStorage.getItem("user"));
+```
+```fix
+const user = { name: "منى" };
+localStorage.setItem("user", JSON.stringify(user));
+
+console.log(localStorage.getItem("user"));
+```
+quiet
+من غير أي رسالة خطأ، البيانات ضاعت: اتحفظ الكلام `[object Object]` بدل الاسم.
+
+@s code | كلام المستخدم مش بريء
+```js
+const comment = "<button>اضغط واكسب</button>";
+
+document.querySelector("#a").innerHTML = comment;
+document.querySelector("#b").textContent = comment;
+```
+```+html
+<p>بـ innerHTML:</p>
+<div id="a"></div>
+<p>بـ textContent:</p>
+<div id="b"></div>
+```
+page: 340
+n: 3 | التعليق اتحوّل لزرار حقيقي جوه موقعك
+n: 4 | هنا فضل كلام زي ما هو
+ولو بدل الزرار كود، هيشتغل عند كل اللي يفتح الصفحة. اسم الثغرة دي XSS.
+
+@s code show | ملف لكل شغلانة
+```js
+// cart.js
+export function total(cart) {
+  return cart.reduce((sum, x) => sum + x.price, 0);
+}
+
+// script.js
+import { total } from "./cart.js";
+
+console.log(total([{ price: 15 }, { price: 35 }]));
+```
+out: 50
+n: 2 | `export`: الدالة دي مسموح لغيري يستخدمها
+n: 7 | هات `total` من الملف اللي جنبي
+وفي HTML زوّد `type="module"` على وسم `script`، وافتح الصفحة من سيرفر مش بدوستين على الملف.
+
+@s boxes | 3 رسائل هتقابلهم كل يوم
+box: x is not defined = اسم مكتوب غلط، أو بره مكانه
+box: x is not a function = بتنادي حاجة مش دالة
+box: Cannot read properties of null = العنصر مش موجود في الصفحة
+الرسالة فيها رقم السطر. افتحه، واطبع القيم اللي قبله بـ`console.log`، وهتلاقي أول واحدة غلط.
+
+@s vs | وReact بقى؟
+a: إنت دلوقتي | تغيّر البيانات | تنادي `render()` بنفسك | الدالة بترسم الجزء كله من أول
+b: React | تغيّر البيانات | هو اللي بينادي | بيغيّر في الصفحة اللي اختلف بس
+نفس الفكرة بالظبط: بيانات، ودالة بترسم منها. اللي متعوّد عليها هيمشي في React أسرع بكتير.
+
+@s ask | سؤال على الطاير
+موقعك بيعرض اسم كل عضو زي ما كتبه. أنهي سطر آمن؟
+* `el.textContent = member.name`
+- `el.innerHTML = member.name`
+- الاتنين زي بعض
+> `textContent` عمرها ما بتقرا الكلام كوسوم. إنما `innerHTML` بتنفّذ أي حاجة العضو كتبها.
+
+@q mcq
+زائر فتح الموقع لأول مرة في حياته. `localStorage.getItem("cart")` هترجّع إيه؟
+* `null`
+- `[]`
+- `undefined`
+- خطأ يوقف الكود
+> عشان كده بنكتب `?? []` بعدها.
+
+@q fill
+كمّل عشان يطبع 2.
+```js
+const cart = ["tea", "cake"];
+localStorage.setItem("cart", JSON.___(cart));
+
+const back = JSON.___(localStorage.getItem("cart"));
+console.log(back.length);
+```
+= stringify
+= parse
+> وإنت بتحفظ: لكلام. وإنت بتقرا: لقايمة.
+
+@q out
+اكتب اللي هيتطبع بالظبط.
+```js
+localStorage.setItem("n", 5);
+const n = localStorage.getItem("n");
+console.log(typeof n);
+console.log(n + 1);
+```
+> كل اللي بيتخزّن بيبقى كلام، فالخمسة رجعت `"5"` واتلزق فيها 1.
+
+@q bug run
+الزيارة التانية المفروض تطبع 2، بس بتطبع 11. أنهي سطر؟
+```js
+localStorage.setItem("visits", 1);
+const old = localStorage.getItem("visits");
+const now = old + 1;
+localStorage.setItem("visits", now);
+console.log(now);
+```
+= 3
+fix: const now = Number(old) + 1;
+> اللي بيرجع من `localStorage` كلام دايمًا، حتى لو حفظته رقم.
+
+@q order
+رتّب عشان الصفحة تفتح بلون الزائر المحفوظ، أو بالأبيض لو أول مرة.
+```js
+const saved = localStorage.getItem("color");
+const color = saved ?? "white";
+document.body.style.background = color;
+```
+```+html
+<p>أهلًا</p>
+```
+> اقرا الأول، وبعدها حط بديل، وبعدها طبّق على الصفحة.
+
+@q match
+وصّل كل رسالة خطأ بمعناها.
+~ `total is not defined` = الاسم ده مش موجود هنا
+~ `total is not a function` = الاسم موجود بس مش دالة
+~ `Cannot read properties of null` = العنصر مش موجود في الصفحة
+~ `Unexpected token` = قوس أو فاصلة في مكان غلط
+> أول نص الرسالة بيقولك النوع، ورقم السطر بيقولك المكان.
+
+@q tf
+عشان ملف تاني يقدر يستورد الدالة، لازم تكتب قبلها __`export`__.
+= صح
+> واللي مش عليه `export` بيفضل خاص بملفه.
+
+@q mcq
+موقع بيعرض تعليقات الناس. أنهي سطر بيفتح ثغرة؟
+* `box.innerHTML = comment.text`
+- `box.textContent = comment.text`
+- `box.append(comment.text)`
+- `box.title = comment.text`
+> التلاتة التانيين بيتعاملوا مع التعليق ككلام. الأول بيحوّله لوسوم.
+
+@q mcq x
+الكونسول كاتب `Cannot read properties of null (reading 'addEventListener')` في السطر ده. إيه السبب الأقرب؟
+```js
+document.querySelector("#save").addEventListener("click", save);
+```
+* مفيش عنصر عليه `id="save"` وقت ما السطر اشتغل
+- الدالة `save` فيها خطأ
+- `click` مكتوبة غلط
+- المتصفح قديم
+> الرسالة بتقول إن اللي على شمال النقطة `null`، يعني `querySelector` مالقتش حاجة.
+
+@q multi x
+أنهي حاجات غلط تتحط في `localStorage`؟
+* كلمة سر الزائر
+* رقم الفيزا
+- لون الموقع اللي اختاره
+- أصناف السلة
+- آخر تبويب كان فاتحه
+> أي كود بيشتغل في الصفحة يقدر يقراه، ومش متشفّر.
+
+@q fill x free
+كمّل عشان يستخدم الدالة من الملف التاني.
+```js
+// money.js
+___ function tax(n) {
+  return n * 0.14;
+}
+
+// script.js
+___ { tax } from "./money.js";
+```
+= export
+= import
+> ملف بيقدّم، وملف بيستورد، وبينهم المسار.
+
+@q essay x
+زميلك حفظ سلة المشتريات بالسطر ده: `localStorage.setItem("cart", cart)`، والسلة بترجع بايظة. اشرح السبب، والحل، وإيه اللي لازم يعمله لأول زيارة.
+model: localStorage بيخزّن كلام بس، فالقايمة اتحوّلت لكلام زي [object Object] والبيانات ضاعت. الحل يحفظ بـJSON.stringify(cart) ويقرا بـJSON.parse(localStorage.getItem("cart")). وأول زيارة getItem بترجّع null، فلازم بديل: const cart = JSON.parse(localStorage.getItem("cart")) ?? []، عشان الكود اللي بعدها يلاقي قايمة يلف عليها ومايقعش.
+r: localStorage بيخزّن كلام بس | 1
+r: الحفظ بـstringify | 1
+r: القراية بـparse | 1
+r: أول زيارة null | 1
+r: قيمة بديلة زي قايمة فاضية | 1
+
+@q code js x
+مذكّرة بتفتكر: كل ما الزائر يكتب في `#note` احفظ الكلام باسم `note`. واكتب `restore()` بترجّع المحفوظ للخانة، ولو مفيش تسيبها فاضية. و`#clear` بيفضّي الخانة ويمسح المحفوظ.
+```start
+const note = document.querySelector("#note");
+
+function restore() {
+
+}
+
+restore();
+```
+```sol
+const note = document.querySelector("#note");
+
+function restore() {
+  note.value = localStorage.getItem("note") ?? "";
+}
+
+note.addEventListener("input", () => {
+  localStorage.setItem("note", note.value);
+});
+
+document.querySelector("#clear").addEventListener("click", () => {
+  localStorage.removeItem("note");
+  restore();
+});
+
+restore();
+```
+```+html
+<textarea id="note" rows="4" aria-label="المذكّرة"></textarea>
+<button id="clear">امسح</button>
+```
+page: 340
+p: بتبدأ فاضية :: value("#note") => ""
+p: الكتابة بتتحفظ :: type("#note", "ذاكر الويب") ; store("note") => "ذاكر الويب"
+p: `restore()` بترجّع المحفوظ :: localStorage.setItem("note", "ميعاد الامتحان") ; restore() ; value("#note") => "ميعاد الامتحان"
+p: المسح بيفضّي الخانة والمحفوظ :: type("#note", "كلام") ; click("#clear") ; value("#note") + "|" + (localStorage.getItem("note") || "") => "|"
+hint: `localStorage.removeItem("note")` بتمسح اسم واحد.
+
+@hw 13 | المتجر بيفتكر
+3 حاجات هتاخدهم زي ما هم لمشروعك.
+
+@q code js
+اكتب `save(cart)` بتحفظ السلة باسم `cart`، و`load()` بترجّعها زي ما كانت. ولو مفيش حاجة محفوظة، `load()` ترجّع `[]`.
+```start
+function save(cart) {
+
+}
+
+function load() {
+
+}
+```
+```sol
+function save(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function load() {
+  return JSON.parse(localStorage.getItem("cart")) ?? [];
+}
+```
+t: load() => []
+t: (save([{ name: "شاي", count: 2 }]), load()) => [{ name: "شاي", count: 2 }]
+t: (save([{ name: "كيك", count: 1 }]), typeof localStorage.getItem("cart")) => "string"
+t: (save([]), load()) => []
+
+@q code js
+زرار `#mode` بيقلب بين نهار وليل: بيحط `class="dark"` على `body` أو يشيله، ويحفظ `dark` أو `light` باسم `theme`. واكتب `apply()` بتقرا المحفوظ وتطبّقه، ونادِيها في الأول.
+```start
+function apply() {
+
+}
+
+apply();
+```
+```sol
+function apply() {
+  const theme = localStorage.getItem("theme") ?? "light";
+  document.body.classList.toggle("dark", theme === "dark");
+}
+
+document.querySelector("#mode").addEventListener("click", () => {
+  const dark = document.body.classList.contains("dark");
+  localStorage.setItem("theme", dark ? "light" : "dark");
+  apply();
+});
+
+apply();
+```
+```+html
+<h2>كافيه النيل</h2>
+<button id="mode">ليل / نهار</button>
+```
+```+css
+.dark {
+  background: #1c1830;
+  color: white;
+}
+```
+page: 340
+p: أول زيارة نهار :: document.body.classList.contains("dark") => false
+p: دوسة: ليل ومحفوظ :: click("#mode") ; document.body.classList.contains("dark") + " " + store("theme") => "true dark"
+p: دوستين: رجع نهار :: click("#mode") ; click("#mode") ; document.body.classList.contains("dark") + " " + store("theme") => "false light"
+p: `apply()` بتطبّق المحفوظ :: localStorage.setItem("theme", "dark") ; apply() ; document.body.classList.contains("dark") => true
+hint: `classList.toggle("dark", true)` بتشغّل، ومع `false` بتطفي.
+
+@q code js
+التعليقات: لما الفورم يتبعت ضيف التعليق للقايمة، واحفظ القايمة كلها باسم `comments`، وارسمها في `#list`. أي وسوم يكتبها الزائر تظهر كلام زي ما هي، والتعليق الفاضي ما يتضافش.
+```start
+const comments = [];
+
+function render() {
+
+}
+```
+```sol
+const comments = [];
+const list = document.querySelector("#list");
+const input = document.querySelector("#c");
+
+function render() {
+  list.textContent = "";
+  for (const text of comments) {
+    const li = document.createElement("li");
+    li.textContent = text;
+    list.append(li);
+  }
+}
+
+document.querySelector("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) {
+    return;
+  }
+  comments.push(text);
+  localStorage.setItem("comments", JSON.stringify(comments));
+  input.value = "";
+  render();
+});
+```
+```+html
+<form>
+  <input id="c" aria-label="تعليقك">
+  <button>ابعت</button>
+</form>
+<ul id="list"></ul>
+```
+page: 340
+p: تعليقين ورا بعض، من غير تكرار :: type("#c", "حلو") ; submit("form") ; type("#c", "جامد") ; submit("form") ; texts("#list li") => ["حلو", "جامد"]
+p: اتحفظوا كقايمة :: type("#c", "حلو") ; submit("form") ; store("comments") => ["حلو"]
+p: الوسوم فضلت كلام :: type("#c", "<b>قوي</b>") ; submit("form") ; count("#list b") + text("#list li") => "0<b>قوي</b>"
+p: الفاضي ما اتضافش :: type("#c", "  ") ; submit("form") ; count("#list li") => 0
+hint: في `render` فضّي القايمة الأول، وإلا القديم هيتكرر.
+
+@q essay
+الصفحة فتحت بيضا، والكونسول فيه: `TypeError: Cannot read properties of null (reading 'textContent')` في سطر 8. اشرح معنى الرسالة، وسببين ممكنين، وخطواتك لحد ما تتصلّح.
+model: الرسالة معناها إني بقرا textContent من حاجة قيمتها null، يعني العنصر اللي على شمال النقطة في سطر 8 مش موجود. السبب الأول إن المحدّد في querySelector مكتوب غلط، زي نقطة بدل # أو اسم فيه حرف زيادة. السبب التاني إن الكود اشتغل قبل ما العنصر يتولد: السكريبت في head أو العنصر لسه هيتضاف بعد fetch. الخطوات: أفتح سطر 8، وأطبع العنصر بـconsole.log قبله، وأقارن المحدّد بالـHTML، ولو صح أنقل السكريبت آخر الصفحة أو أستنى البيانات، وأجرّب تاني.
+r: معنى الرسالة: اللي قبل النقطة null | 1
+r: سبب: المحدّد غلط | 1
+r: سبب: العنصر لسه مش موجود وقتها | 1
+r: يفتح السطر ويطبع القيمة | 1
+r: يصلّح ويجرّب تاني | 1
+
+@lec المشروع: متجرك كامل ومرفوع على النت
+goal: تجمع كل اللي فات في متجر واحد ; تحفظ شغلك بـGit ; ترفع الموقع ويبقى ليه لينك
+vid: git 1 2 3 4 5 9 12
+vid: tarmeez 98
+key: `git add` بتختار، و`git commit` بتحفظ نقطة ترجع لها، و`git push` بترفع.
+key: رسالة الـcommit بتقول عملت إيه، ولو بكلمتين.
+key: أول ملف في الموقع لازم اسمه `index.html`.
+key: قلب أي تطبيق: بيانات في مكان واحد، ودالة واحدة بترسم منها.
+key: عمرك ما ترفع كلمة سر أو مفتاح API في ريبو عام.
+do: ارفع متجرك على GitHub Pages، وابعت اللينك لواحد صاحبك يجرّبه من موبايله.
+do: اعمل 3 نقط حفظ على الأقل وإنت شغال في المشروع، كل واحدة برسالة واضحة.
+lab: web js
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>كافيه النيل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>كافيه النيل</h1>
+    <p>في السلة: <b id="count">0</b></p>
+  </header>
+  <main id="shop"></main>
+  <script src="script.js"></script>
+</body>
+</html>
+```
+```css
+#shop {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+article {
+  padding: 16px;
+  background: #e7f3ef;
+}
+```
+```js
+const shop = document.querySelector("#shop");
+
+async function load() {
+  const res = await fetch("/api/products");
+  for (const p of await res.json()) {
+    const card = document.createElement("article");
+    card.textContent = `${p.name}: ${p.price}`;
+    shop.append(card);
+  }
+}
+
+load();
+```
+
+@s flow | من جهازك لأي موبايل في الدنيا
+flow: ملفاتك -> `git commit` -> `git push` -> GitHub Pages -> لينك
+Git بيحفظ تاريخ شغلك على جهازك. وGitHub موقع بيشيل نسخة منه، وبينشرها كمان لو طلبت.
+
+@s term | أول نقطة حفظ
+```+html
+<h1>كافيه النيل</h1>
+<p>شاي: 15</p>
+```
+$ git init :: المجلد ده بقى متابَع
+$ git add . :: كل الملفات تدخل النقطة الجاية
+$ git commit -m "First version" :: احفظ، واكتب عملت إيه
+$ git log --oneline :: تاريخ شغلك كله
+
+@s term | إيه اللي اتغيّر؟
+```+html
+<h1>كافيه النيل</h1>
+<p>شاي: 15</p>
+```
+pre: git init; git add .; git commit -m "First version"; sed -i "s/15/18/" index.html
+$ git status --short :: `M` معناها ملف اتعدّل
+$ git diff :: الأحمر كان، والأخضر بقى
+$ git commit -am "Raise tea price" :: ضيف كل اللي اتعدّل واحفظه
+
+@s term | جرّب من غير ما تخاف
+```+html
+<h1>كافيه النيل</h1>
+<p>شاي: 15</p>
+```
+pre: git init; git add .; git commit -m "First version"
+$ git switch -c dark-mode :: فرع جديد، والأصل زي ما هو
+$ echo "body { background: black; }" > style.css
+$ git add . && git commit -m "Add dark mode"
+$ git switch main :: رجعت للأصل
+$ git merge dark-mode :: عجبك؟ ضمّه
+
+@s term | ارفعه على GitHub
+$ git remote add origin https://github.com/sara/shop.git :: لينك الريبو الفاضي اللي عملته هناك
+>
+$ git push -u origin main :: أول مرة بس. بعدها `git push` لوحدها
+> To https://github.com/sara/shop.git
+>  * [new branch]      main -> main
+> branch 'main' set up to track 'origin/main'.
+بعدها في الريبو: Settings، ثم Pages، واختار الفرع `main` واحفظ. بعد دقيقة الموقع على `sara.github.io/shop`.
+
+@s tree | خريطة المشروع
+tree: shop
+tree:   index.html | الهيكل: `header` و`main` والسلة
+tree:   style.css | Grid للمنتجات، و`@media` للشاشة الكبيرة
+tree:   script.js | البيانات، و`render()`، والمستمعين
+tree:   img | صور عرضها 800 بكسل بالكتير
+أول ملف لازم اسمه `index.html`، والمسارات تبدأ من جنبه: `img/tea.jpg`، مش `C:\`.
+
+@s code | قلب المتجر
+```js
+const cart = JSON.parse(localStorage.getItem("cart")) ?? {};
+
+function render() {
+  const counts = Object.values(cart);
+  const n = counts.reduce((a, b) => a + b, 0);
+  document.querySelector("#count").textContent = n;
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+document.querySelector("#shop").addEventListener("click", e => {
+  const name = e.target.dataset.name;
+  if (!name) return;
+  cart[name] = (cart[name] ?? 0) + 1;
+  render();
+});
+
+render();
+```
+```+html
+<p>في السلة: <b id="count">0</b></p>
+<div id="shop">
+  <button data-name="شاي">ضيف شاي</button>
+  <button data-name="كيك">ضيف كيك</button>
+</div>
+```
+page: 340
+n: 1 | السلة راجعة من آخر زيارة
+n: 4 | القيم بس، من غير الأسامي
+n: 11 | `data-name` في HTML بتتقري من `dataset.name`
+n: 13 | زوّد واحد، أو ابدأ من صفر
+
+@s list | قبل ما تبعت اللينك لحد
+- افتحه من موبايل بجد، مش بس تصغير الشاشة
+- الكونسول فاضي من أي أحمر
+- كل صورة ليها `alt`، والصفحة ليها `title`
+- صغّر الصور: صورة الموبايل ممكن تعدّي 3 ميجا لوحدها
+- مفيش كلمة سر ولا مفتاح جوه الملفات
+
+@s ask | سؤال على الطاير
+رفعت الموقع، واللينك بيفتح 404. الملف الأساسي اسمه `home.html`. تعمل إيه؟
+* تسمّيه `index.html` وترفع تاني
+- تكتب `home` في الـ`title`
+- تعمل ريبو جديد
+> لما اللينك ما يقولش اسم ملف، السيرفر بيدوّر على `index.html`.
+
+@q order
+رتّب أوامر أول رفعة. الريبو متضاف قبل كده باسم `origin`.
+```sh
+git init
+git add .
+git commit -m "First version"
+git push -u origin main
+```
+> مفيش رفع من غير نقطة محفوظة، ومفيش نقطة من غير ملفات مختارة.
+
+@q match
+وصّل كل أمر بشغلته.
+~ `git add` = يختار اللي هيدخل النقطة الجاية
+~ `git commit` = يحفظ نقطة على جهازك
+~ `git push` = يرفع النقط على GitHub
+~ `git diff` = يوريك اللي اتغيّر سطر سطر
+> التلاتة الأوائل بالترتيب ده دايمًا.
+
+@q mcq
+عدّلت السعر في الملف، وكتبت `git push` على طول. إيه اللي وصل GitHub؟
+* آخر نقطة محفوظة، من غير التعديل الجديد
+- التعديل الجديد
+- كل حاجة على جهازك
+- رسالة خطأ بتمسح الملف
+> `push` بترفع نقط الحفظ. والتعديل لسه مش جوه نقطة.
+
+@q fill
+كمّل عشان يحفظ نقطة برسالة.
+```sh
+git add .
+git ___ -m "Fix cart total"
+```
+= commit
+> `-m` بعدها الرسالة اللي هتفكّرك عملت إيه.
+
+@q tf
+لما حد يفتح لينك الموقع من غير اسم ملف، السيرفر بيدوّر على __`index.html`__.
+= صح
+> عشان كده ده اسم أول صفحة في أي موقع.
+
+@q bug html
+الصورة شغالة على جهازك، ومش باينة عند الناس بعد الرفع. أنهي سطر؟
+```html
+<h1>كافيه النيل</h1>
+<p>أحلى شاي على الكورنيش</p>
+<img src="C:/site/img/tea.jpg" alt="كوباية شاي" width="200">
+```
+= 3
+fix: <img src="img/tea.jpg" alt="كوباية شاي" width="200">
+> `C:/` ده جهازك إنت. المسار لازم يبدأ من جنب `index.html`.
+
+@q out
+اكتب اللي هيتطبع بالظبط.
+```js
+const cart = { tea: 2, cake: 1 };
+const counts = Object.values(cart);
+console.log(counts.length);
+console.log(counts.reduce((a, b) => a + b, 0));
+console.log(cart.coffee ?? 0);
+```
+> صنفين، و3 قطع. والقهوة مش في السلة، فخدنا البديل.
+
+@q mcq
+عايز تجرّب شكل جديد للموقع من غير ما تلمس النسخة الشغالة. تعمل إيه؟
+* `git switch -c new-look`
+- `git push`
+- `git log`
+- تمسح الريبو وتبدأ من الأول
+> فرع جديد: تجرّب فيه براحتك، ولو ما عجبكش ترجع لـ`main`.
+
+@q mcq x
+رفعت تعديل من نص دقيقة، وصاحبك لسه شايف النسخة القديمة. إيه الأقرب؟
+* النشر بياخد وقت، أو متصفحه محتفظ بالنسخة القديمة
+- لازم تمسح الريبو
+- لازم تغيّر اسم `index.html`
+- الموقع اتمسح
+> استنى دقيقة، وخلّيه يحمّل الصفحة من جديد.
+
+@q multi x
+أنهي ملفات غلط ترفعها في ريبو عام؟
+* ملف فيه كلمة سر قاعدة البيانات
+* ملف فيه مفتاح API خاص بيك
+- `index.html`
+- `style.css`
+- صور المنتجات
+> الريبو العام أي حد يقدر يقراه، وفيه برامج بتدوّر على المفاتيح دي طول الوقت.
+
+@q tf x
+`git commit` بتحفظ النقطة على __GitHub__.
+= غلط | جهازك | جهازك بس | الجهاز | جهازك إنت
+> على جهازك بس. الرفع خطوة لوحدها: `git push`.
+
+@q essay x
+سعر الشاي غلط على الموقع المنشور. اشرح رحلة التصليح من أول ما تفتح الملف لحد ما الزائر يشوف السعر الصح، وإزاي ترجع لو طلع إنك غلطان.
+model: بفتح index.html وأعدّل السعر وأجرّب الصفحة عندي. بكتب git diff أتأكد إن السطر ده بس اللي اتغيّر. بعدها git add وgit commit -m "Fix tea price" فبقى فيه نقطة محفوظة. git push بترفعها على GitHub، وGitHub Pages بينشر النسخة الجديدة بعد دقيقة، والزائر يحمّل الصفحة من جديد ويشوف السعر. لو طلعت غلطان، كل نقطة محفوظة في التاريخ، فأقدر أرجّع القديم بـgit revert وأرفع تاني، من غير ما أفتكر السعر كان كام.
+r: التعديل والتجربة على الجهاز | 1
+r: add وcommit برسالة | 1
+r: push بترفع | 1
+r: النشر بياخد وقت أو تحديث الصفحة | 1
+r: الرجوع ممكن لأن التاريخ محفوظ | 1
+
+@q code js x
+سلة صغيرة: دوسة على أي زرار جوه `#shop` تزوّد الصنف اللي في `data-name` بسعره اللي في `data-price`. و`#cart` فيها `li` لكل صنف كده: `شاي × 2`، و`#total` فيها المجموع.
+```start
+const cart = {};
+```
+```sol
+const cart = {};
+const list = document.querySelector("#cart");
+
+function render() {
+  list.textContent = "";
+  let total = 0;
+  for (const name of Object.keys(cart)) {
+    const li = document.createElement("li");
+    li.textContent = `${name} × ${cart[name].count}`;
+    list.append(li);
+    total += cart[name].count * cart[name].price;
+  }
+  document.querySelector("#total").textContent = total;
+}
+
+document.querySelector("#shop").addEventListener("click", event => {
+  const b = event.target.closest("button");
+  if (!b) {
+    return;
+  }
+  const { name, price } = b.dataset;
+  cart[name] ??= { count: 0, price: Number(price) };
+  cart[name].count++;
+  render();
+});
+```
+```+html
+<div id="shop">
+  <button data-name="شاي" data-price="15">شاي</button>
+  <button data-name="قهوة" data-price="35">قهوة</button>
+</div>
+<ul id="cart"></ul>
+<p>المجموع: <b id="total">0</b></p>
+```
+page: 340
+p: صنف واحد :: click("[data-name=شاي]") ; texts("#cart li") => ["شاي × 1"]
+p: نفس الصنف مرتين يبقى سطر واحد :: click("[data-name=شاي]") ; click("[data-name=شاي]") ; texts("#cart li") => ["شاي × 2"]
+p: المجموع صح :: click("[data-name=شاي]") ; click("[data-name=شاي]") ; click("[data-name=قهوة]") ; text("#total") => "65"
+p: صنفين بالترتيب :: click("[data-name=قهوة]") ; click("[data-name=شاي]") ; texts("#cart li") => ["قهوة × 1", "شاي × 1"]
+hint: `dataset.price` كلام، فحوّله رقم قبل الحساب.
+
+@hw 14 | مشروع التخرّج: متجرك
+ده المشروع اللي هتحطه في الـCV. خلّص الأجزاء هنا، وجمّعهم في المعمل، ونزّلهم، وارفعهم على GitHub Pages.
+
+@q code js
+الواجهة: هات المنتجات من `/api/products`، واعمل لكل واحد `article` جوه `#shop` فيه `h3` بالاسم، و`p` عليه `class="price"` كده: `15 جنيه`، و`button` عليه `data-id` برقمه. ولو فشلت، اكتب «فشل» في `#msg`.
+```start
+async function load() {
+
+}
+
+load();
+```
+```sol
+const shop = document.querySelector("#shop");
+const msg = document.querySelector("#msg");
+
+function card(p) {
+  const box = document.createElement("article");
+  const h = document.createElement("h3");
+  h.textContent = p.name;
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = `${p.price} جنيه`;
+  const b = document.createElement("button");
+  b.dataset.id = p.id;
+  b.textContent = "ضيف للسلة";
+  box.append(h, price, b);
+  return box;
+}
+
+async function load() {
+  try {
+    const res = await fetch("/api/products");
+    if (!res.ok) {
+      throw new Error(res.status);
+    }
+    for (const p of await res.json()) {
+      shop.append(card(p));
+    }
+    msg.textContent = "";
+  } catch {
+    msg.textContent = "فشل";
+  }
+}
+
+load();
+```
+```+html
+<h1>كافيه النيل</h1>
+<p id="msg">استنى</p>
+<main id="shop"></main>
+```
+```+css
+#shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+article {
+  padding: 12px;
+  background: #e7f3ef;
+}
+```
+page: 360
+p: 4 كروت بأساميهم :: after(2000) ; texts("#shop article h3") => ["شاي", "قهوة", "عصير مانجا", "كيك"]
+p: السعر بشكله الصح :: after(2000) ; text("#shop article .price") => "15 جنيه"
+p: كل زرار عليه رقم منتجه :: after(2000) ; $$("#shop button").map(b => b.dataset.id) => ["1", "2", "3", "4"]
+p: رسالة الانتظار ما بقتش موجودة :: after(2000) ; text("#msg").includes("استنى") => false
+
+@q code js
+السلة: `add(id)` بتزوّد المنتج، و`remove(id)` بتشيله خالص. بعد كل واحدة: `#cart` فيها `li` لكل صنف كده: `شاي × 2`، و`#total` فيها المجموع، والسلة محفوظة باسم `cart`.
+```start
+const products = [
+  { id: 1, name: "شاي", price: 15 },
+  { id: 2, name: "قهوة", price: 35 },
+  { id: 4, name: "كيك", price: 30 },
+];
+
+function add(id) {
+
+}
+
+function remove(id) {
+
+}
+```
+```sol
+const products = [
+  { id: 1, name: "شاي", price: 15 },
+  { id: 2, name: "قهوة", price: 35 },
+  { id: 4, name: "كيك", price: 30 },
+];
+let cart = JSON.parse(localStorage.getItem("cart")) ?? [];
+
+function render() {
+  const list = document.querySelector("#cart");
+  list.textContent = "";
+  let total = 0;
+  for (const x of cart) {
+    const p = products.find(p => p.id === x.id);
+    const li = document.createElement("li");
+    li.textContent = `${p.name} × ${x.count}`;
+    list.append(li);
+    total += p.price * x.count;
+  }
+  document.querySelector("#total").textContent = total;
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function add(id) {
+  const old = cart.find(x => x.id === id);
+  if (old) {
+    old.count++;
+  } else {
+    cart.push({ id, count: 1 });
+  }
+  render();
+}
+
+function remove(id) {
+  cart = cart.filter(x => x.id !== id);
+  render();
+}
+
+render();
+```
+```+html
+<h2>السلة</h2>
+<ul id="cart"></ul>
+<p>المجموع: <b id="total">0</b> جنيه</p>
+```
+page: 340
+p: إضافة صنفين :: add(1) ; add(4) ; texts("#cart li") => ["شاي × 1", "كيك × 1"]
+p: نفس الصنف بيزيد في نفس السطر :: add(1) ; add(1) ; add(2) ; texts("#cart li") => ["شاي × 2", "قهوة × 1"]
+p: المجموع بيتحسب :: add(1) ; add(1) ; add(2) ; text("#total") => "65"
+p: المسح بيشيل الصنف كله :: add(1) ; add(1) ; add(4) ; remove(1) ; texts("#cart li").join() + " " + text("#total") => "كيك × 1 30"
+p: السلة اتحفظت :: add(2) ; (localStorage.getItem("cart") || "").length > 2 => true
+
+@q code css
+الشكل: على الموبايل المنتجات عمودين، ومن أول 900 بكسل 4 أعمدة. الزرار طوله 44 بكسل على الأقل وعرضه بعرض الكارت، وكلامه مقروء (تباين 4.5 أو أكتر)، ومفيش سكرول بالعرض.
+```start
+#shop {
+
+}
+```
+```sol
+body {
+  margin: 12px;
+}
+
+#shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+article {
+  padding: 14px;
+  border-radius: 12px;
+  background: #e7f3ef;
+}
+
+button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f6d5f;
+  color: white;
+  font-size: 16px;
+}
+
+@media (min-width: 900px) {
+  #shop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+```
+```+html
+<h1>كافيه النيل</h1>
+<main id="shop">
+  <article><h3>شاي</h3><p>15 جنيه</p><button>ضيف</button></article>
+  <article><h3>قهوة</h3><p>35 جنيه</p><button>ضيف</button></article>
+  <article><h3>عصير</h3><p>45 جنيه</p><button>ضيف</button></article>
+  <article><h3>كيك</h3><p>30 جنيه</p><button>ضيف</button></article>
+</main>
+```
+page: 360
+p[360]: الموبايل: عمودين :: new Set($$("article").map(a => box(a).x)).size => 2
+p[900]: 900 بكسل: 4 أعمدة :: new Set($$("article").map(a => box(a).x)).size => 4
+p[360]: الزرار سهل يتداس :: box("button").h >= 44 => true
+p[360]: الزرار بعرض الكارت :: box("button").w >= box("article").w - 60 => true
+p[360]: كلام الزرار مقروء :: contrast("button") >= 4.5 => true
+p[360]: مفيش سكرول بالعرض :: wide() => true
+
+@q essay
+اكتب README لمتجرك زي ما هيظهر على GitHub: المشروع ده إيه، وبيعمل إيه، واتبنى بإيه، وأصعب مشكلة قابلتك وحلّيتها إزاي. ولو رفعته، حط اللينك.
+model: كافيه النيل: متجر صغير على الويب لمنيو كافيه. الزائر بيشوف المنتجات، ويضيف للسلة، والمجموع بيتحسب لوحده، والسلة بتفضل موجودة بعد ما يقفل الصفحة. اتبنى بـHTML وCSS Grid وJavaScript من غير أي مكتبة، والمنتجات جاية من API بـfetch. شغال على الموبايل بعمودين وعلى الشاشة الكبيرة بأربعة. أصعب مشكلة: السلة كانت بترجع بايظة بعد التحديث، وطلع إني بحفظ الأوبجكت من غير JSON.stringify، فحوّلته وحطيت بديل لأول زيارة. اللينك: sara.github.io/shop
+r: وصف واضح للمشروع في سطرين | 1
+r: الحاجات اللي الزائر يقدر يعملها | 1
+r: الأدوات اللي اتبنى بيها | 1
+r: مشكلة حقيقية وحلها | 1.5
+r: منظّم ومفهوم لحد أول مرة يشوفه | 0.5

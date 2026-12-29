@@ -53,7 +53,7 @@ const inside = JOB => {
 /* eslint-enable no-undef */
 
 /* ---- the page itself. parts: {html, css, js}; a piece of HTML gets a plain page around it, and a whole page is left as he wrote it ---- */
-const FULL = /<!doctype|<html[\s>]|<head[\s>]|<body[\s>]/i, PLAIN = 'body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:12px;line-height:1.5}*{box-sizing:border-box}';
+const FULL = /<!doctype|<html[\s>]|<head[\s>]|<body[\s>]/i, PLAIN = 'body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:12px;line-height:1.5}*{box-sizing:border-box}button,input,select,textarea{font:inherit}';
 const script = (code, first = 0) => { try { return weave(code, 'page').replace(/<\/script/gi, '<\\/script'); } catch (e) { if (!e.loc) throw e; const x = broken(e, code); x.line += first; return `__bad(${safe(x)})`; } };
 export const assemble = (parts, job) => {
   let { html = '', css = '', js = '' } = parts; const full = FULL.test(html), strict = !!job.strict; let missed = [];
@@ -82,8 +82,8 @@ export const frame = (parts, job, on = {}) => {
 const hidden = (parts, job, w) => new Promise(done => { const F = frame(parts, job, { done: v => { clearTimeout(t); F.close(); done(v); } }), t = setTimeout(() => { F.close(); done({ slow: true }); }, 6000); F.el.style.cssText = `position:absolute;top:0;left:-12000px;width:${w}px;height:${job.h || 700}px;border:0;visibility:hidden`; F.el.tabIndex = -1; F.el.setAttribute('aria-hidden', 'true'); document.body.append(F.el); });
 
 export const snap = (parts, { w = 800, ...o } = {}) => hidden(parts, { ...o, mode: 'snap' }, w);
-/* tests: ['p', what it means, expression, expected, width]. One that clicks or types gets a fresh page */
+/* tests: ['p', what it means, expression, expected, width]. One that does something before it looks gets a fresh page */
 export const test = async (parts, tests, o = {}) => {
-  const sets = {}, busy = t => /\b(click|type|check|submit|press|after)\(/.test(t[2]); tests.forEach((t, i) => (sets[busy(t) ? 'n' + i : 'w' + (t[4] || 0)] ||= []).push(i)); const out = new Array(tests.length); let slow = false;
+  const sets = {}, busy = t => /\s;\s|\b(click|type|check|submit|press|after)\(/.test(t[2]); tests.forEach((t, i) => (sets[busy(t) ? 'n' + i : 'w' + (t[4] || 0)] ||= []).push(i)); const out = new Array(tests.length); let slow = false;
   await Promise.all(Object.values(sets).map(async I => { const r = await hidden(parts, { ...o, mode: 'check', tests: I.map(i => tests[i]) }, tests[I[0]][4] || o.w || 800); if (r.slow) { slow = true; return; } I.forEach((i, k) => { out[i] = { ...(r.rows[k] || { ok: false, got: '', err: r.err }), page: r.err }; }); })); return slow ? { slow: true } : { value: out };
 };
