@@ -3,7 +3,7 @@
    with the same Python and SQLite that the page uses, and every model solution must pass its own tests.
    Run: node uni-courses/build.mjs [course …]   (no arguments: all of them) */
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
-import { HELPER, LOCK, zip } from '../track-city/uni/rt/helper.js';
+import { HELPER, LOCK, zip } from '../track-city/uni/rt/helper.js'; import { tongue, TONGUES } from './tongue.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), CITY = path.join(HERE, '../track-city/'), RT = path.join(CITY, 'uni/rt/'), require = createRequire(import.meta.url);
 
 /* ---- the two engines ---- */
@@ -135,13 +135,19 @@ const write = C => {
   console.log(C.id, lec.length, 'lectures,', lec.reduce((a, l) => a + l.s.length, 0), 'slides,', q.length, 'questions,', hw.length, 'assignments,', Math.round(fs.statSync(`${CITY}uni/c/${C.id}.json`).size / 1024), 'KB', JSON.stringify(kinds));
   lec.forEach((l, i) => { const n = q.filter(x => x.l === i + 1 && x.b === 'q').length, m = q.filter(x => x.l === i + 1 && x.b === 'x').length, min = Math.round(l.v.reduce((a, v) => a + v[2], 0) / 60); console.log(`  ${i + 1}. ${l.t} — ${l.s.length} slides, ${n} quiz, ${m} exam, ${min} min of video${l.key.length < 4 ? ' KEYS?' : ''}${l.do.length < 2 ? ' DO?' : ''}`); });
 };
+/* a language course is written another way, and takes its lessons from the page of that language */
+const spoken = f => (/^lang: (\w+)/m.exec(fs.readFileSync(path.join(HERE, f), 'utf8')) || [])[1], topics = lang => Object.fromEntries(JSON.parse(fs.readFileSync(`${CITY}${lang}/data.json`, 'utf8')).topics.map(t => [t.id, t]));
 const want = process.argv.slice(2), files = fs.readdirSync(HERE).filter(f => f.endsWith('.txt') && (!want.length || want.includes(f.slice(0, -4))));
-for (const f of files) write(build(f));
+for (const f of files) { const lang = spoken(f); write(TONGUES.includes(lang) ? tongue(path.join(HERE, f), { fail, lessons: topics(lang) }) : build(f)); }
 
 /* the catalogue the registration page opens with: every course without its slides and questions */
-const ORDER = ['cs101', 'da101', 'ps101', 'de101', 'fr101', 'es101', 'it101', 'zh101', 'en101'], have = ORDER.filter(id => fs.existsSync(`${CITY}uni/c/${id}.json`));
+/* the systems in the order the hall shows them: [area, hue of the ink, how strong it is] */
+const CODE = 'البرمجة', DATA = 'البيانات وحل المسائل', TALK = 'اللغات', SYSTEMS = {
+  cs101: [CODE, 28, 1], web101: [CODE, 258, .95], be101: [CODE, 152, .68], mob101: [CODE, 52, .62], ai101: [CODE, 340, 1.1], gen101: [CODE, 295, 1.15], dev101: [CODE, 235, .6], sec101: [CODE, 205, .45], test101: [CODE, 118, .57], game101: [CODE, 38, .8], emb101: [CODE, 88, .52], ux101: [CODE, 358, 1],
+  da101: [DATA, 8, 1], ps101: [DATA, 318, .98], de101: [TALK, 78, .55], fr101: [TALK, 250, .78], es101: [TALK, 47, .68], it101: [TALK, 150, .7], zh101: [TALK, 25, 1.03], en101: [TALK, 270, 1] };
+const have = Object.keys(SYSTEMS).filter(id => fs.existsSync(`${CITY}uni/c/${id}.json`));
 fs.writeFileSync(`${CITY}uni/c/index.json`, '[\n' + have.map(id => {
   const { meta, lec, q, hw } = JSON.parse(fs.readFileSync(`${CITY}uni/c/${id}.json`, 'utf8')), { code, name, short, lang, need, gain, after, project } = meta;
-  return JSON.stringify({ id, code, name, short, lang, need, gain, after, project, slides: lec.reduce((a, l) => a + l.s.length, 0), q: q.length, lec: lec.map(l => ({ t: l.t, goal: l.goal, do: l.do.length, v: l.v.map(v => Math.max(1, Math.round(v[2] / 60))) })), hw: hw.map(h => ({ after: h.after, t: h.t })) });
+  const [area, hue, k] = SYSTEMS[id]; return JSON.stringify({ id, code, name, short, lang, area, ink: [hue, k], need, gain, after, project, slides: lec.reduce((a, l) => a + l.s.length, 0), q: q.length, lec: lec.map(l => ({ t: l.t, goal: l.goal, do: l.do.length, v: l.v.map(v => Math.max(1, Math.round(v[2] / 60))) })), hw: hw.map(h => ({ after: h.after, t: h.t })) });
 }).join(',\n') + '\n]\n');
 if (bad) { console.error(bad + ' problems'); process.exit(1); }

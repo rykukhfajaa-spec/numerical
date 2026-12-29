@@ -1,0 +1,1112 @@
+@course de101
+code: ألماني 101
+name: الألماني A1: من أول حرف لأول حوار
+short: الألماني
+lang: de
+need: مفيش. من الصفر خالص.
+gain: تعرّف نفسك، وتطلب أكل، وتسأل عن السعر والميعاد، وتكتب عن يومك.
+after: مستوى A2 من حي الألماني في المدينة.
+project: رسالة تعارف كاملة لصديق ألماني، فيها عيلتك ويومك ودعوة
+rub: الأفعال متصرّفة صح | 1
+rub: ترتيب الكلام والأدوات | 1
+
+@lec الحروف والأصوات | laute
+goal: تقرا أي كلمة ألماني بصوت صح ; تعرف ä ö ü ß ; تقول أول اتناشر كلمة
+key: الألماني بيتقري زي ما بيتكتب. احفظ الأصوات مرة واحدة وخلاص.
+key: `ei` بتتنطق «آي»، و`ie` ياء طويلة. بص على الحرف التاني تعرف الصوت.
+key: `w` زي v، و`v` زي f، و`z` بتتنطق «تس».
+key: `ch` بعد a وo وu خاء، وبعد i وe شين خفيفة.
+key: `ß` سين عادية، والحرف اللي قبلها طويل.
+do: اقرا كلمات السلايدات بصوت عالي 3 مرات، وسجّل صوتك في المرة التالتة وقارن.
+do: اكتب 10 كلمات من المحاضرة من الذاكرة، وراجع الحروف اللي عليها نقط.
+@sound أربع حروف زيادة عن الإنجليزي
+ä | «إ» مفتوحة وممدودة | spät | متأخر
+ö | قول «إيه» وشفايفك مدوّرة | schön | جميل
+ü | قول «إي» وشفايفك مضمومة | fünf | خمسة
+ß | سين عادية | heißen | يتسمّى
+@sound حرفين بصوت واحد
+ei | آي | nein | لأ
+ie | ياء طويلة | vier | أربعة
+eu | أوي | neun | تسعة
+sch | شين | schön | جميل
+@ask بص على الحرف التاني
+`drei` يعني تلاتة. تتنطق إزاي؟ :: دراي | دري | دريه | دروي :: `ei` دايمًا «آي».
+@sound حروف بتخدعك
+w | زي v في الإنجليزي | Wasser | مية
+v | زي f | Vater | أب
+z | تس | zehn | عشرة
+j | ياء | ja | أيوه
+@sound صوت `ch` بوشين
+ach, och, uch | خاء | acht | تمانية
+ich, ech | شين خفيفة من قدام | ich | أنا
+st | «شت» في أول الكلمة | Straße | شارع
+sp | «شپ» في أول الكلمة | sprechen | يتكلم
+@words أول كلمات معاك
+ja = أيوه
+nein = لأ
+bitte = لو سمحت
+danke = شكرًا
+schön = جميل
+spät = متأخر
+das Wasser = المية
+die Schule = المدرسة
+die Straße = الشارع
+der Vater = الأب
+fünf = خمسة
+acht = تمانية
+zehn = عشرة
+@vs نفس الحروف، ترتيب مختلف
+a: `ei` = آي | `nein` لأ | `drei` تلاتة | `mein` بتاعي
+b: `ie` = ياء طويلة | `vier` أربعة | `sieben` سبعة | `viel` كتير
+الحرف التاني هو اللي بيتنطق باسمه الإنجليزي: i تبقى «آي»، وe تبقى «إي».
+@ask سؤال على الطاير
+أنهي كلمة فيها `ch` بتتنطق خاء؟ :: acht | ich | nicht | sprechen :: بعد a خاء، وبعد i وe شين خفيفة.
+@lines
+Zwei Wasser, bitte. = اتنين مية لو سمحت.
+Das ist mein Vater. = ده أبويا.
+Das Wasser ist {kalt}. = المية ساقعة. ~ `kalt` ساقع، وحرف `a` هنا قصير.
+Es ist schon {spät}. = الوقت اتأخر خلاص. ~ `spät` بـ`ä` طويلة.
+Wo ist die {Straße}? = الشارع فين؟ ~ `ß` بعد حرف طويل.
+Die Schule ist {schön}. = المدرسة جميلة. ~ `schön` بـ`ö`، و`schon` من غيرها يعني خلاص.
+Vier und vier ist {acht}. = أربعة وأربعة تمانية. ~ `acht` فيها خاء.
+Nein, danke. = لأ، شكرًا.
+Ich spreche ein bisschen Deutsch. = بتكلم ألماني شوية.
+Meine Schule ist sehr groß. = مدرستي كبيرة جدًا.
+Fünf Euro, bitte. = خمسة يورو لو سمحت.
+Das ist sehr schön. = ده جميل جدًا.
+Hier ist die Schule. # Die Schule ist hier. = المدرسة هنا.
+@q
+? `z` في `zehn` بتتنطق إزاي؟ :: تس | ز | س | ش :: `z` في الألماني دايمًا «تس».
+? `Wasser` أول صوت فيها زي :: v الإنجليزي | w الإنجليزي | f الإنجليزي | b الإنجليزي :: `w` بتتنطق زي v.
+?x `Vater` أول صوت فيها :: ف | ڤ | و | ب :: `v` في الكلمات الألماني الأصلية زي f.
+?x `st` في أول `Straße` بتتنطق :: شت | ست | تس | زت :: `st` و`sp` في أول الكلمة بتبدأ بشين.
+?x أنهي كلمة فيها «آي»؟ :: drei | vier | die | viel :: `ei` هي «آي»، والباقي فيهم `ie`.
+T `ie` في `vier` بتتنطق __ياء طويلة__ :: صح :: الحرف التاني `e`، فالصوت «إي».
+T `ß` بتتنطق __زي الزين__ :: غلط = سين / س / زي السين :: `ß` سين عادية بعد حرف طويل.
+Tx `eu` في `neun` بتتنطق __أو__ :: غلط = أوي :: `eu` و`äu` الاتنين «أوي».
+H schön :: schön | schon | Schule | Schuhe :: `ö` شفايفك مدوّرة، و`schon` بـo عادية.
+H vier :: vier | viel | wir | fünf :: `v` زي f، و`ie` طويلة.
+Hx zehn :: zehn | zwei | sieben | neun :: `zehn` بـe طويلة.
+@essay
+صاحبك بيقرا `drei` و`die` بنفس الصوت. اشرح له الفرق بين `ei` و`ie`، وادّيله كلمتين لكل صوت، وقول له يفتكرها إزاي.
+model: `ei` بتتنطق «آي» زي `nein` و`drei`. و`ie` ياء طويلة زي `vier` و`viel`. يفتكرها بالحرف التاني: لو i يبقى «آي»، ولو e يبقى «إي».
+r: نطق `ei` صح | 1
+r: نطق `ie` صح | 1
+r: كلمتين صح لكل صوت | 2
+r: طريقة يفتكر بيها | 1
+
+@lec التعارف: اسمك ومنين | hallo
+goal: تسلّم وتعرّف نفسك ; تسأل حد عن اسمه وبلده ; تفرّق بين `du` و`Sie`
+key: `du` لصاحبك وقريبك، و`Sie` لأي حد كبير أو ما تعرفوش. لو محتار ابدأ بـ`Sie`.
+key: `Sie` بتاعة الاحترام أولها حرف كبير دايمًا.
+key: الاسم: `Ich heiße …` أو `Mein Name ist …`.
+key: البلد: `Ich komme aus …`، والسكن: `Ich wohne in …`.
+key: السؤال عن الحال: `Wie geht es dir?` لصاحبك، و`Wie geht es Ihnen?` للغريب.
+do: عرّف نفسك قدام المراية في 5 جمل، 3 مرات من غير ما تبص.
+do: اكتب الحوار تاني، وغيّر `du` لـ`Sie` في كل سطر.
+@words سلام
+Hallo = أهلًا
+Guten Morgen = صباح الخير
+Guten Tag = نهارك سعيد
+Guten Abend = مساء الخير
+Tschüss = سلام
+Auf Wiedersehen = مع السلامة
+@rule `du` ولا `Sie`؟
+`du` لصاحبك وقريبك وأي طفل. `Sie` لأي حد كبير أو ما تعرفوش، حتى لو سنه قريب منك.
++ Wie heißt du? = اسمك إيه؟ (لصاحبك)
++ Wie heißen Sie? = اسم حضرتك إيه؟
+@form فعلين تبدأ بيهم
+! | ich | du | Sie
+heißen | heiße | heißt | heißen
+kommen | komme | kommst | kommen
+wohnen | wohne | wohnst | wohnen
+@ask أول يوم شغل
+داخل على المدير لأول مرة وعايز تعرف اسمه. تقول إيه؟ :: Wie heißen Sie? | Wie heißt du? | Wie heiße ich? | Wer bist du? :: حد كبير وما تعرفوش، يبقى `Sie` والفعل `heißen`.
+@words اسمك وبلدك
+der Name = الاسم
+das Land = البلد
+Ägypten = مصر
+Deutschland = ألمانيا
+woher = منين
+der Freund = الصاحب
+die Frau = الست
+@talk أول يوم في الكورس
+Karim: Hallo! Wie heißt du? = أهلًا! اسمك إيه؟
+Nina: Ich heiße Nina. Und du? = اسمي نينا. وإنت؟
+Karim: Ich heiße Karim. Woher kommst du? = اسمي كريم. إنتي منين؟
+Nina: Ich komme aus Berlin. Und du? = أنا من برلين. وإنت؟
+Karim: Aus Ägypten. Ich wohne in Kairo. = من مصر. ساكن في القاهرة.
+Nina: Freut mich! = اتشرفت!
+@vs فين ومنين ولفين
+a: `wo` فين | `Wo wohnst du?` | ساكن فين؟
+b: `woher` منين | `Woher kommst du?` | إنت منين؟
+نفس فكرة العربي: «فين» لوحدها، و«منين» فيها حرف زيادة.
+@lines
+Guten Tag, ich heiße ^Karim. # Guten Tag, mein Name ist Karim. = نهارك سعيد، أنا اسمي كريم.
+Ich komme aus Ägypten. = أنا من مصر.
+Woher {kommst} du? = إنت منين؟ ~ مع `du` النهاية `st`.
+Wie {heißen} Sie? = اسم حضرتك إيه؟ ~ مع `Sie` الفعل بيفضل زي المصدر.
+Ich {wohne} in Kairo. = أنا ساكن في القاهرة. ~ مع `ich` النهاية `e`.
+Kommen {Sie} aus Deutschland? = حضرتك من ألمانيا؟ ~ `Sie` بحرف كبير للاحترام.
+Das {ist} mein Freund Ali. = ده صاحبي علي. ~ `das ist` لتقديم أي حد.
+Nein, ich komme aus Österreich. = لأ، أنا من النمسا.
+Auf Wiedersehen, Frau Müller! = مع السلامة يا مدام مولر!
+Wie geht es dir? # Wie geht's dir? # Wie geht's? = عامل إيه؟
+Mir geht es gut, danke. # Es geht mir gut, danke. # Mir geht's gut, danke. = أنا كويس، شكرًا.
+Meine Freundin wohnt in Berlin. = صاحبتي ساكنة في برلين.
+Freut mich, Herr Schmidt! = اتشرفت يا أستاذ شميت!
+@q
+? أنهي تحية تنفع الساعة تمانية الصبح؟ :: Guten Morgen | Guten Abend | Gute Nacht | Auf Wiedersehen :: `Morgen` هو الصبح.
+? `Woher kommst du?` معناها إيه؟ :: إنت منين؟ | إنت فين؟ | رايح فين؟ | جاي إمتى؟ :: `woher` منين، و`wo` فين، و`wohin` لفين.
+? `Ich komme ___ Ägypten.` :: aus | in | von | nach :: البلد اللي إنت منها بتيجي مع `aus`.
+?x حد قالك `Wie geht's?` ترد بإيه؟ :: Gut, danke. | Ich heiße Ali. | Aus Ägypten. | Guten Tag. :: بيسأل عن حالك مش عن اسمك.
+?x ماشي من الشغل وبتسلّم على المدير: :: Auf Wiedersehen! | Guten Morgen! | Freut mich! | Hallo! :: دي تحية الوداع الرسمية.
+T مع `du` الفعل `kommen` بيبقى __kommt__ :: غلط = kommst :: `du` بتاخد `st`.
+T `Sie` بتاعة الاحترام أولها حرف __كبير__ دايمًا :: صح :: حتى في نص الجملة.
+Tx مع `ich` الفعل بيخلص بـ__en__ :: غلط = e :: `ich komme` و`ich wohne`.
+H Guten Abend! :: مساء الخير | صباح الخير | نهارك سعيد | تصبح على خير :: `Abend` المسا.
+Hx Woher kommen Sie? :: حضرتك منين؟ | اسم حضرتك إيه؟ | حضرتك ساكن فين؟ | حضرتك عامل إيه؟ :: `woher` منين.
+@essay كارت التعارف
+اكتب 5 جمل تعرّف بيها نفسك لزميل جديد: سلّم، وقول اسمك، وبلدك، وساكن فين، واسأله عن اسمه.
+model: Hallo! Ich heiße Karim. Ich komme aus Ägypten. Ich wohne in Kairo. Und du? Wie heißt du?
+r: التحية والاسم | 1
+r: البلد والسكن | 1
+r: السؤال عن اسمه | 1
+
+@lec أهم فعلين: sein وhaben | sein
+goal: تقول إنت مين وعامل إيه ; تقول عندك إيه ; تختار الفعل الصح منهم
+key: `sein`: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.
+key: `haben`: ich habe, du hast, er hat, wir haben, ihr habt, sie haben.
+key: السن بـ`sein`: `Ich bin zwanzig Jahre alt`.
+key: الجوع والعطش والوقت بـ`haben`: `Ich habe Hunger`.
+key: «أنا تعبان» في العربي من غير فعل. في الألماني لازم `bin`.
+do: قول التصريفين بصوت عالي وإنت ماشي، 5 مرات لكل فعل.
+do: اكتب 3 جمل بـ`sein` و3 بـ`haben` عن نفسك.
+@say من غيرهم مفيش جملة
+big: bin
+في العربي بنقول «أنا طالب» وخلاص. الألماني بيقول «أنا أكون طالب»: `Ich bin Student`.
+@form التصريف كله
+! | sein | haben
+ich | bin | habe
+du | bist | hast
+er, sie, es | ist | hat
+wir | sind | haben
+ihr | seid | habt
+sie, Sie | sind | haben
+@words حاسس بإيه؟
+müde = تعبان
+krank = عيان
+glücklich = مبسوط
+nett = لطيف
+der Hunger = الجوع
+der Durst = العطش
+@rule مين بـ`sein` ومين بـ`haben`؟
+`sein` للي إنت عليه: اسمك وشغلك وسنك وحالتك. `haben` للي معاك أو عندك، ومعاهم الجوع والعطش.
++ Ich bin zwanzig Jahre alt. = عندي عشرين سنة.
++ Ich habe Hunger. = أنا جعان.
++ Wir haben keine Zeit. = مفيش عندنا وقت.
+@ask فخ السن
+عايز تقول «عندي 20 سنة». تبدأ بإيه؟ :: Ich bin | Ich habe | Ich heiße | Ich komme :: العربي بيقول «عندي»، والألماني بيقول «أكون».
+@words ناس وحاجات
+der Student = الطالب
+die Ärztin = الدكتورة
+der Bruder = الأخ
+die Schwester = الأخت
+die Zeit = الوقت
+die Frage = السؤال
+neu = جديد
+@talk في الاستراحة
+Nina: Bist du müde? = إنت تعبان؟
+Karim: Ja, und ich habe Hunger. = أيوه، وجعان.
+Nina: Ich habe ein Brot. Hier, bitte! = معايا ساندوتش. اتفضل!
+Karim: Danke! Du bist sehr nett. = شكرًا! إنتي لطيفة جدًا.
+Nina: Wie alt bist du? = عندك كام سنة؟
+Karim: Ich bin zwanzig. = عشرين.
+@lines
+Meine Schwester ist heute krank. # Heute ist meine Schwester krank. = أختي عيانة النهارده.
+Wir sind Studenten aus ^Ägypten. = إحنا طلبة من مصر.
+Ich {bin} sehr müde. = أنا تعبان جدًا. ~ الحالة بـ`sein`: `ich bin`.
+Wir {haben} keine Zeit. = مفيش عندنا وقت. ~ الوقت بـ`haben`.
+{Hast} du Hunger? = إنت جعان؟ ~ الجوع بـ`haben`، ومع `du` تبقى `hast`.
+Sie {ist} Ärztin. = هي دكتورة. ~ المهنة بـ`sein` ومن غير أداة.
+Ihr {seid} sehr nett. = إنتوا لطاف جدًا. ~ مع `ihr` بنقول `seid`.
+Ich bin zwanzig Jahre alt. # Ich bin 20 Jahre alt. # Ich bin zwanzig. = عندي عشرين سنة. ~ السن بـ`sein` مش `haben`.
+Er hat zwei Brüder. = عنده أخين.
+Das Buch ist neu. = الكتاب جديد.
+Habt ihr Durst? = إنتوا عطشانين؟
+Ich habe eine Frage. = عندي سؤال.
+^Karim und Nina sind glücklich. # Nina und Karim sind glücklich. = كريم ونينا مبسوطين.
+@q
+? `Du ___ mein Freund.` :: bist | bin | ist | hast :: مع `du` في `sein` بنقول `bist`.
+? أنهي جملة صح؟ :: Wir haben Zeit. | Wir hat Zeit. | Wir sind Zeit. | Wir habt Zeit. :: مع `wir` الفعل زي المصدر `haben`.
+? `ihr` معناها إيه؟ :: إنتوا | هي | إحنا | أنا :: `ihr seid` إنتوا، و`sie ist` هي.
+?x `Er ___ Fieber.` عنده سخونية: :: hat | ist | habe | bist :: أعراض المرض بـ`haben`، ومع `er` تبقى `hat`.
+?x عايز تقول «إحنا تعبانين»: :: Wir sind müde. | Wir haben müde. | Wir müde. | Wir seid müde. :: الحالة بـ`sein`، ومع `wir` تبقى `sind`.
+T «أنا جعان» بالألماني: `Ich __bin__ Hunger` :: غلط = habe :: حرفيًا «عندي جوع».
+T مع `du` بنقول `du __bist__` :: صح :: bin, bist, ist.
+Tx `er __habt__ Zeit` تصريف سليم :: غلط = hat :: `habt` مع `ihr` بس.
+H Ich habe Durst. :: أنا عطشان | أنا جعان | أنا تعبان | عندي سؤال :: `Durst` العطش، و`Hunger` الجوع.
+Hx Ist sie krank? :: هي عيانة؟ | هي تعبانة؟ | هما عيانين؟ | إنت عيان؟ :: `krank` عيان، و`ist` للمفرد.
+@essay
+اكتب 5 جمل: سنك، وبتدرس أو بتشتغل إيه، وجملة عن حد من عيلتك، وحاجة عندك، وحاسس بإيه النهارده.
+model: Ich bin zwanzig Jahre alt. Ich bin Student. Mein Bruder ist Arzt. Ich habe ein Auto. Ich bin heute müde.
+r: السن والدراسة أو الشغل بـ`sein` | 1
+r: جملة عن حد من العيلة | 1
+r: جملة بـ`haben` وجملة إحساس | 1
+
+@lec المضارع: فعل لكل ضمير | praesens
+goal: تصرّف أي فعل منتظم ; تعرف الأفعال اللي حرفها بيتغير ; تحكي بتعمل إيه في يومك
+key: شيل `en` من المصدر، وركّب: e, st, t, en, t, en.
+key: المضارع واحد: `Ich lerne` يعني بتعلم دلوقتي، أو كل يوم، أو هتعلم بكرة.
+key: لو الجذر آخره t أو d زوّد `e` عشان يتنطق: `er arbeitet`.
+key: أفعال حرفها بيتغير مع `du` و`er` بس: `fahren`، `du fährst`.
+do: صرّف `trinken` و`kaufen` و`machen` كتابة، وبعدها بصوت.
+do: قول 5 حاجات بتعملها كل يوم، كل واحدة بفعل مختلف.
+@words أفعال كل يوم
+lernen = يتعلم
+arbeiten = يشتغل
+wohnen = يسكن
+trinken = يشرب
+kaufen = يشتري
+spielen = يلعب
+@rule شيل وركّب
+المصدر آخره `en`. شيلها، وحط نهاية الضمير مكانها.
++ Ich lerne Deutsch. = بتعلم ألماني.
++ Du lernst schnell. = بتتعلم بسرعة.
++ Er arbeitet in Berlin. = بيشتغل في برلين.
+@form النهايات
+! | lernen | arbeiten | sprechen
+ich | lern__e__ | arbeit__e__ | sprech__e__
+du | lern__st__ | arbeit__est__ | spr__i__chst
+er, sie, es | lern__t__ | arbeit__et__ | spr__i__cht
+wir | lern__en__ | arbeit__en__ | sprech__en__
+ihr | lern__t__ | arbeit__et__ | sprech__t__
+sie, Sie | lern__en__ | arbeit__en__ | sprech__en__
+@ask ركّب إنت
+`machen` يعني يعمل. «إنت بتعمل» تبقى: :: du machst | du macht | du machen | du mache :: مع `du` النهاية `st`.
+@words أفعال حرفها بيتغير
+sprechen = يتكلم
+essen = ياكل
+lesen = يقرا
+fahren = يسوق
+schlafen = ينام
+sehen = يشوف
+@vs تغييرين بس
+a: `e` تبقى `i` أو `ie` | `du sprichst` بتتكلم | `er isst` بياكل | `sie liest` بتقرا
+b: `a` تبقى `ä` | `du fährst` بتسوق | `er schläft` نايم
+التغيير مع `du` و`er` و`sie` المفرد بس. باقي الضماير عادي.
+@talk بتعمل إيه في حياتك؟
+Nina: Was machst du in Kairo? = بتعمل إيه في القاهرة؟
+Karim: Ich arbeite und lerne Deutsch. = بشتغل وبتعلم ألماني.
+Nina: Sprichst du auch Englisch? = بتتكلم إنجليزي كمان؟
+Karim: Ja, ein bisschen. Und du? = أيوه، شوية. وإنتي؟
+Nina: Ich lese viel und spiele Tennis. = بقرا كتير وبلعب تنس.
+@lines
+^Nina trinkt jeden Morgen Kaffee. # Jeden Morgen trinkt Nina Kaffee. = نينا بتشرب قهوة كل يوم الصبح.
+Die Kinder spielen im Park. # Im Park spielen die Kinder. = الأطفال بيلعبوا في الجنينة.
+Wir {lernen} jeden Tag Deutsch. = بنتعلم ألماني كل يوم. ~ مع `wir` الفعل زي المصدر.
+{Sprichst} du Englisch? = بتتكلم إنجليزي؟ ~ `sprechen` بتبقى `sprich` مع `du` و`er`.
+Er {arbeitet} in Berlin. = بيشتغل في برلين. ~ الجذر آخره t، فبنزوّد `e` قبل النهاية.
+Sie {liest} ein Buch. = هي بتقرا كتاب. ~ `lesen` بتبقى `liest` مع `sie` المفرد.
+Du {fährst} sehr schnell. = إنت بتسوق بسرعة جدًا. ~ `fahren` بتاخد `ä` مع `du`.
+Was machst du heute? = بتعمل إيه النهارده؟
+Mein Vater schläft noch. = أبويا لسه نايم.
+Wir essen heute Pizza. # Heute essen wir Pizza. = هناكل بيتزا النهارده.
+Ihr lernt sehr schnell. = إنتوا بتتعلموا بسرعة جدًا.
+Ich kaufe ein Buch. = هشتري كتاب.
+Siehst du das Haus? = شايف البيت ده؟
+@q
+? `Du ___ zu schnell.` من `fahren`: :: fährst | fahrst | fährt | fahren :: مع `du` النقط بتظهر والنهاية `st`.
+? «هو بيتعلم»: :: er lernt | er lerne | er lernst | er lernen :: مع `er` النهاية `t`.
+? `Ich lerne morgen` معناها: :: هذاكر بكرة | ذاكرت امبارح | كنت بذاكر | بحب المذاكرة :: المضارع مع كلمة زي بكرة بيبقى مستقبل.
+?x `Nina ___ Arabisch.` من `sprechen`: :: spricht | sprecht | sprichst | spreche :: نينا هي، يبقى `i` والنهاية `t`.
+?x `Ihr ___ in Kairo.` من `wohnen`: :: wohnt | wohnst | wohnen | wohne :: مع `ihr` النهاية `t`.
+T مع `wir` الفعل بيبقى زي __المصدر__ :: صح :: `wir lernen` و`lernen` نفس الشكل.
+T `er __arbeit__` تصريف سليم :: غلط = arbeitet :: الجذر آخره t، فبنزوّد `et`.
+Tx `du __sprechst__ Deutsch` تصريف سليم :: غلط = sprichst :: `e` بتبقى `i` مع `du`.
+H Er schläft. :: هو نايم | هو بياكل | هو بيلعب | هو بيقرا :: `schlafen` ينام، ومع `er` بـ`ä`.
+Hx Sie isst viel. :: بتاكل كتير | بتشرب كتير | بتقرا كتير | بتشتغل كتير :: `essen` بتبقى `isst`.
+@essay يوم عادي
+اكتب 6 جمل عن يوم عادي ليك: بتشتغل أو بتدرس فين، وبتاكل وتشرب إيه، وبتعمل إيه بعدها، وجملة عن حد عايش معاك.
+model: Ich arbeite in Kairo. Ich trinke jeden Morgen Kaffee. Ich lerne Deutsch. Am Abend lese ich ein Buch. Ich spiele Fußball. Mein Bruder schläft viel.
+r: 5 أفعال مختلفة على الأقل | 2
+r: جملة عن حد تاني بـ`er` أو `sie` | 1
+
+@lec كل اسم وله أداة: der die das | artikel
+goal: تعرف نوع الاسم من آخره ; تختار بين `ein` و`eine` ; تبدّل الاسم بضمير
+key: الأداة جزء من الكلمة. احفظ `der Tisch` كلمة واحدة، مش `Tisch`.
+key: اللي آخره ung وheit وkeit وschaft وion مؤنث `die`.
+key: اللي آخره chen وlein محايد `das`، حتى `das Mädchen`.
+key: `ein` للمذكر والمحايد، و`eine` للمؤنث.
+key: كل الأسماء في الألماني أولها حرف كبير.
+do: علّق ورقة على 10 حاجات في البيت باسمها وأداتها.
+do: لوّن كلمات المحاضرة: أزرق للمذكر، وأحمر للمؤنث، وأخضر للمحايد.
+@words مذكر ومؤنث ومحايد
+der Tisch = الترابيزة
+der Stuhl = الكرسي
+der Mann = الراجل
+die Lampe = اللمبة
+die Tür = الباب
+die Wohnung = الشقة
+@vs النوع مش زي العربي
+a: في العربي | الترابيزة مؤنث | الباب مذكر
+b: في الألماني | `der Tisch` مذكر | `die Tür` مؤنث
+ما تترجمش النوع. احفظ الأداة مع الكلمة كأنها أول حرف منها.
+@rule آخر الكلمة بيكشفها
+فيه نهايات نوعها ثابت. دول هيوفّروا عليك نص الحفظ.
++ die Wohnung = الشقة: ung دايمًا مؤنث
++ das Mädchen = البنت: chen دايمًا محايد
++ der Lehrer = المدرس: المهن اللي آخرها er مذكر
+@words في البيت
+das Buch = الكتاب
+das Kind = الطفل
+das Fenster = الشباك
+das Haus = البيت
+das Mädchen = البنت
+der Lehrer = المدرس
+@form المعروف ومش المعروف
+! | مذكر | مؤنث | محايد
+المعروف | der Tisch | die Lampe | das Buch
+مش معروف | ein Tisch | ein__e__ Lampe | ein Buch
+بدل الاسم | er | sie | es
+@ask طبّق
+`Zeitung` يعني جورنال. أداتها إيه؟ :: die | der | das | ein :: آخرها ung، يبقى مؤنث من غير تفكير.
+@talk شقة جديدة
+Nina: Ist das deine Wohnung? = دي شقتك؟
+Karim: Ja. Die Wohnung ist klein, aber schön. = أيوه. الشقة صغيرة بس حلوة.
+Nina: Der Tisch ist neu, oder? = الترابيزة جديدة، صح؟
+Karim: Ja, er ist neu. = أيوه، جديدة.
+Nina: Und was ist das? = وإيه ده؟
+Karim: Das ist eine Lampe aus Ägypten. = دي لمبة من مصر.
+@lines
+Der Mann liest ein Buch. = الراجل بيقرا كتاب.
+Das Haus ist alt, aber schön. = البيت قديم بس حلو.
+{Der} Tisch ist neu. = الترابيزة جديدة. ~ `Tisch` مذكر في الألماني.
+{Die} Wohnung ist klein. = الشقة صغيرة. ~ آخرها ung، يبقى `die`.
+Das ist {eine} Lampe. = دي لمبة. ~ المؤنث بياخد `eine`.
+{Das} Mädchen heißt Lina. = البنت اسمها لينا. ~ آخرها chen، يبقى محايد.
+Wo ist {das} Buch? = الكتاب فين؟ ~ `Buch` محايد.
+Das ist ein Stuhl. = ده كرسي.
+Die Tür ist offen. = الباب مفتوح.
+Das Kind spielt im Haus. # Im Haus spielt das Kind. = الطفل بيلعب في البيت.
+- Ist das Fenster offen? = الشباك مفتوح؟
+Der Lehrer kommt aus ^Hamburg. = المدرس من هامبورج.
+Die Frau trinkt einen Kaffee. = الست بتشرب قهوة.
+@q
+? `Wohnung` أداتها إيه؟ :: die | der | das | ein :: كل اللي آخره ung مؤنث.
+? `das Mädchen` محايد ليه؟ :: عشان آخرها chen | عشان البنت صغيرة | عشان مفرد | عشان أولها M :: النهاية بتغلب المعنى.
+? أنهي كلمة تاخد `eine`؟ :: Tür | Tisch | Buch | Stuhl :: `die Tür` مؤنث، والباقي مذكر أو محايد.
+?x `Die Lampe ist neu.` بالضمير: `___ ist neu.` :: Sie | Er | Es | Ihr :: المؤنث ضميره `sie` حتى لو جماد.
+?x `Station` و`Freiheit` و`Zeitung` التلاتة: :: die | der | das | كل واحدة بأداة :: ion وheit وung كلهم مؤنث.
+T كلمة `Buch` أداتها __der__ :: غلط = das :: `das Buch` محايد.
+T كل كلمة آخرها `ung` أداتها __die__ :: صح :: قاعدة من غير استثناء تقريبًا.
+Tx بنقول `__eine__ Kind` :: غلط = ein :: `Kind` محايد، والمحايد بياخد `ein`.
+H die Tür :: الباب | الشباك | الترابيزة | الكرسي :: `die Tür` الباب، و`das Fenster` الشباك.
+Hx Der Stuhl ist alt. :: الكرسي قديم | الكرسي جديد | الترابيزة قديمة | البيت قديم :: `Stuhl` كرسي، و`alt` قديم.
+@essay
+اوصف أوضتك في 6 جمل: قول فيها إيه بـ`Das ist ein` أو `eine`، وبعدها كل حاجة شكلها إيه بـ`der` و`die` و`das`.
+model: Das ist mein Zimmer. Das ist ein Tisch. Der Tisch ist neu. Das ist eine Lampe. Die Lampe ist schön. Das Fenster ist offen.
+r: `ein` و`eine` صح | 1.5
+r: `der` و`die` و`das` صح | 1.5
+
+@lec الجمع بخمس نهايات | plural
+goal: تجمع أي كلمة خدتها ; تعدّ الحاجات ; تخلي الفعل يمشي مع الجمع
+key: أداة الجمع دايمًا `die`، مهما كان نوع المفرد.
+key: النهايات خمسة: e، وer، وn أو en، وs، أو من غير نهاية.
+key: كتير من الكلمات بتاخد نقط في الجمع: `Buch`، `Bücher`.
+key: مفيش مثنى: `zwei Kinder` طفلين.
+key: احفظ الجمع مع الكلمة من أول يوم.
+do: اكتب جمع كل كلمات المحاضرة اللي فاتت، وراجعهم في القاموس.
+do: عدّ 5 حاجات حواليك بصوت عالي: رقم وجمع.
+@words المفرد عندك، وده الجمع
+die Kinder = الأطفال *
+die Bücher = الكتب *
+die Tische = الترابيزات *
+die Lampen = اللمبات *
+die Autos = العربيات *
+die Schüler = التلامذة *
+@form الخمس نهايات
+! النهاية | المفرد | الجمع
+e | der Tisch | die Tisch__e__
+er | das Kind | die Kind__er__
+n, en | die Lampe | die Lampe__n__
+s | das Auto | die Auto__s__
+من غير | der Schüler | die Schüler
+@rule النقط بتظهر
+لو في الكلمة a أو o أو u، غالبًا بتبقى ä أو ö أو ü في الجمع.
++ das Buch, die Bücher = كتاب، كتب
++ der Apfel, die Äpfel = تفاحة، تفاح
++ der Mann, die Männer = راجل، رجالة
+@ask عدّ
+«تلات عربيات» بالألماني: :: drei Autos | drei Auto | drei Autoen | die drei Auto :: `Auto` كلمة أجنبية، وجمعها بـs.
+@words ناس وأماكن
+die Freunde = الأصحاب *
+die Frauen = الستات *
+die Männer = الرجالة *
+die Häuser = البيوت *
+die Städte = المدن *
+die Äpfel = التفاح *
+@talk عند الخضري
+Karim: Guten Tag! Haben Sie Äpfel? = نهارك سعيد! عندكم تفاح؟
+Mann: Ja. Wie viele möchten Sie? = أيوه. عايز كام واحدة؟
+Karim: Fünf Äpfel, bitte. = خمس تفاحات لو سمحت.
+Mann: Und zwei Bananen? Die sind sehr gut. = وموزتين؟ دول حلوين جدًا.
+Karim: Nein, danke. Das ist alles. = لأ، شكرًا. كده تمام.
+@vs المفرد والجمع مع الفعل
+a: واحد | `Das Kind spielt` | `Das Auto ist neu`
+b: أكتر من واحد | `Die Kinder spielen` | `Die Autos sind neu`
+الجمع بيمشي مع الفعل بتاع `sie`: زي المصدر.
+@lines
+Meine Freunde kommen aus ^Ägypten. = أصحابي من مصر.
+Die Lampen sind nicht neu. = اللمبات مش جديدة.
+{Die} Bücher sind neu. = الكتب جديدة. ~ أداة الجمع دايمًا `die`.
+Ich habe zwei {Kinder}. = عندي طفلين. ~ مفيش مثنى، والجمع بـer.
+Die Häuser {sind} sehr alt. = البيوت قديمة جدًا. ~ الجمع بياخد `sind`.
+Er kauft drei {Äpfel}. = بيشتري تلات تفاحات. ~ الجمع بالنقط من غير نهاية.
+Die Kinder {essen} Brot. = الأطفال بياكلوا عيش. ~ الجمع مع الفعل زي المصدر.
+Wir haben viele Freunde. = عندنا أصحاب كتير.
+Wo sind meine Bücher? = كتبي فين؟
+Die Autos sind sehr teuer. = العربيات غالية جدًا.
+Zwei Männer trinken Tee. = راجلين بيشربوا شاي.
+Hier gibt es viele Städte. # Es gibt hier viele Städte. = هنا فيه مدن كتير.
+Die Schüler lernen jeden Tag. = التلامذة بيذاكروا كل يوم.
+@q
+? جمع `das Kind`: :: die Kinder | die Kinds | das Kinder | die Kinde :: بياخد er، وأداة الجمع `die`.
+? أداة الجمع في الألماني: :: die | der | das | على حسب المفرد :: `der Tisch` و`das Buch` جمعهم بـ`die`.
+? `Ich habe zwei ___.` من `Lampe`: :: Lampen | Lampes | Lampe | Lamper :: اللي آخره e بياخد n.
+?x جمع `das Buch`: :: die Bücher | die Buchs | die Buche | das Bücher :: نقط على u ونهاية er.
+?x `Die Schüler ___ Deutsch.` :: lernen | lernt | lernst | lerne :: جمع، فالفعل زي المصدر.
+T بعد الرقم اتنين الاسم بييجي __جمع__ :: صح :: مفيش مثنى في الألماني.
+T `der Mann` جمعها `die __Manner__` :: غلط = Männer :: لازم النقط على a.
+Tx `die Lampe` جمعها `die __Lampes__` :: غلط = Lampen :: s للكلمات الأجنبية زي `Autos`.
+H die Bücher :: die Bücher | das Buch | die Brüder | der Bruder :: `ü` وبعدها شين خفيفة.
+Hx Die Häuser sind neu. :: البيوت جديدة | البيت جديد | البيوت قديمة | العربيات جديدة :: `Häuser` جمع `Haus`.
+@essay عندي كام؟
+اكتب 6 جمل فيها جمع: عندك كام أخ أو صاحب، وكام كتاب، وإيه اللي في أوضتك أو شارعك، وشكلهم إيه.
+model: Ich habe zwei Brüder. Ich habe viele Bücher. Die Bücher sind neu. Mein Zimmer hat zwei Fenster. Die Lampen sind schön. Meine Freunde heißen Ali und Omar.
+r: 4 أسماء جمع صح | 2
+r: الفعل جمع مع الجمع | 1
+
+@lec الأرقام والساعة والمواعيد | zahlen
+goal: تقول أي رقم لحد مية ; تقرا الساعة ; تاخد ميعاد باليوم والساعة
+key: الآحاد قبل العشرات زي العربي بالظبط: `einundzwanzig` واحد وعشرين.
+key: `halb drei` يعني اتنين ونص: نص الطريق للتلاتة.
+key: `nach` بعد، و`vor` قبل: `Viertel nach acht`، `Viertel vor neun`.
+key: `um` مع الساعة، و`am` مع اليوم، و`im` مع الشهر.
+key: `Was kostet das?` بكام ده؟
+do: عدّ من 20 لـ40 بصوت عالي، وبعدها بالعكس.
+do: كل ما تبص في الساعة النهارده، قولها بالألماني.
+@words أرقام مفاتيح
+eins = واحد
+zwölf = اتناشر
+siebzehn = سبعتاشر
+zwanzig = عشرين
+dreißig = تلاتين
+hundert = مية
+@rule زي العربي بالظبط
+الآحاد الأول، وبعدها `und`، وبعدها العشرات. كلمة واحدة من غير مسافات.
++ einundzwanzig = واحد وعشرين
++ fünfundvierzig = خمسة وأربعين
++ siebenundneunzig = سبعة وتسعين
+@ask اكتبها رقم
+`vierunddreißig` تبقى كام؟ :: 34 | 43 | 44 | 30 :: أربعة و تلاتين.
+@rule الساعة ونص الطريق
+`halb` بتبص على الساعة الجاية، مش اللي فاتت. دي أكتر حاجة بتأخّر الناس عن مواعيدها.
++ Es ist halb drei. = الساعة اتنين ونص.
++ Es ist Viertel nach acht. = الساعة تمانية وربع.
++ Es ist Viertel vor neun. = الساعة تسعة إلا ربع.
+@words وقت وفلوس
+die Uhr = الساعة
+der Montag = الاتنين
+der Freitag = الجمعة
+die Woche = الأسبوع
+das Geld = الفلوس
+teuer = غالي
+billig = رخيص
+@form مين مع مين؟
+! الكلمة | مع إيه | مثال
+um | الساعة | um acht Uhr
+am | اليوم | am Montag
+im | الشهر والفصل | im Mai
+@talk ناخد ميعاد
+Nina: Hast du am Freitag Zeit? = عندك وقت يوم الجمعة؟
+Karim: Ja. Um wie viel Uhr? = أيوه. الساعة كام؟
+Nina: Um halb sieben, im Café. = ستة ونص، في الكافيه.
+Karim: Gut! Und was kostet der Kaffee dort? = تمام! والقهوة هناك بكام؟
+Nina: Drei Euro. Das ist nicht teuer. = تلاتة يورو. مش غالية.
+@lines
+Wie spät ist es? # Wie viel Uhr ist es? = الساعة كام؟
+Was kostet das Buch? # Wie viel kostet das Buch? = الكتاب بكام؟
+Es ist {halb} drei. = الساعة اتنين ونص. ~ نص الطريق للتلاتة.
+Der Kurs beginnt {um} neun Uhr. = الكورس بيبدأ الساعة تسعة. ~ مع الساعة `um`.
+{Am} Montag habe ich Zeit. = يوم الاتنين عندي وقت. ~ مع اليوم `am`.
+Es ist Viertel {nach} acht. = الساعة تمانية وربع. ~ `nach` يعني بعد.
+Das kostet {fünfundvierzig|45} Euro. = ده بخمسة وأربعين يورو. ~ الآحاد الأول: خمسة و أربعين.
+Das ist zu teuer. = ده غالي أوي.
+Die Woche hat sieben Tage. = الأسبوع فيه سبع أيام.
+Im Mai habe ich Urlaub. # Ich habe im Mai Urlaub. = في مايو عندي إجازة.
+Ich komme um halb sieben. # Um halb sieben komme ich. = هاجي الساعة ستة ونص.
+Ich habe nur zwanzig Euro. = معايا عشرين يورو بس.
+Wir haben am Freitag frei. # Am Freitag haben wir frei. = يوم الجمعة عندنا راحة.
+@q
+? `halb fünf` يعني الساعة كام؟ :: 4:30 | 5:30 | 5:15 | 4:45 :: نص الطريق للخمسة.
+? 36 بالألماني: :: sechsunddreißig | dreißigsechs | dreiundsechzig | sechsdreißig :: ستة و تلاتين.
+? `___ Freitag lerne ich nicht.` :: Am | Um | Im | In :: مع أيام الأسبوع `am`.
+?x `Viertel vor zehn` يعني: :: 9:45 | 10:15 | 10:45 | 9:15 :: ربع قبل العشرة.
+?x 17 بالألماني: :: siebzehn | siebenzehn | siebzig | siebenundzehn :: `sieben` بتقع منها en مع zehn.
+T مع الساعة بنقول `__am__ acht Uhr` :: غلط = um :: `am` لليوم، و`um` للساعة.
+T في `einundzwanzig` الآحاد __قبل__ العشرات :: صح :: زي واحد وعشرين.
+Tx `halb drei` معناها __تلاتة ونص__ :: غلط = اتنين ونص :: نص الطريق للتلاتة.
+H fünfzehn :: 15 | 50 | 5 | 55 :: `zehn` عشرة، و`zig` عشرات.
+H sechzig :: 60 | 16 | 70 | 6 :: آخرها zig يبقى عشرات.
+Hx dreiunddreißig :: 33 | 32 | 13 | 30 :: تلاتة و تلاتين.
+Hx Es ist Viertel nach zwei. :: 2:15 | 1:45 | 2:45 | 2:30 :: `nach` بعد.
+@essay
+اكتب 5 جمل والأرقام بالحروف: الساعة كام دلوقتي، وميعادين في أسبوعك باليوم والساعة، وسعر حاجة اشتريتها ورأيك فيه.
+model: Es ist halb acht. Am Montag habe ich um neun Uhr Deutsch. Am Freitag spiele ich um fünf Uhr Fußball. Das Buch kostet zwanzig Euro. Das ist nicht teuer.
+r: الساعة بالحروف صح | 1
+r: ميعادين بـ`am` و`um` | 1
+r: سعر بالحروف | 1
+
+@lec ترتيب الجملة والسؤال | satz
+goal: تحط الفعل في مكانه ; تسأل بأداة ومن غير أداة ; تبدأ الجملة بالوقت
+key: في الجملة العادية الفعل دايمًا رقم 2.
+key: لو بدأت بالوقت أو المكان، الفاعل يروح بعد الفعل: `Heute gehe ich`.
+key: سؤال نعم ولا: الفعل رقم 1: `Kommst du?`
+key: سؤال بأداة: الأداة 1 والفعل 2: `Wo wohnst du?`
+do: خد 5 جمل من المحاضرات اللي فاتت وابدأهم بـ`heute`.
+do: اكتب 7 أسئلة تسألها لحد أول مرة تقابله.
+@words الوقت والمكان
+heute = النهارده
+morgen = بكرة
+jetzt = دلوقتي
+das Kino = السينما
+der Bahnhof = محطة القطر
+die Arbeit = الشغل
+zu Hause = في البيت
+@rule الفعل رقم اتنين
+مهما كان اللي في الأول، الفعل بييجي بعده على طول، والفاعل يستنى دوره.
++ Ich gehe heute ins Kino. = أنا رايح السينما النهارده.
++ Heute gehe ich ins Kino. = النهارده أنا رايح السينما.
++ Morgen lernen wir Deutsch. = بكرة هنذاكر ألماني.
+@form شوف مكان الفعل
+! 1 | 2 | الباقي
+Ich | gehe | heute ins Kino
+Heute | gehe | ich ins Kino
+Wann | gehst | du ins Kino?
+· | Gehst | du ins Kino?
+@ask صلّح في دماغك
+`Heute ich habe Zeit` غلط. الصح: :: Heute habe ich Zeit. | Heute Zeit ich habe. | Habe heute ich Zeit. | Ich heute habe Zeit. :: `heute` رقم 1، يبقى `habe` رقم 2.
+@words أدوات السؤال
+wo = فين
+wann = إمتى
+was = إيه
+wer = مين
+warum = ليه
+wie = إزاي
+@talk خروجة
+Nina: Was machst du heute Abend? = بتعمل إيه النهارده بالليل؟
+Karim: Heute Abend gehe ich ins Kino. = النهارده بالليل رايح السينما.
+Nina: Wann beginnt der Film? = الفيلم بيبدأ إمتى؟
+Karim: Um acht. Kommst du mit? = الساعة تمانية. تيجي معايا؟
+Nina: Gern! Wo ist das Kino? = بكل سرور! السينما فين؟
+@vs سؤالين
+a: من غير أداة | الفعل الأول | `Hast du Zeit?` | الإجابة `ja` أو `nein`
+b: بأداة | الأداة وبعدها الفعل | `Wann hast du Zeit?` | الإجابة معلومة
+@lines
+Morgen habe ich keine Zeit. # Ich habe morgen keine Zeit. = بكرة معنديش وقت.
+Am Sonntag spiele ich Fußball. # Ich spiele am Sonntag Fußball. = يوم الحد بلعب كورة.
+Heute {gehe} ich ins Kino. = النهارده أنا رايح السينما. ~ `heute` رقم 1، والفعل رقم 2.
+{Wo} wohnst du jetzt? = ساكن فين دلوقتي؟ ~ `wo` فين.
+{Warum} lernst du Deutsch? = بتتعلم ألماني ليه؟ ~ `warum` ليه.
+{Wann} beginnt der Film? = الفيلم بيبدأ إمتى؟ ~ `wann` إمتى.
+{Kommst} du morgen? = هتيجي بكرة؟ ~ سؤال نعم ولا بيبدأ بالفعل.
+Wer ist diese Frau? = مين الست دي؟
+Was machst du am Freitag? = بتعمل إيه يوم الجمعة؟
+Ist der Bahnhof weit von hier? = المحطة بعيدة من هنا؟
+Jetzt trinken wir einen Kaffee. # Wir trinken jetzt einen Kaffee. = دلوقتي هنشرب قهوة.
+Meine Mutter ist jetzt zu Hause. # Jetzt ist meine Mutter zu Hause. = أمي في البيت دلوقتي.
+Nach der Arbeit gehe ich nach Hause. = بعد الشغل بروّح البيت.
+@q
+? أنهي جملة ترتيبها صح؟ :: Morgen fahre ich nach Berlin. | Morgen ich fahre nach Berlin. | Ich morgen fahre nach Berlin. | Fahre morgen ich nach Berlin. :: `morgen` رقم 1، والفعل رقم 2.
+? `___ kommst du?` والرد `Um acht Uhr.` :: Wann | Wo | Wer | Was :: الرد ساعة، يبقى السؤال إمتى.
+? `___ ist das?` والرد `Das ist Nina.` :: Wer | Was | Wo | Wann :: الرد شخص، يبقى مين.
+?x أنهي سؤال مكتوب صح؟ :: Hast du heute Zeit? | Du heute hast Zeit? | Heute du hast Zeit? | Zeit hast heute du? :: سؤال نعم ولا بيبدأ بالفعل وبعده الفاعل.
+?x `___ lernst du Deutsch?` والرد `Ich möchte in Deutschland arbeiten.` :: Warum | Wo | Wann | Wer :: الرد سبب، يبقى ليه.
+T `Heute __ich gehe__ ins Kino` ترتيبها سليم :: غلط = gehe ich :: الفعل لازم يبقى رقم 2.
+T في سؤال نعم ولا الفعل بييجي __أول واحد__ :: صح :: `Kommst du?`
+Tx `wo` معناها __إمتى__ :: غلط = فين :: إمتى هي `wann`.
+H Wann kommst du? :: هتيجي إمتى؟ | هتيجي منين؟ | هتيجي مع مين؟ | هتيجي ليه؟ :: `wann` إمتى.
+Hx Wer kommt morgen? :: مين جاي بكرة؟ | إيه اللي هيحصل بكرة؟ | هيجي إمتى؟ | هتروح فين بكرة؟ :: `wer` مين.
+@essay
+اكتب 5 جمل عن بكرة. ابدأ 3 منهم بالوقت مش بـ`ich`، واختم بسؤال لصاحبك.
+model: Morgen lerne ich Deutsch. Um zehn Uhr gehe ich zur Arbeit. Am Abend essen wir Pizza. Ich bin um neun Uhr zu Hause. Was machst du morgen?
+r: 3 جمل بادئة بالوقت والفعل رقم 2 | 2
+r: سؤال صح في الآخر | 1
+
+@lec النفي: nicht وkein | nicht
+goal: تنفي أي جملة ; تختار بين `nicht` و`kein` ; تقول «ولا حد» و«ولا حاجة»
+key: `kein` بتنفي اسم معاه `ein` أو من غير أداة: `Ich habe kein Auto`.
+key: `nicht` بتنفي الباقي: فعل، أو صفة، أو اسم معاه `der` أو `mein`.
+key: `kein` بتاخد نهايات `ein`: `keine Zeit`، `kein Geld`.
+key: `nie` أبدًا، و`niemand` ولا حد، و`nichts` ولا حاجة.
+do: انفي 10 جمل من المحاضرات اللي فاتت، وقول ليه اخترت `nicht` أو `kein`.
+do: اكتب 5 حاجات مش عندك و5 حاجات مش بتعملها.
+@rule `kein` للاسم
+اسأل نفسك: الجملة المثبتة فيها `ein` أو اسم لوحده؟ يبقى `kein`.
++ Ich habe kein Auto. = معنديش عربية.
++ Wir haben keine Milch. = مفيش عندنا لبن.
++ Das ist kein Problem. = مفيش مشكلة.
+@words حاجات عندك ومش عندك
+das Auto = العربية
+das Handy = الموبايل
+das Geld = الفلوس
+das Fleisch = اللحمة
+die Milch = اللبن
+der Zucker = السكر
+@rule `nicht` للباقي
+الفعل والصفة والاسم المعروف. مكانها قبل الصفة، أو في آخر الجملة مع الفعل.
++ Das ist nicht teuer. = ده مش غالي.
++ Ich verstehe das nicht. = مش فاهم ده.
++ Das ist nicht mein Handy. = ده مش موبايلي.
+@form `kein` زي `ein`
+! | مذكر | مؤنث | محايد | جمع
+ein | ein Tisch | eine Lampe | ein Auto | Autos
+kein | kein Tisch | kein__e__ Lampe | kein Auto | kein__e__ Autos
+@ask اختار
+«مش عيان»: :: nicht krank | kein krank | keine krank | nichts krank :: `krank` صفة، يبقى `nicht`.
+@words كلمات نفي جاهزة
+nie = عمره ما
+niemand = ولا حد
+nichts = ولا حاجة
+noch nicht = لسه لأ
+leider = للأسف
+viel = كتير
+@talk عزومة ومشاكل
+Karim: Möchtest du Fleisch? = تحبي لحمة؟
+Nina: Nein, danke. Ich esse kein Fleisch. = لأ، شكرًا. مش باكل لحمة.
+Karim: Und Kaffee mit Milch? = وقهوة بلبن؟
+Nina: Ich trinke nie Kaffee. = عمري ما بشرب قهوة.
+Karim: Leider habe ich nichts anderes! = للأسف معنديش حاجة تانية!
+Nina: Kein Problem. Wasser ist gut. = مفيش مشكلة. المية كويسة.
+@lines
+Das ist nicht mein Handy. = ده مش موبايلي.
+Leider habe ich keine Zeit. # Ich habe leider keine Zeit. = للأسف معنديش وقت.
+Ich habe {kein} Auto. = معنديش عربية. ~ اسم بـ`ein` بيتنفي بـ`kein`.
+Das ist {nicht} teuer. = ده مش غالي. ~ `teuer` صفة، يبقى `nicht`.
+Wir haben {keine} Milch. = مفيش عندنا لبن. ~ `Milch` مؤنث، يبقى `keine`.
+Er isst {kein} Fleisch. = مش بياكل لحمة. ~ اسم من غير أداة، يبقى `kein`.
+Ich komme heute {nicht}. # Heute komme ich nicht. = مش جاي النهارده. ~ بننفي الفعل، و`nicht` في الآخر.
+Ich trinke nicht viel Kaffee. = مش بشرب قهوة كتير.
+Sie trinkt nie Kaffee. = عمرها ما بتشرب قهوة.
+^Nina ist noch nicht hier. = نينا لسه ما وصلتش.
+Ich verstehe das nicht. = مش فاهم ده.
+Hier ist niemand. # Niemand ist hier. = مفيش حد هنا.
+Das ist kein Problem. = مفيش مشكلة.
+@q
+? `Ich habe ___ Zeit.` :: keine | nicht | kein | nichts :: `Zeit` اسم مؤنث من غير أداة.
+? `Das ist ___ mein Bruder.` :: nicht | kein | keine | nichts :: الاسم معاه `mein`، يبقى `nicht`.
+? «أنا مش تعبان»: :: Ich bin nicht müde. | Ich bin kein müde. | Ich nicht müde. | Ich habe nicht müde. :: صفة مع `sein`، و`nicht` قبلها.
+?x `Hast du ein Handy?` الرد: `Nein, ich habe ___ Handy.` :: kein | nicht ein | keine | nicht :: `ein` في السؤال بتبقى `kein` في النفي.
+?x «عمري ما بشرب قهوة»: :: Ich trinke nie Kaffee. | Ich trinke nicht viel Kaffee. | Ich trinke noch Kaffee. | Ich trinke niemand Kaffee. :: `nie` يعني ولا مرة.
+T `Ich habe __nicht__ Auto` سليمة :: غلط = kein :: اسم من غير أداة بيتنفي بـ`kein`.
+T `nicht` بتنفي __الصفة__ :: صح :: `nicht teuer` و`nicht krank`.
+Tx `niemand` معناها __ولا حاجة__ :: غلط = ولا حد / محدش :: ولا حاجة هي `nichts`.
+H Das ist nicht weit. :: ده مش بعيد | ده بعيد أوي | ده مش كبير | ده مش هنا :: `weit` بعيد.
+Hx Ich habe kein Geld. :: معييش فلوس | معايا فلوس كتير | معنديش وقت | مش عايز فلوس :: `Geld` فلوس.
+@essay أنا مش كده
+اكتب 6 جمل منفية عن نفسك: 3 بـ`kein` عن حاجات مش عندك أو مش بتاكلها، و3 بـ`nicht` أو `nie`.
+model: Ich habe kein Auto. Ich habe keine Katze. Ich esse kein Fleisch. Ich bin nicht müde. Ich wohne nicht in Berlin. Ich trinke nie Kaffee.
+r: 3 جمل `kein` بالنهاية الصح | 1.5
+r: 3 جمل `nicht` أو `nie` في مكانها | 1.5
+
+@lec المفعول به: der بتبقى den | akk
+goal: تعرف المفعول في الجملة ; تغيّر أداة المذكر ; تطلب حاجة من محل أو مطعم
+key: المذكر بس هو اللي بيتغير: `der` بتبقى `den`، و`ein` بتبقى `einen`.
+key: المؤنث والمحايد والجمع زي ما هما.
+key: `kein` و`mein` بيمشوا زي `ein`: `keinen`، `meinen`.
+key: بعد `haben` و`kaufen` و`brauchen` و`suchen` و`nehmen` فيه مفعول.
+key: بعد `sein` مفيش مفعول: `Das ist ein Tisch`.
+do: اكتب قايمة مشتريات من 8 حاجات، وابدأ كل واحدة بـ`Ich brauche`.
+do: حوّل 5 جمل بـ`Das ist ein` لجمل بـ`Ich habe`.
+@words حاجات مذكرة، خد بالك منها
+der Stift = القلم
+der Schlüssel = المفتاح
+der Hund = الكلب
+der Salat = السلطة
+der Saft = العصير
+der Bus = الأتوبيس
+@rule حرف واحد بيتغير
+لما الاسم المذكر يبقى هو اللي الفعل وقع عليه، أداته بتخلص بـ`en`.
++ Der Tisch ist neu. = الترابيزة جديدة. (فاعل)
++ Ich kaufe den Tisch. = هشتري الترابيزة. (مفعول)
++ Ich habe einen Bruder. = عندي أخ.
+@form الجدول كله
+! | مذكر | مؤنث | محايد | جمع
+فاعل | der, ein | die, eine | das, ein | die
+مفعول | d__en__, ein__en__ | die, eine | das, ein | die
+@ask مين المفعول؟
+`Mein Bruder kauft ein Auto.` المفعول هو: :: ein Auto | Mein Bruder | kauft | مفيش مفعول :: اسأل: بيشتري إيه؟ الإجابة هي المفعول.
+@words أفعال وراها مفعول
+suchen = يدوّر على
+brauchen = يحتاج
+nehmen = ياخد
+die Tasche = الشنطة
+die Suppe = الشوربة
+das Brot = العيش
+@list إزاي تعرف المفعول
+- اسأل بعد الفعل: بيشتري إيه؟ شايف مين؟ اللي يرد هو المفعول.
+- بعد `haben` و`brauchen` و`nehmen` و`kaufen` استنى مفعول.
+- بعد `sein` عمره ما بيبقى مفعول: `Das ist der Schlüssel`.
+- لو الاسم مش مذكر، ارتاح: مفيش حاجة بتتغير.
+@talk في المطعم
+Kellner: Guten Tag! Was nehmen Sie? = نهارك سعيد! تاخد إيه؟
+Karim: Ich nehme den Salat, bitte. = هاخد السلطة لو سمحت.
+Kellner: Und zu trinken? = وتشرب إيه؟
+Karim: Einen Saft und ein Wasser. = عصير ومية.
+Kellner: Möchten Sie auch eine Suppe? = تحب شوربة كمان؟
+Karim: Nein, danke. Ich habe keinen Hunger mehr. = لأ، شكرًا. شبعت.
+@lines
+Mein Bruder hat einen Hund. = أخويا عنده كلب.
+Heute esse ich nur einen Salat. # Ich esse heute nur einen Salat. = النهارده هاكل سلطة بس.
+Ich kaufe {den} Tisch. = هشتري الترابيزة. ~ `der Tisch` بقى مفعول، يبقى `den`.
+Hast du {einen} Stift? = معاك قلم؟ ~ `der Stift` مفعول، يبقى `einen`.
+Ich suche {meinen} Schlüssel. = بدوّر على مفتاحي. ~ `mein` بتاخد `en` مع المذكر المفعول.
+Sie nimmt {die} Suppe. = هتاخد الشوربة. ~ المؤنث ما بيتغيرش.
+Er braucht {ein} Taxi. = محتاج تاكسي. ~ المحايد ما بيتغيرش.
+Siehst du den Mann dort? = شايف الراجل اللي هناك ده؟
+Ich möchte einen Saft, bitte. = عايز عصير لو سمحت.
+Ich habe keinen Hunger. = مش جعان.
+Wen suchst du? = بتدوّر على مين؟
+Das ist der Schlüssel. = ده المفتاح.
+^Nina kauft eine neue Tasche. = نينا بتشتري شنطة جديدة.
+@q
+? `Ich habe ___ Hund.` :: einen | ein | eine | der :: `der Hund` مفعول.
+? `Er sucht ___ Tasche.` :: die | den | der | einen :: `die Tasche` مؤنث، ما بيتغيرش.
+? ليه `Das ist ein Stift` مش `einen`؟ :: عشان بعد sein مفيش مفعول | عشان القلم مؤنث | عشان الجملة سؤال | عشان القلم جمع :: `sein` بتساوي بين طرفين، مفيش حاجة واقع عليها فعل.
+?x `Wir nehmen ___ Bus.` :: den | der | das | die :: `der Bus` مفعول.
+?x أنهي جملة صح؟ :: Ich brauche einen Stift. | Ich brauche ein Stift. | Ich brauche eine Stift. | Ich brauche der Stift. :: مذكر ومفعول، يبقى `einen`.
+T `die` المؤنث في المفعول __بتفضل زي ما هي__ :: صح :: المذكر بس بيتغير.
+T `Ich sehe __der__ Mann` سليمة :: غلط = den :: الراجل هو اللي وقع عليه الفعل.
+Tx `Ich habe __kein__ Bruder` سليمة :: غلط = keinen :: `Bruder` مذكر ومفعول.
+H Ich suche den Schlüssel. :: بدوّر على المفتاح | بدوّر على الشنطة | المفتاح ضاع | معايا المفتاح :: `suchen` يدوّر.
+Hx Ich brauche einen Arzt. :: محتاج دكتور | أنا دكتور | بدوّر على الدكتور | عندي دكتور :: `brauchen` يحتاج.
+@essay
+إنت في مطعم وبعدها في محل. اكتب 5 جمل: هتاكل وتشرب إيه، وبتشتري إيه، ومحتاج إيه. لازم فيهم 3 أسماء مذكرة مفعول.
+model: Ich möchte einen Salat. Ich nehme den Saft. Ich kaufe eine Tasche. Ich brauche einen Stift. Ich habe keinen Hunger mehr.
+r: 3 أسماء مذكرة بـ`den` أو `einen` أو `keinen` | 2
+r: باقي الأدوات صح | 1
+
+@lec العيلة والملكية: mein وdein | mein
+goal: تتكلم عن عيلتك ; تقول بتاعي وبتاعك وبتاعه وبتاعها ; تركّب النهاية الصح
+key: `mein` بتمشي زي `ein`: `mein Bruder`، `meine Schwester`، `meinen Bruder`.
+key: الجمع بياخد `e`: `meine Eltern`.
+key: `sein` بتاعه هو، و`ihr` بتاعها هي.
+key: `ihr` كمان بتاعهم، و`Ihr` بحرف كبير بتاع حضرتك.
+key: صاحب الحاجة بيحدد الكلمة، والحاجة نفسها بتحدد النهاية.
+do: ارسم شجرة عيلتك واكتب على كل واحد `mein` أو `meine`.
+do: احكي عن أخ أو أخت في 5 جمل بـ`sein` أو `ihr`.
+@words العيلة
+die Familie = العيلة
+die Mutter = الأم
+die Eltern = الأهل *
+der Sohn = الابن
+die Tochter = الابنة
+der Großvater = الجد
+die Großmutter = الجدة
+@rule زي `ein` بالظبط
+لو تعرف `ein` و`eine`، إنت تعرف `mein` و`meine`. ركّب نفس النهاية.
++ mein Bruder = أخويا
++ meine Schwester = أختي
++ meine Eltern = أهلي
+@form بتاع مين؟
+! الضمير | مذكر ومحايد | مؤنث وجمع
+ich | mein | mein__e__
+du | dein | dein__e__
+er | sein | sein__e__
+sie | ihr | ihr__e__
+wir | unser | unser__e__
+Sie | Ihr | Ihr__e__
+@vs `sein` ولا `ihr`؟
+a: بتاعه هو | `Karim und seine Frau` | كريم ومراته
+b: بتاعها هي | `Nina und ihr Mann` | نينا وجوزها
+بص على صاحب الحاجة تختار الكلمة، وبص على الحاجة تحط النهاية.
+@ask صاحب الحاجة مين؟
+`Nina sucht ___ Handy.` بتاعها هي: :: ihr | sein | ihre | seine :: نينا هي، يبقى `ihr`، و`Handy` محايد من غير نهاية.
+@words قرايب وحالة
+der Onkel = العم
+die Tante = العمة
+die Kinder = الأطفال *
+verheiratet = متجوز
+ledig = مش متجوز
+groß = كبير
+@talk صورة العيلة
+Nina: Ist das deine Familie? = دي عيلتك؟
+Karim: Ja. Das ist mein Vater und das ist meine Mutter. = أيوه. ده أبويا ودي أمي.
+Nina: Und wer ist das? = ومين ده؟
+Karim: Das ist mein Bruder mit seiner Frau. = ده أخويا ومراته.
+Nina: Haben sie Kinder? = عندهم أطفال؟
+Karim: Ja, eine Tochter. Ihr Name ist Mona. = أيوه، بنت. اسمها منى.
+@lines
+Mein Großvater ist achtzig Jahre alt. = جدي عنده تمانين سنة.
+Meine Familie ist sehr groß. = عيلتي كبيرة جدًا.
+Das ist {meine} Schwester. = دي أختي. ~ `Schwester` مؤنث، يبقى `meine`.
+Wo ist {dein} Handy? = موبايلك فين؟ ~ `das Handy` محايد، من غير نهاية.
+^Karim sucht {seinen} Schlüssel. = كريم بيدوّر على مفتاحه. ~ بتاعه هو، ومذكر مفعول.
+^Nina und {ihr} Mann wohnen hier. = نينا وجوزها ساكنين هنا. ~ بتاعها هي، يبقى `ihr`.
+{Unsere} Wohnung ist klein. = شقتنا صغيرة. ~ `Wohnung` مؤنث، يبقى `unsere`.
+Meine Eltern wohnen in Alexandria. = أهلي ساكنين في إسكندرية.
+Ist das Ihre Tochter? = دي بنت حضرتك؟
+Mein Onkel arbeitet in Deutschland. = عمي بيشتغل في ألمانيا.
+Bist du verheiratet? = إنت متجوز؟
+Meine Tante hat drei Kinder. = عمتي عندها تلات أطفال.
+Ihr Sohn heißt Omar. = ابنها اسمه عمر.
+@q
+? `Das ist Karim, und das ist ___ Frau.` :: seine | ihre | sein | ihr :: كريم هو، و`Frau` مؤنث.
+? «أهلي»: :: meine Eltern | mein Eltern | meinen Eltern | mein Elter :: `Eltern` جمع، يبقى `meine`.
+? `___ Bruder heißt Ali.` بتاعي أنا: :: Mein | Meine | Meinen | Ich :: `Bruder` مذكر وفاعل، من غير نهاية.
+?x `Nina liebt ___ Sohn.` بتاعها: :: ihren | ihre | seinen | ihr :: بتاعها `ihr`، ومذكر مفعول بياخد `en`.
+?x «شقتهم»: :: ihre Wohnung | seine Wohnung | deine Wohnung | unsere Wohnung :: بتاعهم `ihr`، والشقة مؤنث.
+T `mein` بتمشي زي __der__ :: غلط = ein :: `mein`، `meine`، `meinen`.
+T `Ihr` بحرف كبير يعني بتاع __حضرتك__ :: صح :: زي `Sie` بالظبط.
+Tx `__Mein__ Schwester wohnt hier` سليمة :: غلط = Meine :: `Schwester` مؤنث.
+H Das ist mein Onkel. :: ده عمي | ده ابني | ده جدي | ده أخويا :: `Onkel` العم أو الخال.
+Hx Ihre Kinder sind klein. :: أطفالها صغيرين | أطفالي صغيرين | طفلها صغير | أطفاله صغيرين :: `ihre` بتاعتها، والاسم جمع.
+@essay شجرة العيلة
+اكتب 7 جمل عن عيلتك: مين هما، وأساميهم، وسنهم، وبيشتغلوا إيه، وساكنين فين.
+model: Meine Familie ist groß. Mein Vater heißt Hassan. Er ist fünfzig Jahre alt. Meine Mutter ist Lehrerin. Ich habe einen Bruder und eine Schwester. Mein Bruder arbeitet in Kairo. Unsere Wohnung ist schön.
+r: 4 أفراد، ومعلومة عن كل واحد | 2
+r: نهايات `mein` و`meine` صح | 1
+
+@lec أقدر ولازم وعايز | modal
+goal: تقول لازم وأقدر وعايز ومسموح ; تحط المصدر في آخر الجملة ; تستأذن وتطلب بأدب
+key: الفعل المساعد رقم 2، والفعل الأساسي مصدر في آخر الجملة.
+key: مع `ich` و`er` مفيش نهاية: `ich kann`، `er kann`.
+key: `möchten` أأدب من `wollen` لما تطلب حاجة.
+key: `nicht dürfen` ممنوع، و`nicht müssen` مش لازم.
+do: اكتب 3 حاجات لازم تعملها الأسبوع ده و3 نفسك تعملهم.
+do: استأذن بصوت عالي في 5 مواقف بـ`Darf ich`.
+@words الأفعال المساعدة
+können = يقدر
+müssen = لازم
+wollen = عايز
+dürfen = مسموح له
+möchten = يحب
+sollen = المفروض
+@rule زي القوسين
+المساعد بيفتح القوس في المكان رقم 2، والمصدر بيقفله في آخر الجملة، وكل الباقي بينهم.
++ Ich muss heute arbeiten. = لازم أشتغل النهارده.
++ Kannst du mir helfen? = تقدر تساعدني؟
++ Hier darf man nicht rauchen. = ممنوع التدخين هنا.
+@form مفيش نهاية مع ich وer
+! | können | müssen | wollen | dürfen
+ich | kann | muss | will | darf
+du | kannst | musst | willst | darfst
+er, sie | kann | muss | will | darf
+wir, sie | können | müssen | wollen | dürfen
+ihr | könnt | müsst | wollt | dürft
+@ask فين المصدر؟
+`Ich kann gut schwimmen.` لو زوّدنا `heute nicht`، المصدر يروح فين؟ :: آخر الجملة | بعد kann على طول | أول الجملة | قبل heute :: مهما طالت الجملة، المصدر بيستنى في الآخر.
+@words كلمات للمواقف
+helfen = يساعد
+schwimmen = يعوم
+rauchen = يدخن
+warten = يستنى
+der Arzt = الدكتور
+das Krankenhaus = المستشفى
+@vs مش لازم ولا ممنوع؟
+a: مش لازم | `Du musst nicht kommen` | تعالى لو عايز
+b: ممنوع | `Du darfst nicht kommen` | ما تجيش
+الفرق ده بيوقّع ناس كتير، فاحفظ الجملتين مع بعض.
+@talk مش قادر
+Karim: Kannst du heute kommen? = تقدري تيجي النهارده؟
+Nina: Nein, ich muss zum Arzt. = لأ، لازم أروح للدكتور.
+Karim: Oh! Kann ich dir helfen? = يا خبر! أقدر أساعدك؟
+Nina: Danke, das ist nett. Ich will nur schlafen. = شكرًا، ده لطف منك. عايزة أنام بس.
+Karim: Du musst viel Wasser trinken! = لازم تشربي مية كتير!
+@lines
+^Nina kann sehr gut schwimmen. = نينا بتعرف تعوم كويس جدًا.
+Ich kann heute nicht kommen. # Heute kann ich nicht kommen. = مش هقدر آجي النهارده.
+Ich {muss} heute arbeiten. = لازم أشتغل النهارده. ~ لازم هي `müssen`، ومع `ich` تبقى `muss`.
+{Kannst} du mir helfen? = تقدر تساعدني؟ ~ `können` مع `du` بتبقى `kannst`.
+Er {will} Arzt werden. = عايز يبقى دكتور. ~ `wollen` مع `er` بتبقى `will`.
+Hier {darf} man nicht rauchen. = ممنوع التدخين هنا. ~ `dürfen` مع `man` بتبقى `darf`.
+Wir möchten Deutsch {lernen}. = نحب نتعلم ألماني. ~ الفعل الأساسي مصدر في الآخر.
+Du musst zum Arzt gehen. = لازم تروح للدكتور.
+Darf ich das Fenster öffnen? = ممكن أفتح الشباك؟
+Wollt ihr einen Kaffee trinken? = عايزين تشربوا قهوة؟
+Ich möchte bitte zahlen. # Ich möchte zahlen, bitte. = عايز أحاسب لو سمحت.
+Müssen wir lange warten? = لازم نستنى كتير؟
+Mein Vater muss ins Krankenhaus. = أبويا لازم يروح المستشفى.
+@q
+? أنهي جملة ترتيبها صح؟ :: Ich muss morgen arbeiten. | Ich muss arbeiten morgen. | Ich arbeiten muss morgen. | Morgen ich muss arbeiten. :: المساعد رقم 2، والمصدر في الآخر.
+? `können` مع `er`: :: er kann | er kannt | er könnt | er kannst :: مع `ich` و`er` مفيش نهاية.
+? تستأذن تدخل: :: Darf ich reinkommen? | Muss ich reinkommen? | Will ich reinkommen? | Darfst du reinkommen? :: `dürfen` للإذن.
+?x `Du ___ viel Wasser trinken.` لازم: :: musst | muss | müsst | müssen :: `müssen` مع `du`.
+?x أأدب طلب: :: Ich möchte einen Kaffee. | Ich will einen Kaffee. | Ich muss einen Kaffee. | Ich darf einen Kaffee. :: `möchten` بتتقال في المطعم والمحل.
+T الفعل الأساسي بعد المساعد بييجي __في آخر الجملة__ :: صح :: `Ich muss heute arbeiten`.
+T `Er __kannt__ schwimmen` سليمة :: غلط = kann :: مفيش t مع `er` هنا.
+Tx `dürfen` معناها __لازم__ :: غلط = مسموح / مسموح له :: لازم هي `müssen`.
+H Ich will nach Hause gehen. :: عايز أروّح | لازم أروّح | ممكن أروّح؟ | مش عايز أروّح :: `will` عايز.
+Hx Du musst nicht kommen. :: مش لازم تيجي | ممنوع تيجي | لازم تيجي | مش هتقدر تيجي :: `nicht müssen` مش لازم.
+@essay
+اكتب 5 جمل: حاجتين لازم تعملهم الأسبوع ده، وحاجة بتعرف تعملها كويس، وحاجة نفسك فيها، وحاجة ممنوعة في شغلك أو كليتك.
+model: Ich muss am Montag arbeiten. Ich muss Deutsch lernen. Ich kann gut schwimmen. Ich möchte nach Berlin fahren. Hier darf man nicht rauchen.
+r: 4 أفعال مساعدة مختلفة متصرّفة صح | 1.5
+r: المصدر في آخر كل جملة | 1.5
+
+@lec يومك بالأفعال المنفصلة | trennbar
+goal: تفصل الفعل صح ; تعرف اللي عمره ما بيتفصل ; تحكي يومك بالساعات
+key: أول الفعل بيتفصل ويروح آخر الجملة: `Ich stehe um sieben auf`.
+key: بيتفصل: auf وan وaus وein وmit وab وzu وfern.
+key: عمره ما بيتفصل: be وver وer وent وge.
+key: بعد فعل مساعد بيرجع كلمة واحدة: `Ich muss früh aufstehen`.
+do: احكي يومك النهارده بصوت عالي في 6 جمل بالساعات.
+do: اكتب 6 أفعال منفصلة، وكل واحد مرة مفصول ومرة بعد `muss`.
+@words أفعال بتتفصل
+aufstehen = يصحى
+anrufen = يتصل
+einkaufen = يتسوّق
+fernsehen = يتفرج على التليفزيون
+anfangen = يبدأ
+abholen = يروح ياخد حد
+@rule أول الفعل يروح آخر الجملة
+صرّف الفعل عادي في المكان رقم 2، وابعت الحتة الأولى لآخر الجملة.
++ Ich stehe um sieben Uhr auf. = بصحى الساعة سبعة.
++ Er ruft seine Mutter an. = بيكلم أمه في التليفون.
++ Ich muss früh aufstehen. = لازم أصحى بدري.
+@vs بيتفصل ومش بيتفصل
+a: بيتفصل | `Ich mache die Tür zu` | `Ich kaufe heute ein` | النبر على أوله
+b: ما بيتفصلش | `Ich verstehe dich` | `Ich bezahle heute` | أوله be أو ver أو er
+@ask جرّب
+`einkaufen` مع `wir` و`am Samstag`: :: Wir kaufen am Samstag ein. | Wir einkaufen am Samstag. | Wir kaufen ein am Samstag. | Wir am Samstag einkaufen. :: `kaufen` رقم 2، و`ein` آخر الجملة.
+@words من الصبح لليل
+mitkommen = ييجي مع حد
+aufmachen = يفتح
+zumachen = يقفل
+früh = بدري
+der Morgen = الصبح
+der Abend = المسا
+@form يوم كامل
+! إمتى | بعمل إيه
+um sechs Uhr | Ich stehe auf.
+um sieben Uhr | Ich frühstücke.
+um neun Uhr | Der Kurs fängt an.
+am Nachmittag | Ich kaufe ein.
+am Abend | Ich sehe fern.
+@talk يومك بيبدأ إمتى؟
+Nina: Wann stehst du auf? = بتصحى إمتى؟
+Karim: Um sechs. Und du? = الساعة ستة. وإنتي؟
+Nina: Ich stehe spät auf, um neun. = بصحى متأخر، الساعة تسعة.
+Karim: Wann fängt deine Arbeit an? = شغلك بيبدأ إمتى؟
+Nina: Um elf. Am Abend rufe ich dich an! = الساعة حداشر. هكلمك بالليل!
+@lines
+Am Abend sehe ich fern. # Ich sehe am Abend fern. = بالليل بتفرج على التليفزيون.
+Ich muss morgen früh aufstehen. # Morgen muss ich früh aufstehen. = لازم أصحى بدري بكرة.
+Ich stehe um sieben Uhr {auf}. # Um sieben Uhr stehe ich auf. = بصحى الساعة سبعة. ~ `aufstehen` اتفصلت، و`auf` في الآخر.
+Er ruft seine Mutter {an}. = بيكلم أمه في التليفون. ~ `anrufen` اتفصلت.
+Wir {kaufen} am Samstag ein. # Am Samstag kaufen wir ein. = بنتسوّق يوم السبت. ~ من `einkaufen`.
+Kommst du heute Abend {mit}? = تيجي معانا النهارده بالليل؟ ~ من `mitkommen`.
+Mach bitte die Tür {zu}! = اقفل الباب لو سمحت! ~ `zumachen` يقفل، و`aufmachen` يفتح.
+Der Kurs fängt um neun an. # Um neun fängt der Kurs an. = الكورس بيبدأ الساعة تسعة.
+^Nina holt die Kinder ab. = نينا بتروح تاخد الأطفال.
+Wann stehst du auf? = بتصحى إمتى؟
+Ich verstehe dich nicht. = مش فاهمك.
+Nach dem Essen gehe ich spazieren. # Ich gehe nach dem Essen spazieren. = بعد الأكل بتمشى.
+Heute rufe ich meinen Bruder an. # Ich rufe heute meinen Bruder an. = هكلم أخويا النهارده.
+@q
+? `aufstehen` مع `ich`: :: Ich stehe auf. | Ich aufstehe. | Ich auf stehe. | Ich stehe aufen. :: الفعل رقم 2، و`auf` في الآخر.
+? أنهي فعل ما بيتفصلش؟ :: verstehen | anrufen | einkaufen | mitkommen :: أوله ver.
+? `Er ___ das Fenster ___.` بيفتح: :: macht … auf | macht … zu | aufmacht … | auf … macht :: `aufmachen` يفتح.
+?x مع فعل مساعد، الجملة الصح: :: Ich muss früh aufstehen. | Ich muss früh stehen auf. | Ich aufstehen muss früh. | Ich stehe muss früh auf. :: بعد المساعد بيرجع كلمة واحدة.
+?x `Wann ___ der Film ___?` من `anfangen`: :: fängt … an | anfängt … | fangt … an | fängt … auf :: الحرف بيتغير لـ`ä`، و`an` في الآخر.
+T الأفعال اللي أولها `ver` __بتتفصل__ :: غلط = ما بتتفصلش / مش بتتفصل :: زي `verstehen`.
+T بعد `müssen` الفعل المنفصل بيرجع __كلمة واحدة__ :: صح :: `Ich muss aufstehen`.
+Tx `Er ruft mich __auf__` معناها بيتصل بيا :: غلط = an :: الفعل `anrufen`.
+H Ich rufe dich morgen an. :: هكلمك بكرة | هقابلك بكرة | كلمني بكرة | هاجي بكرة :: `anrufen` يتصل.
+Hx Sie steht immer früh auf. :: دايمًا بتصحى بدري | دايمًا بتنام بدري | عمرها ما بتصحى بدري | دايمًا بتصحى متأخر :: `früh` بدري.
+@essay يومك من أوله لآخره
+اكتب 8 جمل عن يومك بالساعات. 4 منهم بأفعال منفصلة، وواحدة فيها فعل مساعد.
+model: Ich stehe um sieben Uhr auf. Um acht Uhr frühstücke ich. Dann rufe ich meine Mutter an. Um neun Uhr fängt der Kurs an. Ich muss viel lernen. Am Nachmittag kaufe ich ein. Am Abend sehe ich fern. Um elf Uhr schlafe ich.
+r: 4 أفعال منفصلة، وأولها في آخر الجملة | 2
+r: الساعات والتسلسل واضحين | 1
+
+@lec الأمر والطريق، وحوار كامل | imperativ
+goal: تطلب حاجة بصيغة الأمر ; تسأل عن الطريق وتفهم الرد ; تمشّي حوار كامل لوحدك
+key: مع `du` شيل `st` والضمير: `Komm!`، `Warte!`
+key: مع `Sie` خلي الجملة زي السؤال: `Kommen Sie!`
+key: e اللي بتبقى i بتفضل كده في الأمر: `Nimm!`، `Gib!`
+key: a اللي بتبقى ä بترجع عادي: `Fahr!`
+key: `bitte` هي الفرق بين الأمر والطلب.
+do: اوصف الطريق من بيتك لأقرب محطة بـ`Gehen Sie`.
+do: قول الحوار الأخير مرة وإنت كريم، ومرة وإنت الست.
+@rule لصاحبك
+شيل الضمير، وشيل `st` من الفعل، وخلاص.
++ Warte bitte kurz! = استنى ثانية لو سمحت!
++ Komm, wir gehen! = يلا نمشي!
++ Nimm den Bus! = خد الأتوبيس!
+@rule لحد غريب
+الفعل الأول وبعده `Sie`، زي السؤال بالظبط، بس بنبرة طلب.
++ Nehmen Sie bitte Platz. = اتفضل اقعد.
++ Sprechen Sie bitte langsam! = اتكلم بالراحة لو سمحت!
++ Warten Sie bitte hier! = حضرتك استنى هنا لو سمحت!
+@form الأمر بتلات أشكال
+! المصدر | لواحد صاحبك | لصحابك | لحضرتك
+kommen | Komm! | Kommt! | Kommen Sie!
+nehmen | Nimm! | Nehmt! | Nehmen Sie!
+fahren | Fahr! | Fahrt! | Fahren Sie!
+sein | Sei! | Seid! | Seien Sie!
+@words الطريق
+links = شمال
+rechts = يمين
+geradeaus = على طول
+die Haltestelle = محطة الأتوبيس
+der Bus = الأتوبيس
+der Bahnhof = محطة القطر
+@ask مين بيكلم مين؟
+`Setz dich!` يعني اقعد. بتتقال لمين؟ :: لصاحبك | للمدير | لراجل كبير في الشارع | لدكتور أول مرة تشوفه :: مفيش `Sie`، يبقى حد قريب.
+@words جمل بتنقذك
+Entschuldigung = لو سمحت
+langsam = بالراحة
+noch einmal = مرة تانية
+die Rechnung = الحساب
+geben = يدّي
+zeigen = يورّي
+@talk في الشارع
+Karim: Entschuldigung, wo ist der Bahnhof? = لو سمحتي، محطة القطر فين؟
+Frau: Gehen Sie geradeaus und dann links. = امشي على طول وبعدين شمال.
+Karim: Noch einmal, bitte. Langsam! = مرة تانية لو سمحتي. بالراحة!
+Frau: Geradeaus, dann links. Nur zehn Minuten. = على طول، وبعدين شمال. عشر دقايق بس.
+Karim: Vielen Dank! = شكرًا جزيلًا!
+Frau: Gern geschehen. = العفو.
+@lines
+Nimm den Bus Nummer zehn! = خد أتوبيس نمرة عشرة!
+Gehen Sie immer geradeaus. = امشي على طول يا فندم.
+{Warte} bitte kurz! = استنى ثانية لو سمحت! (لصاحبك) ~ `warten` بتفضل بـ`e` عشان النطق.
+{Nehmen} Sie bitte Platz. = اتفضل حضرتك اقعد. ~ مع `Sie` زي المصدر.
+Sprechen {Sie} bitte langsam! = حضرتك اتكلم بالراحة لو سمحت! ~ `Sie` بتفضل موجودة في الأمر.
+{Gib} mir bitte das Salz! = ادّيني الملح لو سمحت! (لصاحبك) ~ `geben` بتبقى `gib`.
+Der Bahnhof ist hier {links}. = محطة القطر هنا على الشمال. ~ `links` شمال، و`rechts` يمين.
+Können Sie das noch einmal sagen? = ممكن حضرتك تقولها تاني؟
+Entschuldigung, wo ist die Haltestelle? = لو سمحت، محطة الأتوبيس فين؟
+Zeigen Sie mir bitte Ihren Pass. = وريني الباسبور لو سمحت.
+Die Rechnung, bitte! = الحساب لو سمحت!
+Ruf mich morgen an! = كلمني بكرة!
+Sei bitte nicht so laut! = وطّي صوتك لو سمحت!
+@q
+? `nehmen` لصاحبك في الأمر: :: Nimm! | Nehm! | Nimmst! | Nehmen! :: `e` بتبقى `i` وبنشيل `st`.
+? `Nehmen Sie Platz` بتتقال لمين؟ :: حد كبير أو غريب | صاحبك | أخوك الصغير | نفسك :: فيها `Sie`.
+? «امشي على طول»: :: Gehen Sie geradeaus! | Gehen Sie links! | Gehen Sie rechts! | Gehen Sie zu Hause! :: `geradeaus` على طول.
+?x `___ Sie bitte langsam!` من `fahren`: :: Fahren | Fahr | Fahrt | Fährst :: مع `Sie` زي المصدر.
+?x في المطعم وعايز تحاسب: :: Die Rechnung, bitte! | Die Haltestelle, bitte! | Platz, bitte! | Noch einmal, bitte! :: `Rechnung` الحساب.
+T `rechts` معناها __شمال__ :: غلط = يمين :: شمال هي `links`.
+T في الأمر لصاحبك بنشيل __الضمير__ :: صح :: `Komm!` مش `Komm du!`
+Tx `fahren` لصاحبك في الأمر: `__Fähr__!` :: غلط = Fahr :: `ä` بترجع `a` في الأمر.
+H Gehen Sie links! :: ادخل شمال | ادخل يمين | امشي على طول | استنى هنا :: `links` شمال.
+Hx Noch einmal, bitte. :: مرة تانية لو سمحت | بالراحة لو سمحت | الحساب لو سمحت | ثانية لو سمحت :: `noch einmal` كمان مرة.
+@essay المشروع: رسالة لصديق ألماني
+اكتب رسالة من 10 جمل لصديق ألماني جديد: تعارف، وعيلتك، ويومك، وحاجة لازم تعملها، ودعوة يزورك ومعاها وصف طريق بسيط.
+model: Hallo Lukas! Ich heiße Karim und komme aus Ägypten. Ich bin zwanzig Jahre alt. Ich habe einen Bruder und eine Schwester. Mein Vater ist Lehrer. Ich stehe jeden Tag um sieben Uhr auf. Ich muss viel lernen. Am Abend sehe ich fern. Komm bitte nach Kairo! Nimm den Bus und geh dann geradeaus. Bis bald! Dein Karim
+r: تعارف وعيلة | 1
+r: اليوم بالساعات، وفعل منفصل أو مساعد | 1
+r: دعوة بصيغة الأمر ووصف طريق | 1

@@ -1,13 +1,16 @@
 /* The lecture hall: draws each kind of slide and walks through it piece by piece, the way a lecturer does. */
-import { h, $, $$, esc, rich, codeBox, paint, terminal, grid, scribble, icon, calm } from './ui.js';
+import { h, $, $$, esc, rich, han, bare, spokenText, codeBox, paint, terminal, grid, scribble, icon, calm } from './ui.js';
 import { walk } from './editor.js';
 import { view } from './questions.js';
 
 const p = (s, b) => s ? h('p', { class: 'sp', html: rich(s), 'data-b': b }) : null;
 const arrow = () => h('span', { class: 'arr', 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 24"><path pathLength="1" d="M60 13C44 7 26 7 7 12"/><path pathLength="1" d="M16 4 6 12l11 8"/></svg>' });
 const hoop = () => h('span', { class: 'hoop', 'aria-hidden': 'true', html: '<svg viewBox="0 0 200 140" preserveAspectRatio="none"><path pathLength="1" d="M168 24C130 2 60 4 28 34 0 62 14 112 74 128c56 14 118-4 122-54C198 34 150 8 92 14"/></svg>' });
-const say = (text, lang, slow) => h('button', { type: 'button', class: 'mic', 'data-say': text.replace(/__/g, ''), 'data-lang': lang, 'data-slow': slow ? '' : null, 'aria-label': 'اسمع ' + text.replace(/__/g, '') }, icon('say'));
-const fg = (s, lang) => h('bdi', { lang, dir: 'ltr', class: 'fg', html: esc(s).replace(/__(.+?)__/g, '<u>$1</u>') });
+export const say = (text, lang, slow) => h('button', { type: 'button', class: 'mic' + (slow ? ' slow' : ''), 'data-say': bare(text), 'data-lang': lang, 'data-slow': slow ? '' : null, 'aria-label': (slow ? 'اسمع بالراحة ' : 'اسمع ') + bare(text) }, slow ? h('span', { dir: 'ltr' }, '0.5×') : icon('say'));
+export const fg = (s, lang) => h('bdi', { lang, dir: 'ltr', class: 'fg', html: han(esc(s)).replace(/__(.+?)__/g, '<u>$1</u>') });
+/* the article carries the gender of the noun, so it gets a colour of its own; a plural or an odd one is marked in the list and stays plain */
+const GEN = { de: { der: 'm', die: 'f', das: 'n' }, fr: { le: 'm', un: 'm', la: 'f', une: 'f' }, es: { el: 'm', un: 'm', los: 'm', la: 'f', una: 'f', las: 'f' }, it: { il: 'm', lo: 'm', un: 'm', uno: 'm', i: 'm', gli: 'm', la: 'f', una: 'f', le: 'f' } };
+export const noun = ([a, , odd], lang) => { const m = /^(\S+)( .+)$/.exec(a), g = m && !odd && (GEN[lang] || {})[m[1]]; if (!g) return fg(a, lang); const e = fg(m[2], lang); e.prepend(h('b', { class: 'g-' + g }, m[1])); return e; };
 
 /* the wrong program and the right one as one list of lines: taken out, put in, or kept */
 const diff = (a, b) => {
@@ -57,11 +60,13 @@ const kinds = {
     return { el: V.el, n: 0, gate: () => done || X.review, nudge: () => { const o = $('.opts', V.el); o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); }, hint: () => done || X.review ? '' : 'جاوب الأول' };
   },
   /* the language courses */
-  sound: (s, X) => ({ el: h('div', {}, h('ul', { class: 'sounds' }, s.x.map(([a, how, w, m], i) => h('li', { 'data-b': i }, h('b', { lang: X.lang, dir: 'ltr' }, a), h('span', { html: rich(how) }), h('em', {}, say(w, X.lang), fg(w, X.lang), h('small', {}, m))))), p(s.p, s.x.length)), n: s.x.length - 1 + (s.p ? 1 : 0) }),
-  words: (s, X) => ({ el: h('div', {}, h('ul', { class: 'words' }, s.w.map(([a, m], i) => h('li', { 'data-b': Math.floor(i / 2) }, say(a, X.lang), fg(a, X.lang), h('span', {}, m)))), p(s.p, Math.ceil(s.w.length / 2))), n: Math.ceil(s.w.length / 2) - 1 + (s.p ? 1 : 0) }),
-  rule: (s, X) => ({ el: h('div', { class: 'ruled' }, h('p', { class: 'law', html: rich(s.p) }), h('ul', { class: 'egs' }, s.x.map(([a, m], i) => h('li', { 'data-b': i + 1 }, say(a, X.lang), h('div', {}, fg(a, X.lang), h('small', {}, m)))))), n: s.x.length }),
-  form: (s, X) => ({ el: h('div', {}, h('div', { class: 'gridwrap' }, h('table', { class: 'forms' }, s.h ? h('thead', {}, h('tr', {}, s.h.map(x => h('th', { scope: 'col' }, /[\u0600-\u06ff]/.test(x) ? x : fg(x, X.lang))))) : null, h('tbody', {}, s.r.map((r, i) => h('tr', { 'data-b': i }, r.map((c, j) => h(j ? 'td' : 'th', j ? {} : { scope: 'row' }, /[\u0600-\u06ff]/.test(c) ? c : fg(c, X.lang)))))))), p(s.p, s.r.length)), n: s.r.length - 1 + (s.p ? 1 : 0) }),
-  talk: (s, X) => ({ el: h('div', { class: 'chat2' }, s.d.map(([who, a, m], i) => h('div', { class: 'line2 ' + (who === s.d[0][0] ? 'one' : 'two'), 'data-b': i }, h('b', {}, h('bdi', {}, who)), h('div', {}, h('p', {}, say(a, X.lang), fg(a, X.lang)), h('small', {}, m))))), n: s.d.length - 1 })
+  sound: (s, X) => ({ el: h('div', {}, h('ul', { class: 'sounds' }, s.x.map(([a, how, w, m], i) => h('li', { 'data-b': i }, h('b', { lang: X.lang, dir: 'ltr', class: a.length > 5 ? 'long' : '' }, a), h('span', { html: rich(how) }), h('em', {}, say(w, X.lang), fg(w, X.lang), h('small', {}, m))))), p(s.p, s.x.length)), n: s.x.length - 1 + (s.p ? 1 : 0) }),
+  words: (s, X) => ({ k: Math.ceil(s.w.length / 2) * 1.95, x: s.p ? 60 : 0, w: 30, el: h('div', {}, h('ul', { class: 'words' }, s.w.map((w, i) => h('li', { 'data-b': Math.floor(i / 2) }, say(w[0], X.lang), noun(w, X.lang), h('span', {}, w[1])))), p(s.p, Math.ceil(s.w.length / 2))), n: Math.ceil(s.w.length / 2) - 1 + (s.p ? 1 : 0) }),
+  rule: (s, X) => ({ k: s.x.length * 2 + Math.ceil(s.p.length / 90) * 1.2 + 1.4, x: 0, w: 30, el: h('div', { class: 'ruled' }, h('p', { class: 'law', html: rich(s.p) }), h('ul', { class: 'egs' }, s.x.map(([a, m], i) => h('li', { 'data-b': i + 1 }, say(a, X.lang), h('div', {}, fg(a, X.lang), h('small', {}, m)))))), n: s.x.length }),
+  form: (s, X) => ({ k: s.r.length * 1.4 + 1.4, x: s.p ? 60 : 0, w: 30, el: h('div', {}, h('div', { class: 'gridwrap' }, h('table', { class: 'forms' }, s.h ? h('thead', {}, h('tr', {}, s.h.map(x => h('th', { scope: 'col' }, /[\u0600-\u06ff]/.test(x) ? x : fg(x, X.lang))))) : null, h('tbody', {}, s.r.map((r, i) => h('tr', { 'data-b': i }, r.map((c, j) => h(j ? 'td' : 'th', j ? {} : { scope: 'row' }, /[\u0600-\u06ff]/.test(c) ? c : fg(c, X.lang)))))))), p(s.p, s.r.length)), n: s.r.length - 1 + (s.p ? 1 : 0) }),
+  talk: (s, X) => ({ k: s.d.length * 2.1, x: 0, w: 30, el: h('div', { class: 'chat2' }, s.d.map(([who, a, m], i) => h('div', { class: 'line2 ' + (who === s.d[0][0] ? 'one' : 'two'), 'data-b': i }, s.d.findIndex(x => x[0] === who) === i ? h('b', {}, h('bdi', {}, who)) : null, h('div', {}, h('p', {}, say(a, X.lang), fg(a, X.lang)), h('small', {}, m))))), n: s.d.length - 1 }),
+  /* he says each sentence aloud before he leaves the hall */
+  drill: (s, X) => ({ k: s.x.length * 2, x: 56, w: 30, el: h('div', {}, p(s.p), h('ol', { class: 'drill' }, s.x.map(([a, m], i) => h('li', { 'data-b': i }, h('div', {}, fg(a, X.lang), h('small', {}, m)), h('span', { class: 'ears' }, say(a, X.lang), say(a, X.lang, true)))))), n: s.x.length - 1 })
 };
 
 /* The player. `D` is the course, `n` the lecture; `sheets` may add pages of the caller's own before and after the slides */
@@ -85,6 +90,8 @@ export const player = ({ D, n, title, start = 0, review = false, cover, finish, 
   };
   const fwd = () => { const m = made[i]; if (i === 0 && resume) { resume = false; go(start); return; } if (i === total - 1) { close(true); return; } if (m.gate && !m.gate()) { m.nudge(); return; } if (m.more && m.more()) { label(); clearInterval(tick); tick = setInterval(() => { label(); if (!m.hint()) clearInterval(tick); }, 400); return; } if (b < m.n) { b++; paintB(); } else go(i + 1); };
   const bwd = () => { if (b > 0) { b--; paintB(); } else if (i > 0) go(i - 1, 9999); };
+  /* any foreign word on the board can be heard by touching it */
+  if (D.meta.lang !== 'py' && D.meta.lang !== 'sql') { stage.classList.add('tongue'); stage.addEventListener('click', e => { const w = e.target.closest('.fw,.fg'); if (w && !e.target.closest('button,a,.opt')) window.CityLink.say(spokenText(w), D.meta.lang); }); }
   let tick = 0, x0 = null; const own = t => t.closest && t.closest('input,textarea,select,.rows,.gridwrap,dialog,.panel');
   const keys = e => { if (e.altKey || e.ctrlKey || e.metaKey || own(e.target) || document.querySelector('dialog[open]')) return; const K = e.key; if (K === 'ArrowLeft' || K === 'PageDown' || (K === ' ' && !(e.target.closest && e.target.closest('button')))) { e.preventDefault(); fwd(); } else if (K === 'ArrowRight' || K === 'PageUp') { e.preventDefault(); bwd(); } };
   document.addEventListener('keydown', keys);

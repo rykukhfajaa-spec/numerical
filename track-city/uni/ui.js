@@ -14,8 +14,18 @@ export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document)
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* course text: `code`, __underlined__, and line breaks; everything else is shown as it is */
-export const rich = s => esc(s || '').replace(/`([^`]+)`/g, (_, c) => `<code dir="ltr"${c.length < 24 ? ' class="nb"' : ''}>${c}</code>`).replace(/__(.+?)__/g, '<u>$1</u>').replace(/ ⏎ /g, '<br>').replace(/\n/g, '<br>');
+/* ---- foreign words. Chinese is written with its reading in brackets, word by word: 我[wǒ] 是[shì] 学生[xuésheng]。 ---- */
+const JOIN = /([\u3400-\u9fff\]。，？！、：；“”]) +(?=[\u3400-\u9fff“])/g;
+/* as it is shown: the reading over the characters. Takes text that is already escaped */
+export const han = s => s.replace(JOIN, '$1').replace(/([\u3400-\u9fff]+)\[([^\]]*)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+/* as it is said or typed: characters only, and the reading only */
+export const bare = s => String(s || '').replace(/(^|[^_])__([^_]+)__(?!_)/g, '$1$2').replace(/\[[^\]]*\]/g, '').replace(JOIN, '$1');
+export const reading = s => String(s || '').replace(/[\u3400-\u9fff]+\[([^\]]*)\]/g, '$1');
+/* the words of an element without the reading over them */
+export const spokenText = el => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(x => x.remove()); return c.textContent.trim(); };
+
+/* course text: `code`, ‹foreign words›, __underlined__, ___ for a blank, and line breaks; everything else is shown as it is */
+export const rich = s => esc(s || '').replace(/`([^`]+)`/g, (_, c) => `<code dir="ltr"${c.length < 24 ? ' class="nb"' : ''}>${c}</code>`).replace(/‹([^›]+)›/g, (_, w) => `<bdi dir="ltr"${/[\u3400-\u9fff]/.test(w) ? ' lang="zh"' : ''} class="fw${w.length < 24 ? ' nb' : ''}">${han(w)}</bdi>`).replace(/_{3}/g, '<span class="gap" role="img" aria-label="فراغ"></span>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/ ⏎ /g, '<br>').replace(/\n/g, '<br>');
 /* an option that is one printed answer: each line of the output on its own */
 export const option = s => /^`[^`]*`$/.test(s) ? `<code dir="ltr" class="lines">${esc(s.slice(1, -1)).replace(/ ⏎ /g, '\n')}</code>` : rich(s);
 

@@ -15,15 +15,15 @@ const notice = (t, p, links) => h('section', { class: 'wall' }, h('div', { class
 
 /* why this door is shut, if it is */
 const shut = (c, k, S) => {
-  const t = kindOf(k), n = +k.replace(/\D/g, ''), home = ['النهارده', '#today'], C = K.C(c);
-  if (t === 'mock' || t === 'drill') return null; if (!S) return notice('سجّل المادة الأول', `الكويزات والامتحانات بتفتح بعد التسجيل في «${C.name}».`, [['سجّل المادة', `#start-${c}`, 'main'], ['جرّب امتحان من غير تسجيل', `#${c}-mid0`]]);
+  const t = kindOf(k), n = +k.replace(/\D/g, ''), home = ['النهارده', `#${c}-today`], C = K.C(c);
+  if (t === 'mock' || t === 'drill') return null; if (!S) return notice('سجّل الأول', `الكويزات والامتحانات بتفتح بعد التسجيل في «${C.name}».`, [['سجّل', `#${c}-start`, 'main'], ['جرّب امتحان من غير تسجيل', `#${c}-mid0`]]);
   if (t === 'quiz' && S.quiz[n - 1].state === 'locked') return n === 8 && !S.mid.over ? notice('كويز 8 بعد الميدترم', `الميدترم يوم ${full(S.mid.d)}. بعده الكويز يفتح.`, [home]) : notice(`محاضرة ${n - 1} الأول`, `كويز ${n} على محاضرة ${n - 1}، ولسه ما حضرتهاش.`, [[`ادخل محاضرة ${n - 1}`, `#${c}-l${n - 1}`, 'main'], home]);
   if (t === 'hw' && S.hw[n - 1].state === 'locked') return notice('الاسايمنت لسه ما نزلش', `بينزل بعد ما تحضر محاضرة ${S.hw[n - 1].after}.`, [[`محاضرة ${S.hw[n - 1].after}`, `#${c}-l${S.hw[n - 1].after}`, 'main'], home]);
   if (t === 'mid' || t === 'fin') {
     const x = S[t], mock = ['امتحان تجريبي', `#${c}-${t}0`];
     if (x.state === 'wait') return notice(`${NAME[t]} يوم ${full(x.d)}`, `اللجنة بتفتح في اليوم ده من 5 الصبح، وتفضل مفتوحة لحد 5 الصبح اللي بعده. فاضل ${far(x.opens - S.now)}.`, [mock.concat('main'), home]);
     if (x.state === 'barred') return notice('محروم من الفاينل', `حضرت ${lects(S.attended)}، والمطلوب 11 على الأقل. عوّض المحاضرات الناقصة قبل ${full(today(x.last))} واللجنة تفتح لك.`, [['المحاضرات', `#${c}`, 'main'], home]);
-    if (x.state === 'zero') return notice(`${NAME[t]} اتقفل`, `المعاد والدور التاني عدّوا، فاتحسب صفر.`, [mock, ['درجاتك', '#marks', 'main']]);
+    if (x.state === 'zero') return notice(`${NAME[t]} اتقفل`, `المعاد والدور التاني عدّوا، فاتحسب صفر.`, [mock, ['درجاتك', `#${c}-marks`, 'main']]);
   }
   return null;
 };
@@ -86,7 +86,7 @@ export const sitting = async ({ c, k, leave, second }) => {
     el.replaceChildren(bar(leave), h('div', { class: 'xstage' }, h('div', { class: 'paper marking' }, h('h1', {}, 'بيتصحّح'), say, dots)));
     for (const [i, q] of Q.entries()) {
       const a = A.ans[q.i]; let r = null; const d = dots.children[i]; d.className = 'at'; if (['code', 'sql'].includes(q.k) || (q.k === 'essay' && a)) say.textContent = q.k === 'essay' ? 'المعيد بيقرا المقالي…' : 'الكود بيتجرّب على كل الحالات…';
-      try { r = await mark(q, a, { ...base }); if (r.retry) r = await mark(q, a, { ...base }); if (r.m === null) { await Promise.race([T.ready, new Promise(f => setTimeout(f, 6000))]); r = T.can() ? await T.essay(q, a, C.name).catch(() => ({ m: null })) : { m: null }; } else if (r.retry) r = { m: null, stuck: 1 }; } catch { r = { m: null, stuck: 1 }; }
+      try { r = await mark(q, a, { ...base }); if (r.retry) r = await mark(q, a, { ...base }); if (r.m === null) { await Promise.race([T.ready, new Promise(f => setTimeout(f, 6000))]); r = T.can() ? await T.essay(q, a, C.name, C.lang).catch(() => ({ m: null })) : { m: null }; } else if (r.retry) r = { m: null, stuck: 1 }; } catch { r = { m: null, stuck: 1 }; }
       res[q.i] = r; d.className = r.m === null ? 'wait' : r.m >= 0.99 ? 'yes' : r.m > 0 ? 'half' : 'no'; if (!calm()) await new Promise(f => setTimeout(f, 60));
     }
     const at = Math.min(Date.now(), A.end || Infinity), rec = { seed: A.seed, ids: Q.map(q => q.i), ans: A.ans, res, at, took: Math.round((at - A.at) / 1000), away: A.away || 0, cap: t === 'hw' ? S.hw[n - 1].keep : A.cap || 100, late: t === 'hw' ? S.hw[n - 1].days : 0 };
@@ -107,7 +107,7 @@ export const sitting = async ({ c, k, leave, second }) => {
     base.seed = rec.seed; const b = book.map[key] || settle(rec), Q = P.parts.flatMap(p => p.q), wrong = Q.filter(q => rec.res[q.i] && rec.res[q.i].m !== null && rec.res[q.i].m < 0.99), head = h('div', { class: 'result' }), list = h('div', {});
     const top = () => {
       const r = book.map[key], by = {}; Q.forEach(q => { if (!q.l || rec.res[q.i].m === null) return; const x = by[q.l] ||= [0, 0]; x[0] += (rec.res[q.i].m || 0) * POINTS[q.k]; x[1] += POINTS[q.k]; }); const weak = Object.entries(by).filter(([, x]) => x[0] / x[1] < 0.6).map(([l]) => +l), hang = Q.filter(q => rec.res[q.i].m === null);
-      const nextUp = t === 'quiz' ? [`ادخل محاضرة ${n}`, `#${c}-l${n}`] : ['النهارده', '#today'], shown = isTwo ? r.p : r.p;
+      const nextUp = t === 'quiz' ? [`ادخل محاضرة ${n}`, `#${c}-l${n}`] : ['النهارده', S ? `#${c}-today` : `#${c}`], shown = isTwo ? r.p : r.p;
       head.replaceChildren(h('div', { class: 'score' + (fresh ? ' fresh' : '') }, ring(), h('b', {}, num(shown, 0)), h('span', {}, 'من 100')), h('div', { class: 'rt' }, h('h1', {}, t === 'quiz' && n === 1 ? (r.p >= 70 ? 'بداية قوية' : 'تمام، هنبني من الأول') : once && (r.p >= 50 || big2) ? grade(r.p) : once ? 'محتاج مراجعة' : r.p >= 85 ? 'جاهز' : r.p >= 65 ? 'قرّبت' : 'محتاج مراجعة'), h('p', {}, `${num(r.got, 2)} من ${r.of}${rec.took ? `، في ${mins(Math.max(1, Math.round(rec.took / 60)))}` : ''}${rec.away ? `، وخرجت من الصفحة ${count(rec.away, 'مرة', 'مرتين', 'مرات', 'مرة')}` : ''}`),
         isTwo ? h('p', {}, `الدور الأول كان ${num(r.first, 0)}، وبيتحسب لك الأحسن.`) : r.cap && r.raw > r.p ? h('p', {}, `جبت ${num(r.raw, 0)}، واتحسبت ${num(r.p, 0)} بسبب التأخير.`) : null, hang.length ? h('p', { class: 'why' }, `${ques(hang.length)} مستني تصحيح تحت، ومحسوب صفر لحد ما يتصحّح.`) : null, weak.length && t !== 'hw' && weak.length < 6 ? h('p', {}, 'راجع: ', weak.map((l, i) => [i ? '، ' : '', h('a', { href: `#${c}-l${l}` }, `محاضرة ${l}`)])) : null, wrong.length ? h('p', {}, `${ques(wrong.length)} دخل دفتر الغلط، وهيرجع لك بعد يوم.`) : null,
         h('div', { class: 'row' }, h('a', { class: 'btn main', href: nextUp[1] }, nextUp[0]), !once ? h('button', { type: 'button', class: 'btn', onclick: () => { over = false; cover(); } }, 'واحد جديد') : null, (t === 'mid' || t === 'fin') && S && K.stand(c)[t].again && !isTwo ? h('a', { class: 'btn', href: `#${c}-${t}-2` }, 'ادخل الدور التاني') : null)));
@@ -117,12 +117,12 @@ export const sitting = async ({ c, k, leave, second }) => {
     }))));
     top(); el.replaceChildren(bar(leave), h('div', { class: 'xstage' }, h('div', { class: 'paper sheet done' }, h('div', { class: 'phead' }, h('span', {}, 'جامعة التراكات'), h('span', {}, `${C.code} · ${t === 'hw' ? `اسايمنت ${n}` : nameOf(C, k)}`)), head, list))); if (fresh) $('.xstage', el).scrollTop = 0; dropPencil();
   };
-  const parts = (q, v, r) => { const li = $$('.rub li', v.el); r.parts.forEach((m, i) => { if (li[i]) $('b', li[i]).textContent = `${num(m)} / ${q.r[i][1]}`; }); const a = $('.after', v.el); a.prepend(h('p', { class: 'mini' }, r.by === 'claude' ? 'صحّحه Claude بمعايير الدرجات.' : 'إنت اللي صحّحته بالإجابة النموذجية.')); };
+  const parts = (q, v, r) => { const li = $$('.rub li', v.el); r.parts.forEach((m, i) => { if (li[i]) $('b', li[i]).textContent = `${num(m)} / ${q.r[i][1]}`; }); const a = $('.after', v.el); a.prepend(h('p', { class: 'mini' }, r.by === 'claude' ? 'صحّحه Claude بمعايير الدرجات.' : 'إنت اللي صحّحته بالإجابة النموذجية.')); if (r.fixed) a.append(T.mended(r.fixed, C.lang)); };
   /* an essay nobody could mark: he compares it with the model answer and marks each line himself; a dead code runner: try again */
   const wait2 = (q, v, rec, done, r) => {
     const a = $('.after', v.el); if (r.stuck || q.k !== 'essay') { const b = h('button', { type: 'button', class: 'btn', onclick: async () => { b.disabled = true; const x = await mark(q, rec.ans[q.i], base); b.disabled = false; if (x.retry || x.m === null) { K.toast('المشغّل لسه واقف. جرّب بعد شوية.'); return; } v.show(x); done(x); } }, 'صحّحه دلوقتي'); a.append(h('p', { class: 'why' }, 'ما اتصحّحش: مشغّل الكود ما قامش.'), b); return; }
     v.show({ m: 0 }); $('.after', v.el).replaceChildren(); v.el.classList.remove('no', 'marked'); const got = q.r.map(() => null), sol = solution(q, base), form = h('div', { class: 'self' }, h('b', {}, 'صحّح لنفسك: قارن إجابتك بالنموذجية'), sol, q.r.map(([x, m], i) => h('div', { class: 'srow' }, h('span', {}, x), h('span', { class: 'seg', role: 'radiogroup', 'aria-label': x }, [[0, 'لأ'], [m / 2, 'نص'], [m, 'كاملة']].map(([val, t2]) => { const b = h('button', { type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => { got[i] = val; $$('button', b.parentNode).forEach(z => z.setAttribute('aria-checked', String(z === b))); if (got.every(z => z !== null)) { const x2 = { m: got.reduce((s, z) => s + z, 0) / q.r.reduce((s, z) => s + z[1], 0), parts: got.slice(), by: 'self' }; v.show(x2); parts(q, v, x2); done(x2); } } }, t2); return b; }))))); $('.after', v.el).append(form);
-    T.whenReady(() => { if (!form.isConnected) return; const b = h('button', { type: 'button', class: 'btn main', onclick: async () => { b.disabled = true; b.textContent = 'بيقرا…'; try { const x = await T.essay(q, rec.ans[q.i], C.name); v.show(x); parts(q, v, x); done(x); } catch (e) { K.toast(T.problem(e)); b.disabled = false; b.textContent = 'خلّي المعيد يصحّحه'; } } }, 'خلّي المعيد يصحّحه'); form.prepend(b); });
+    T.whenReady(() => { if (!form.isConnected) return; const b = h('button', { type: 'button', class: 'btn main', onclick: async () => { b.disabled = true; b.textContent = 'بيقرا…'; try { const x = await T.essay(q, rec.ans[q.i], C.name, C.lang); v.show(x); parts(q, v, x); done(x); } catch (e) { K.toast(T.problem(e)); b.disabled = false; b.textContent = 'خلّي المعيد يصحّحه'; } } }, 'خلّي المعيد يصحّحه'); form.prepend(b); });
   };
   /* typed answers can be appealed once: the machine compares letters, the teacher compares meanings */
   const appealable = (q, v, rec, done) => {

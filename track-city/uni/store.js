@@ -18,6 +18,11 @@ export const C = id => cat.find(c => c.id === id);
 export const lang = id => { const c = C(id); return c ? c.lang : 'py'; };
 export const spoken = id => !['py', 'sql'].includes(lang(id));
 
+/* every course is a system of its own, printed in its own ink. This is the one he is in now */
+export const cur = () => { const s = draft.get('sys', ''); if (C(s)) return s; const E = enrolled(); return E.length ? E[E.length - 1].id : ''; };
+export const enter = id => { if (draft.get('sys', '') !== id) draft.set('sys', id); };
+export const ink = id => { const [x, k] = (C(id) || {}).ink || [8, 1]; return { '--h': x, '--k': k }; };
+
 /* ---- where he stands ---- */
 export const records = () => ({ log: log.map, sc: sc.map, hw: hw.map });
 export const enrolled = () => cat.filter(c => en.map[c.id]).sort((a, b) => (en.map[a.id].on || 0) - (en.map[b.id].on || 0));

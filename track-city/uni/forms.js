@@ -4,8 +4,7 @@ import * as K from './store.js';
 import { term, today, plus, date, sat, moved } from './engine.js';
 import { seat, sign } from './exam.js';
 
-const INITIAL = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'], INKS = ['a', 'b', 'c'];
-export const inkOf = id => INKS[Math.max(0, K.enrolled().findIndex(c => c.id === id)) % 3];
+const INITIAL = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
 
 /* ---- the term as a printed sheet: weeks down, days across. `list` holds {e, S?, ink}; `pick` makes the days buttons ---- */
 export const termSheet = (list, { now = Date.now(), pick, small } = {}) => {
@@ -50,25 +49,22 @@ const LENS = [60, 75, 90, 120], STUDY = [30, 45, 60, 90];
 const fresh = c => { const t = today(Date.now()), taken = K.enrolled().flatMap(x => K.en.map[x.id].days), pairs = [[0, 3], [1, 4], [6, 2]].find(p => !p.some(d => taken.includes(d))) || [0, 3]; return { c, from: plus(sat(t), 7), days: pairs, at: '20:00', len: 75, st: [6, 0, 1, 2, 3, 4].filter(d => !pairs.includes(d)), sat: '21:00', sl: 60, off: [] }; };
 
 export const register = ({ go, c, edit }) => {
-  const mine = K.enrolled().map(x => x.id), open = K.cat.filter(x => !mine.includes(x.id)); if (!edit && !open.length) return { el: h('section', { class: 'wall' }, h('div', { class: 'sheet pad' }, h('h1', {}, 'سجّلت كل المواد'), h('p', {}, 'ركّز في اللي معاك.'), h('a', { class: 'btn main', href: '#today' }, 'النهارده'))) };
-  const kept = K.draft.get('form', null), first = c && open.some(x => x.id === c) ? c : (kept && open.some(x => x.id === kept.c) ? kept.c : (open[0] || {}).id);
-  let F = edit ? { ...K.en.map[edit] } : { ...(kept && kept.from >= today(Date.now()) ? { ...kept, c: first } : fresh(first)) }, name = K.me.map.name || '', sig = K.me.map.sig || '', vow = !!edit;
+  const slot = 'form:' + c, kept = K.draft.get(slot, null);
+  let F = edit ? { ...K.en.map[edit] } : { ...(kept && kept.from >= today(Date.now()) ? kept : fresh(c)) }, name = K.me.map.name || '', sig = K.me.map.sig || '', vow = !!edit;
   const S0 = edit ? K.stand(edit) : null, side = h('div', { class: 'prev' }), form = h('div', { class: 'form' }), sum = h('p', { class: 'sum' }), quick = h('p', { class: 'quick', role: 'status' });
   const plan = () => edit ? moved(S0, { days: F.days, at: F.at, len: F.len, st: F.st, sat: F.sat, sl: F.sl }) : F;
   const paint = () => {
     const e = plan(), s = term(e), C = K.C(F.c), a = s[0], z = s[15], wk = z.week, load = F.days.length * F.len + F.st.length * F.sl, others = K.enrolled().filter(x => x.id !== edit), clash = others.filter(x => { const o = K.en.map[x.id]; return o.days.some(d => F.days.includes(d)) && Math.abs(+o.at.slice(0, 2) * 60 + +o.at.slice(3) - +F.at.slice(0, 2) * 60 - +F.at.slice(3)) < Math.max(o.len, F.len); });
-    if (!edit) K.draft.set('form', F); side.replaceChildren(h('h2', {}, C.name), termSheet([{ e, ink: 'a' }], { small: true }), legend(), h('dl', { class: 'facts' }, [['أول محاضرة', short(a.d)], ['الميدترم', short(s[7].d)], ['الفاينل', short(z.d)]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))), sum);
-    sum.textContent = `${weeks(wk)}، وكل أسبوع حوالي ${num(load / 60)} ساعة: ${lects(F.days.length)} و${count(F.st.length, 'يوم', 'يومين', 'أيام', 'يوم')} مذاكرة.${clash.length ? ` خد بالك: نفس معاد ${clash.map(x => x.short).join(' و')}.` : ''}`;
+    if (!edit) K.draft.set(slot, F); side.replaceChildren(h('h2', {}, C.short), termSheet([{ e, ink: 'a' }], { small: true }), legend(), h('dl', { class: 'facts' }, [['أول محاضرة', short(a.d)], ['الميدترم', short(s[7].d)], ['الفاينل', short(z.d)]].map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))), sum);
+    sum.textContent = `${weeks(wk)}، وكل أسبوع حوالي ${num(load / 60)} ساعة: ${lects(F.days.length)} و${count(F.st.length, 'يوم', 'يومين', 'أيام', 'يوم')} مذاكرة.${clash.length ? ` خد بالك: نفس معاد سيستم ${clash.map(x => x.short).join(' و')}.` : ''}`;
     quick.textContent = `${weeks(wk)}، والفاينل ${short(z.d)}`;
   };
   const row = (t, hint, ...kids) => h('section', { class: 'fs' }, h('h2', {}, t), hint ? h('p', { class: 'mini' }, hint) : null, kids);
   const draw = () => {
     const days1 = WEEK.map(d => [d, INITIAL[d], DAYS[d]]), days2 = h('div', {}), dayRow = () => days2.replaceChildren(pickRow('أيام المذاكرة', WEEK.map(d => [d, INITIAL[d], DAYS[d], F.days.includes(d)]), F.st, v => { F.st = v; paint(); }, { many: true, cls: 'seven' })); dayRow();
     const t0 = today(Date.now()), next = plus(sat(t0), 7), day = h('input', { type: 'date', id: 'uFrom', value: F.from, min: t0, 'aria-label': 'تاريخ البداية' }); day.addEventListener('change', () => { if (day.value && day.value >= t0) { F.from = day.value; paint(); } });
-    const cards = edit ? null : h('div', { class: 'cards', role: 'radiogroup', 'aria-label': 'المادة' }, open.map(C => { const b = bubble(String(K.cat.indexOf(C) + 1), { on: F.c === C.id, role: 'radio', name: C.name }), l = h('label', { class: 'card' + (F.c === C.id ? ' on' : ''), onclick: ev => { ev.preventDefault(); F.c = C.id; $$('.card', form).forEach(x => { x.classList.toggle('on', x === l); fill($('.bub', x), x === l); }); paint(); } }, b, h('span', {}, h('b', {}, C.name), h('small', {}, C.gain))); return l; }));
     const nm = h('input', { type: 'text', id: 'uName', class: 'hand', value: name, maxlength: '40', autocomplete: 'off', placeholder: 'اكتب اسمك' }); nm.addEventListener('input', () => { name = nm.value; });
     form.replaceChildren(...[
-      cards ? row('المادة', 'كل مادة 14 محاضرة وميدترم وفاينل.', cards) : null,
       edit ? null : row('تبدأ إمتى؟', null, h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn small', onclick: () => { F.from = day.value = plus(t0, 1); paint(); } }, 'من بكرة'), h('button', { type: 'button', class: 'btn small', onclick: () => { F.from = day.value = next; paint(); } }, 'السبت الجاي'), day)),
       row('أيام المحاضرات', 'محاضرة أو محاضرتين في الأسبوع.', pickRow('أيام المحاضرات', days1, F.days, v => { F.days = v.slice().sort(); F.st = F.st.filter(d => !v.includes(d)); if (!F.st.length) F.st = [WEEK.find(d => !v.includes(d))]; dayRow(); paint(); }, { many: true, max: 2, cls: 'seven' })),
       row('المحاضرة الساعة كام؟', null, timeRow('ساعة المحاضرة', F.at, v => { F.at = v; paint(); }), pickRow('مدة المحاضرة', LENS.map(x => [x, String(x), 'دقيقة']), F.len, v => { F.len = v; paint(); }, { cls: 'four' })),
@@ -78,12 +74,12 @@ export const register = ({ go, c, edit }) => {
       h('button', { type: 'button', class: 'btn main big', id: 'uGo', onclick: () => save() }, edit ? 'غيّر المواعيد' : 'سجّل الترم')].filter(Boolean)); paint();
   };
   const save = async () => {
-    if (edit) { K.en.set(edit, plan()); K.toast('المواعيد اتغيّرت، واللي فات زي ما هو.'); go('#plan'); return; }
+    if (edit) { K.en.set(edit, plan()); K.toast('المواعيد اتغيّرت، واللي فات زي ما هو.'); go(`#${edit}-plan`); return; }
     if (!name.trim()) { K.toast('اكتب اسمك الأول.'); $('#uName').focus(); return; } if (!vow) { K.toast('ظلّل التعهد الأول.'); $('.vow').scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); $('.vow .bub').focus({ preventScroll: true }); return; }
-    const e = { ...F, days: F.days.slice(), seed: Math.floor(Math.random() * 9e5) + 1e5, on: Date.now() }; K.me.put({ name: name.trim(), sig }); K.en.set(F.c, e); K.draft.set('form', null); K.report(); done(e);
+    const e = { ...F, days: F.days.slice(), seed: Math.floor(Math.random() * 9e5) + 1e5, on: Date.now() }; K.me.put({ name: name.trim(), sig }); K.en.set(F.c, e); K.draft.set(slot, null); K.report(); done(e);
   };
-  const done = e => { const C = K.C(e.c), S = K.stand(e.c), s = S.slots; el.replaceChildren(h('div', { class: 'field tall' }, h('div', { class: 'in' }, idCard(e.c), h('h1', {}, 'اتسجّلت'), h('p', {}, `أول محاضرة ${full(s[0].d)} الساعة ${hour(e.at)}. قبلها كويز صغير يعرف مستواك، وتقدر تعمله دلوقتي.`), h('div', { class: 'row' }, h('a', { class: 'btn main big', href: '#today' }, 'يلا نبدأ'), h('a', { class: 'btn big', href: '#plan' }, 'شوف الجدول'))))); scrollTo(0, 0); };
-  draw(); const el = h('div', { class: 'reg' }, h('header', { class: 'field low' }, h('div', { class: 'in' }, h('h1', {}, edit ? 'غيّر المواعيد' : 'استمارة تسجيل'), h('p', {}, edit ? 'اللي فات بيفضل زي ما هو، والباقي بيتحرّك على الأيام الجديدة.' : 'ظلّل اختياراتك، والترم كله بيترسم قدامك.'))), h('div', { class: 'in two' }, h('aside', { class: 'sheet pad' }, side), h('div', { class: 'sheet pad marks' }, form)), h('div', { class: 'dock' }, quick, h('button', { type: 'button', class: 'btn main', onclick: () => save() }, edit ? 'غيّر' : 'سجّل')));
+  const done = e => { const C = K.C(e.c), S = K.stand(e.c), s = S.slots; el.replaceChildren(h('div', { class: 'field tall' }, h('div', { class: 'in' }, idCard(e.c), h('h1', {}, 'اتسجّلت'), h('p', {}, `أول محاضرة ${full(s[0].d)} الساعة ${hour(e.at)}. قبلها كويز صغير يعرف مستواك، وتقدر تعمله دلوقتي.`), h('div', { class: 'row' }, h('a', { class: 'btn main big', href: `#${e.c}-today` }, 'يلا نبدأ'), h('a', { class: 'btn big', href: `#${e.c}-plan` }, 'شوف الجدول'))))); scrollTo(0, 0); };
+  draw(); const el = h('div', { class: 'reg' }, h('header', { class: 'field low' }, h('div', { class: 'in' }, h('h1', {}, edit ? 'غيّر المواعيد' : `سجّل في سيستم ${K.C(c).short}`), h('p', {}, edit ? 'اللي فات بيفضل زي ما هو، والباقي بيتحرّك على الأيام الجديدة.' : 'ظلّل اختياراتك، والترم كله بيترسم قدامك.'))), h('div', { class: 'in two' }, h('aside', { class: 'sheet pad' }, side), h('div', { class: 'sheet pad marks' }, form)), h('div', { class: 'dock' }, quick, h('button', { type: 'button', class: 'btn main', onclick: () => save() }, edit ? 'غيّر' : 'سجّل')));
   return { el };
 };
 
