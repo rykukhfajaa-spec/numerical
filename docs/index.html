@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Spark · Creativity Final Trainer</title>
 <meta name="description" content="Train for the Creativity final — 156 MCQs and 8 written questions, graded instantly and explained in Arabic. Faculty of AI, Delta University.">
+<meta name="theme-color" content="#0A0912">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS ============ */
+/* ============ TOKENS (cinematic dark) ============ */
 :root{
-  --bg:#F4F1EA; --bg2:#ECE7DC; --ink:#191A1F; --ink2:#44464F; --dim:#8B8C94;
-  --line:rgba(25,26,31,.10); --line2:rgba(25,26,31,.16);
-  --card:#FFFFFF; --card-t:rgba(255,255,255,.72);
-  --violet:#6B5BF0; --violet-d:#584ad6; --violet-soft:#ECE9FD;
-  --spark:#F3A03A; --spark-d:#e08b20; --spark-soft:#FBEFDC;
-  --mint:#20B089; --mint-soft:#D9F3EA; --rose:#E5604F; --rose-soft:#FBE2DD;
-  --grad:linear-gradient(120deg,var(--violet) 0%,#8a6af0 50%,var(--spark) 115%);
-  --shadow:0 1px 2px rgba(25,26,31,.04),0 8px 24px rgba(25,26,31,.06);
-  --shadow-lg:0 2px 8px rgba(25,26,31,.05),0 24px 60px rgba(25,26,31,.12);
+  --bg:#0A0912; --bg2:#100E1C; --ink:#F4F2FB; --ink2:#B6B2CC; --dim:#807C97;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
+  --card:rgba(255,255,255,.045); --card-h:rgba(255,255,255,.075);
+  --violet:#8B7BFF; --violet-d:#A89BFF; --violet-soft:rgba(139,123,255,.15);
+  --spark:#F7B15A; --spark-d:#FFC97E; --spark-soft:rgba(247,177,90,.15);
+  --mint:#36D6A4; --mint-soft:rgba(54,214,164,.15); --rose:#FF6F61; --rose-soft:rgba(255,111,97,.15);
+  --grad:linear-gradient(120deg,#8B7BFF 0%,#B486FF 48%,#F7B15A 118%);
+  --shadow:0 2px 10px rgba(0,0,0,.4); --shadow-lg:0 24px 70px rgba(0,0,0,.55);
+  --glow:0 0 36px rgba(139,123,255,.28);
   --fdisp:"Fraunces",Georgia,serif; --fui:"Hanken Grotesk",system-ui,sans-serif;
   --fmono:"DM Mono",ui-monospace,monospace; --far:"Cairo",system-ui,sans-serif;
   --r:20px; --r-s:13px; --rad-pill:999px;
-  --wrap:1060px;
+  --wrap:1080px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -32,128 +33,145 @@ body{
   line-height:1.55; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden; min-height:100vh; position:relative;
 }
-/* soft pastel mesh + grain backdrop */
+/* deep gradient wash + grain */
 body::before{
-  content:""; position:fixed; inset:-10% -10% -10% -10%; z-index:-3; pointer-events:none;
+  content:""; position:fixed; inset:-10%; z-index:-3; pointer-events:none;
   background:
-    radial-gradient(42vw 42vw at 12% 8%, rgba(136,106,240,.16), transparent 60%),
-    radial-gradient(40vw 40vw at 92% 14%, rgba(243,160,58,.14), transparent 62%),
-    radial-gradient(46vw 46vw at 78% 96%, rgba(32,176,137,.12), transparent 62%),
-    radial-gradient(40vw 40vw at 6% 92%, rgba(107,91,240,.10), transparent 60%);
-  filter:saturate(1.02);
+    radial-gradient(60vw 60vw at 18% -6%, rgba(107,91,240,.20), transparent 60%),
+    radial-gradient(52vw 52vw at 96% 8%, rgba(247,177,90,.12), transparent 62%),
+    radial-gradient(60vw 60vw at 82% 104%, rgba(139,123,255,.16), transparent 60%),
+    linear-gradient(180deg,#0A0912,#0B0A16 60%,#090810);
 }
 body::after{
-  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/></svg>");
-  mix-blend-mode:multiply;
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+  mix-blend-mode:overlay;
 }
-#bgc{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
-::selection{background:var(--violet);color:#fff}
+#bgc{position:fixed;inset:0;z-index:-1;pointer-events:none}
+::selection{background:var(--violet);color:#0A0912}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .ar{font-family:var(--far);direction:rtl;unicode-bidi:isolate}
 .mono{font-family:var(--fmono)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-
-/* ============ INTRO ============ */
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;cursor:pointer}
-#intro .in-wrap{text-align:center;padding:30px}
-#intro svg{display:block;margin:0 auto}
-#intro .in-brand{font-family:var(--fdisp);font-weight:600;font-size:clamp(44px,9vw,86px);letter-spacing:-.02em;margin-top:6px;opacity:0}
-#intro .in-brand .dot{color:var(--spark)}
-#intro .in-sub{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-top:10px;opacity:0}
-#intro .in-by{font-family:var(--fmono);font-size:11.5px;color:var(--dim);margin-top:26px;opacity:0;letter-spacing:.04em}
-#intro .in-skip{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);opacity:0}
+.scram{white-space:pre-wrap}
 
 /* ============ HEADER ============ */
-#top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px) saturate(1.3);
-  background:linear-gradient(180deg,rgba(244,241,234,.9),rgba(244,241,234,.6));
-  border-bottom:1px solid var(--line)}
-.top-in{max-width:var(--wrap);margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:18px}
+#top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent}
+#top.solid{backdrop-filter:blur(16px) saturate(1.2);background:rgba(10,9,18,.72);border-bottom:1px solid var(--line)}
+.top-in{max-width:var(--wrap);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
-.brand .glyph{width:30px;height:30px;flex-shrink:0}
+.brand .glyph{width:30px;height:30px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(139,123,255,.5))}
 .brand b{font-family:var(--fdisp);font-weight:600;font-size:22px;letter-spacing:-.01em}
 .brand b .dot{color:var(--spark)}
-.nav{display:flex;gap:4px;margin-left:auto;background:rgba(25,26,31,.045);padding:4px;border-radius:var(--rad-pill)}
+.nav{display:flex;gap:4px;margin-left:auto;background:rgba(255,255,255,.05);padding:4px;border-radius:var(--rad-pill);border:1px solid var(--line)}
 .nav button{padding:7px 15px;border-radius:var(--rad-pill);font-size:13.5px;font-weight:600;color:var(--ink2);transition:.2s;white-space:nowrap}
 .nav button:hover{color:var(--ink)}
-.nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(25,26,31,.1)}
+.nav button.on{background:var(--violet);color:#0A0912;box-shadow:0 2px 12px rgba(139,123,255,.5)}
 @media(max-width:620px){
-  .nav{margin-left:auto;gap:2px;padding:3px}
+  .nav{gap:2px;padding:3px}
   .nav button{padding:7px 10px;font-size:12px}
   .brand b{font-size:19px}
 }
 
 /* ============ LAYOUT ============ */
 main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
-.view{display:none;animation:viewIn .5s cubic-bezier(.2,.7,.2,1)}
+.view{display:none}
 .view.on{display:block}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.eyebrow{font-family:var(--fmono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);display:inline-flex;align-items:center;gap:8px}
-.eyebrow::before{content:"";width:16px;height:1.5px;background:var(--violet);display:inline-block}
+.view.app{animation:viewIn .55s cubic-bezier(.2,.7,.2,1);padding-top:96px}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--fmono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet-d);display:inline-flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--violet);display:inline-block;box-shadow:0 0 8px var(--violet)}
 
-/* ============ HERO / HOME ============ */
-.hero{padding:54px 0 20px;position:relative}
-.hero h1{font-family:var(--fdisp);font-weight:580;font-size:clamp(40px,7.2vw,76px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 0;max-width:15ch}
-.hero h1 em{font-style:italic;color:var(--violet);font-weight:500}
-.hero h1 .spk{position:relative;white-space:nowrap}
-.hero p.lead{font-size:clamp(16px,2.1vw,19px);color:var(--ink2);max-width:46ch;margin:22px 0 0;line-height:1.55}
-.hero .ar-wink{margin-top:14px;font-size:15px;color:var(--violet-d);font-weight:600;width:fit-content}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.stat{background:var(--card-t);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 16px;backdrop-filter:blur(6px)}
-.stat b{font-family:var(--fmono);font-size:22px;font-weight:500;display:block;line-height:1}
-.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px;display:block}
+/* ============ CINEMATIC REEL (home) ============ */
+.reel{position:relative}
+.scene{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px;position:relative}
+.scene-in{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.scene.in .scene-in{opacity:1;transform:none}
+.scene-in>*{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.scene.in .scene-in>*{opacity:1;transform:none}
+.scene.in .scene-in>*:nth-child(2){transition-delay:.1s}
+.scene.in .scene-in>*:nth-child(3){transition-delay:.2s}
+.scene.in .scene-in>*:nth-child(4){transition-delay:.32s}
+.scene.in .scene-in>*:nth-child(5){transition-delay:.42s}
 
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.hero-h{font-family:var(--fdisp);font-weight:400;font-size:clamp(46px,9vw,112px);line-height:.98;letter-spacing:-.03em;margin:22px 0 0}
+.hero-h em{font-style:italic;color:var(--violet-d);font-weight:500}
+.hero-h .spk{color:#fff;position:relative}
+.hero-h .spk::after{content:"";position:absolute;right:-.28em;top:.08em;width:.17em;height:.17em;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe6b8,var(--spark));box-shadow:0 0 26px var(--spark)}
+.hero-lead{font-size:clamp(16px,2.1vw,20px);color:var(--ink2);max-width:52ch;margin:28px 0 0;line-height:1.55}
+.hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.hero-by{font-family:var(--fmono);font-size:12px;color:var(--dim);letter-spacing:.06em;margin-top:40px}
+.hero-by b{color:var(--violet-d);font-weight:500}
+.scroll-cue{position:absolute;left:0;bottom:40px;display:flex;align-items:center;gap:12px;font-family:var(--fmono);
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);opacity:0;transition:opacity 1s .9s}
+.scene.in .scroll-cue{opacity:1}
+.scroll-cue i{width:26px;height:40px;border:1.5px solid var(--line2);border-radius:14px;position:relative;display:inline-block}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--violet);transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}70%{opacity:0;transform:translate(-50%,12px)}}
+
+.scene-h{font-family:var(--fdisp);font-weight:420;font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:-.025em;margin:20px 0 0;max-width:16ch}
+.scene-h em{font-style:italic;color:var(--spark);font-weight:500}
+.scene-p{font-size:clamp(15px,2vw,18px);color:var(--ink2);max-width:52ch;margin:24px 0 0;line-height:1.6}
+
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:16px 20px;backdrop-filter:blur(8px);min-width:118px}
+.stat b{font-family:var(--fmono);font-size:28px;font-weight:500;display:block;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px;display:block}
+
+/* mode cards */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 @media(max-width:780px){.modes{grid-template-columns:1fr}}
-.mode{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 24px;text-align:left;
-  box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;overflow:hidden;display:flex;flex-direction:column;min-height:218px}
+.mode{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px 26px;text-align:left;
+  backdrop-filter:blur(10px);box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s,background .4s;overflow:hidden;display:flex;flex-direction:column;min-height:230px}
 .mode::after{content:"";position:absolute;inset:0;border-radius:var(--r);padding:1px;background:var(--grad);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.35s}
-.mode:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.4s}
+.mode:hover{transform:translateY(-8px);background:var(--card-h);box-shadow:var(--shadow-lg),var(--glow)}
 .mode:hover::after{opacity:1}
-.mode .m-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;flex-shrink:0}
-.mode .m-ic svg{width:24px;height:24px}
-.mode.m1 .m-ic{background:var(--violet-soft);color:var(--violet-d)}
-.mode.m2 .m-ic{background:var(--spark-soft);color:var(--spark-d)}
-.mode.m3 .m-ic{background:var(--mint-soft);color:var(--mint)}
-.mode h3{font-family:var(--fdisp);font-weight:600;font-size:25px;letter-spacing:-.01em}
-.mode p{font-size:14px;color:var(--ink2);margin-top:7px;flex:1}
-.mode .m-go{margin-top:16px;font-size:13px;font-weight:700;color:var(--violet-d);display:inline-flex;align-items:center;gap:7px;transition:gap .25s}
+.mode .m-ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;flex-shrink:0}
+.mode .m-ic svg{width:25px;height:25px}
+.mode.m1 .m-ic{background:var(--violet-soft);color:var(--violet-d);box-shadow:inset 0 0 0 1px rgba(139,123,255,.3)}
+.mode.m2 .m-ic{background:var(--spark-soft);color:var(--spark-d);box-shadow:inset 0 0 0 1px rgba(247,177,90,.3)}
+.mode.m3 .m-ic{background:var(--mint-soft);color:var(--mint);box-shadow:inset 0 0 0 1px rgba(54,214,164,.3)}
+.mode h3{font-family:var(--fdisp);font-weight:600;font-size:26px;letter-spacing:-.01em}
+.mode p{font-size:14px;color:var(--ink2);margin-top:8px;flex:1}
+.mode .m-go{margin-top:18px;font-size:13px;font-weight:700;color:var(--violet-d);display:inline-flex;align-items:center;gap:7px;transition:gap .25s}
 .mode:hover .m-go{gap:12px}
-.mode .m-tag{position:absolute;top:20px;right:20px;font-family:var(--fmono);font-size:11px;color:var(--dim)}
-.resume-chip{margin-top:26px;display:none;align-items:center;gap:12px;background:var(--violet-soft);border:1px solid rgba(107,91,240,.2);border-radius:var(--rad-pill);padding:10px 10px 10px 18px;font-size:13.5px;color:var(--violet-d);font-weight:600;width:fit-content;max-width:100%}
+.mode .m-tag{position:absolute;top:22px;right:22px;font-family:var(--fmono);font-size:11px;color:var(--dim)}
+.resume-chip{margin-top:28px;display:none;align-items:center;gap:12px;background:var(--violet-soft);border:1px solid rgba(139,123,255,.3);border-radius:var(--rad-pill);padding:10px 10px 10px 18px;font-size:13.5px;color:var(--violet-d);font-weight:600;width:fit-content;max-width:100%}
 .resume-chip.on{display:flex}
-.resume-chip button{background:var(--violet);color:#fff;border-radius:var(--rad-pill);padding:7px 15px;font-size:12.5px;font-weight:700}
+.resume-chip b{color:var(--ink)}
+.resume-chip button{background:var(--violet);color:#0A0912;border-radius:var(--rad-pill);padding:7px 15px;font-size:12.5px;font-weight:700}
 
 /* ============ BUTTONS / SHARED ============ */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:var(--rad-pill);
-  font-size:14.5px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:var(--rad-pill);
+  font-size:14.5px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn-pri{background:var(--grad);background-size:140% 100%;color:#fff;box-shadow:0 6px 18px rgba(107,91,240,.3)}
-.btn-pri:hover{background-position:100% 0;box-shadow:0 10px 26px rgba(107,91,240,.4)}
-.btn-ghost{background:var(--card);border:1px solid var(--line2);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);background:#fff}
-.btn-soft{background:rgba(25,26,31,.05);color:var(--ink2)}
-.btn-soft:hover{background:rgba(25,26,31,.09);color:var(--ink)}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 0 22px}
-.page-head h2{font-family:var(--fdisp);font-weight:600;font-size:clamp(28px,4.6vw,40px);letter-spacing:-.02em;line-height:1.05}
-.page-head .sub{font-size:14px;color:var(--ink2);margin-top:6px}
+.btn-pri{background:var(--grad);color:#0A0912;box-shadow:0 8px 26px rgba(139,123,255,.4)}
+.btn-pri:hover{box-shadow:0 12px 34px rgba(139,123,255,.55);transform:translateY(-2px)}
+.btn-ghost{background:var(--card);border:1px solid var(--line2);color:var(--ink);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--violet);background:var(--card-h)}
+.btn-soft{background:rgba(255,255,255,.06);color:var(--ink2)}
+.btn-soft:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 24px}
+.page-head h2{font-family:var(--fdisp);font-weight:500;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.02em;line-height:1.05}
+.page-head .sub{font-size:14px;color:var(--ink2);margin-top:8px}
 
-/* chips row (topic filter) */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* chips row */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;padding:8px 14px;border-radius:var(--rad-pill);font-size:12.5px;font-weight:600;background:var(--card);
+.chip{flex-shrink:0;padding:8px 15px;border-radius:var(--rad-pill);font-size:12.5px;font-weight:600;background:var(--card);
   border:1px solid var(--line);color:var(--ink2);transition:.2s;white-space:nowrap}
-.chip:hover{border-color:var(--line2)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip .c-n{font-family:var(--fmono);opacity:.6;margin-left:6px;font-size:11px}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.on{background:var(--violet);color:#0A0912;border-color:var(--violet)}
+.chip .c-n{font-family:var(--fmono);opacity:.65;margin-left:6px;font-size:11px}
 
 /* ============ QUESTION CARD ============ */
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}
 .qcard .q-top{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .q-num{font-family:var(--fmono);font-size:13px;color:var(--violet-d);font-weight:500;background:var(--violet-soft);padding:4px 10px;border-radius:8px}
-.q-topic{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.q-topic{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
 .q-star{margin-left:auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--dim);transition:.2s;flex-shrink:0}
 .q-star:hover{background:var(--spark-soft);color:var(--spark-d)}
 .q-star.on{color:var(--spark-d)}
@@ -161,51 +179,51 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 .qcard .q-body{padding:24px}
 .q-text{font-size:clamp(18px,2.6vw,22px);font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .opts{margin-top:20px;display:grid;gap:10px}
-.opt{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border-radius:var(--r-s);border:1.5px solid var(--line);background:#fff;
+.opt{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border-radius:var(--r-s);border:1.5px solid var(--line);background:rgba(255,255,255,.02);
   text-align:left;font-size:15.5px;line-height:1.45;transition:.18s;position:relative}
 .opt:not(.locked):hover{border-color:var(--violet);background:var(--violet-soft)}
-.opt .k{font-family:var(--fmono);font-size:13px;font-weight:500;width:26px;height:26px;border-radius:8px;background:rgba(25,26,31,.06);
+.opt .k{font-family:var(--fmono);font-size:13px;font-weight:500;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);
   display:grid;place-items:center;flex-shrink:0;transition:.18s}
-.opt:not(.locked):hover .k{background:var(--violet);color:#fff}
+.opt:not(.locked):hover .k{background:var(--violet);color:#0A0912}
 .opt .k-t{flex:1;padding-top:2px}
 .opt.locked{cursor:default}
 .opt.correct{border-color:var(--mint);background:var(--mint-soft)}
-.opt.correct .k{background:var(--mint);color:#fff}
+.opt.correct .k{background:var(--mint);color:#0A0912}
 .opt.wrong{border-color:var(--rose);background:var(--rose-soft)}
-.opt.wrong .k{background:var(--rose);color:#fff}
-.opt.dim{opacity:.5}
+.opt.wrong .k{background:var(--rose);color:#0A0912}
+.opt.dim{opacity:.45}
 .opt .mk{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;opacity:0;transition:.2s}
-.opt.correct .mk,.opt.wrong .mk{opacity:1}
+.opt.correct .mk{color:var(--mint);opacity:1}.opt.wrong .mk{color:var(--rose);opacity:1}
 /* explanation panel */
-.expl{margin-top:18px;border-radius:var(--r-s);background:linear-gradient(180deg,var(--violet-soft),#fff);
-  border:1px solid rgba(107,91,240,.2);padding:0 18px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s,margin .4s;opacity:0}
-.expl.on{max-height:320px;padding:16px 18px;opacity:1;margin-top:18px}
-.expl .e-h{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-d);font-weight:700}
+.expl{margin-top:18px;border-radius:var(--r-s);background:linear-gradient(180deg,var(--violet-soft),rgba(255,255,255,.02));
+  border:1px solid rgba(139,123,255,.28);padding:0 18px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s,margin .4s;opacity:0}
+.expl.on{max-height:360px;padding:16px 18px;opacity:1;margin-top:18px}
+.expl .e-h{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-d);font-weight:700}
 .expl .e-h svg{width:15px;height:15px}
-.expl .e-t{font-family:var(--far);direction:rtl;text-align:right;font-size:16px;line-height:1.75;color:var(--ink);margin-top:9px;font-weight:500}
+.expl .e-t{font-family:var(--far);direction:rtl;text-align:right;font-size:16px;line-height:1.75;color:var(--ink);margin-top:10px;font-weight:500}
 /* practice footer nav */
 .q-nav{display:flex;align-items:center;gap:12px;margin-top:20px}
 .q-nav .prog{flex:1;display:flex;flex-direction:column;gap:7px}
-.q-nav .bar{height:6px;border-radius:5px;background:rgba(25,26,31,.08);overflow:hidden}
+.q-nav .bar{height:6px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
 .q-nav .bar i{display:block;height:100%;background:var(--grad);border-radius:5px;width:0;transition:width .5s}
 .q-nav .prog small{font-size:11.5px;color:var(--dim);font-family:var(--fmono)}
 .q-nav .nbtn{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);transition:.2s;flex-shrink:0}
-.q-nav .nbtn:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
-.q-nav .nbtn:disabled{opacity:.35;cursor:default}
+.q-nav .nbtn:hover:not(:disabled){border-color:var(--violet);transform:translateY(-2px)}
+.q-nav .nbtn:disabled{opacity:.3;cursor:default}
 .scoreline{display:flex;gap:18px;margin-top:16px;font-family:var(--fmono);font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
 .scoreline b{color:var(--mint)}
 .scoreline .sl-wrong b{color:var(--rose)}
 
 /* ============ EXAM CONFIG ============ */
-.cfg{display:grid;gap:22px;max-width:640px}
-.cfg .grp label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;display:block;margin-bottom:10px}
+.cfg{display:grid;gap:24px;max-width:660px}
+.cfg .grp label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;display:block;margin-bottom:12px}
 .pick{display:flex;flex-wrap:wrap;gap:9px}
-.pick button{padding:11px 20px;border-radius:var(--r-s);border:1.5px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;transition:.18s;font-family:var(--fmono)}
-.pick button:hover{border-color:var(--violet)}
-.pick button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.pick button{padding:11px 20px;border-radius:var(--r-s);border:1.5px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;transition:.18s;font-family:var(--fmono);color:var(--ink2)}
+.pick button:hover{border-color:var(--violet);color:var(--ink)}
+.pick button.on{background:var(--violet);border-color:var(--violet);color:#0A0912}
 .switch{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px;cursor:pointer}
-.switch .tog{width:46px;height:27px;border-radius:999px;background:rgba(25,26,31,.15);position:relative;transition:.22s;flex-shrink:0}
-.switch .tog::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.22s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch .tog{width:46px;height:27px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:.22s;flex-shrink:0}
+.switch .tog::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.22s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .switch.on .tog{background:var(--violet)}
 .switch.on .tog::after{transform:translateX(19px)}
 .switch .s-t{font-size:14.5px;font-weight:600}
@@ -213,52 +231,52 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 
 /* ============ EXAM RUN ============ */
 .exam-bar{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad-pill);
-  padding:10px 10px 10px 18px;box-shadow:var(--shadow);position:sticky;top:64px;z-index:20;backdrop-filter:blur(8px)}
-.exam-bar .eb-prog{flex:1;height:7px;border-radius:5px;background:rgba(25,26,31,.08);overflow:hidden}
+  padding:10px 10px 10px 18px;box-shadow:var(--shadow);position:sticky;top:78px;z-index:20;backdrop-filter:blur(12px)}
+.exam-bar .eb-prog{flex:1;height:7px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
 .exam-bar .eb-prog i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}
-.exam-bar .timer{font-family:var(--fmono);font-size:15px;font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(25,26,31,.05);min-width:76px;text-align:center}
+.exam-bar .timer{font-family:var(--fmono);font-size:15px;font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);min-width:76px;text-align:center}
 .exam-bar .timer.warn{background:var(--rose-soft);color:var(--rose)}
 .exam-bar .eb-c{font-family:var(--fmono);font-size:13px;color:var(--dim)}
 .navgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
 .navgrid button{width:36px;height:36px;border-radius:9px;font-family:var(--fmono);font-size:13px;font-weight:500;background:var(--card);
   border:1.5px solid var(--line);color:var(--ink2);transition:.15s}
-.navgrid button:hover{border-color:var(--ink)}
-.navgrid button.ans{background:var(--violet-soft);border-color:rgba(107,91,240,.4);color:var(--violet-d)}
-.navgrid button.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.navgrid button:hover{border-color:var(--violet)}
+.navgrid button.ans{background:var(--violet-soft);border-color:rgba(139,123,255,.5);color:var(--violet-d)}
+.navgrid button.cur{background:var(--violet);border-color:var(--violet);color:#0A0912}
 .navgrid button.flag{box-shadow:inset 0 0 0 2px var(--spark)}
 
 /* ============ RESULTS ============ */
-.results-hero{text-align:center;padding:30px 0 10px;position:relative}
+.results-hero{text-align:center;padding:16px 0 10px;position:relative}
 .ring-wrap{position:relative;width:230px;height:230px;margin:0 auto}
-.ring-wrap svg{transform:rotate(-90deg)}
+.ring-wrap svg{transform:rotate(-90deg);filter:drop-shadow(0 0 20px rgba(139,123,255,.4))}
 .ring-wrap .r-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ring-wrap .r-pct{font-family:var(--fmono);font-size:52px;font-weight:500;line-height:1}
 .ring-wrap .r-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:4px}
-.level-badge{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin-top:22px}
-.level-badge .lv-en{font-family:var(--fdisp);font-weight:600;font-size:30px;letter-spacing:-.01em}
-.level-badge .lv-ar{font-family:var(--far);direction:rtl;font-size:17px;color:var(--violet-d);font-weight:700}
-.level-badge .lv-msg{font-family:var(--far);direction:rtl;font-size:15px;color:var(--ink2);margin-top:8px;max-width:34ch;font-weight:500}
-.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.level-badge{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin-top:24px}
+.level-badge .lv-en{font-family:var(--fdisp);font-weight:600;font-size:32px;letter-spacing:-.01em}
+.level-badge .lv-ar{font-family:var(--far);direction:rtl;font-size:18px;color:var(--violet-d);font-weight:700}
+.level-badge .lv-msg{font-family:var(--far);direction:rtl;font-size:15px;color:var(--ink2);margin-top:8px;max-width:36ch;font-weight:500;line-height:1.7}
+.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
 @media(max-width:620px){.res-stats{grid-template-columns:repeat(2,1fr)}}
 .res-stats .rs{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:16px;text-align:center}
 .res-stats .rs b{font-family:var(--fmono);font-size:26px;font-weight:500;display:block}
 .res-stats .rs.ok b{color:var(--mint)} .res-stats .rs.no b{color:var(--rose)}
 .res-stats .rs span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:4px;display:block}
-.topic-break{margin-top:36px}
-.topic-break h4{font-family:var(--fdisp);font-weight:600;font-size:20px;margin-bottom:4px}
-.topic-break .tb-sub{font-size:13px;color:var(--ink2);margin-bottom:18px}
-.tbar{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;margin-bottom:13px}
+.topic-break{margin-top:40px}
+.topic-break h4{font-family:var(--fdisp);font-weight:600;font-size:22px;margin-bottom:4px}
+.topic-break .tb-sub{font-size:13px;color:var(--ink2);margin-bottom:20px}
+.tbar{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;margin-bottom:14px}
 .tbar .tb-name{font-size:13.5px;font-weight:600}
 .tbar .tb-name .tb-ar{font-family:var(--far);color:var(--dim);font-weight:500;font-size:12px;margin-left:6px}
 .tbar .tb-pct{font-family:var(--fmono);font-size:13px;color:var(--ink2);text-align:right}
-.tbar .tb-track{grid-column:1/-1;height:8px;border-radius:5px;background:rgba(25,26,31,.07);overflow:hidden}
+.tbar .tb-track{grid-column:1/-1;height:8px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
 .tbar .tb-track i{display:block;height:100%;border-radius:5px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.review-wrap{margin-top:40px}
+.review-wrap{margin-top:44px}
 .review-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
 .review-head h4{font-family:var(--fdisp);font-weight:600;font-size:22px}
-.rev-filter{display:flex;gap:6px;background:rgba(25,26,31,.05);padding:4px;border-radius:999px}
+.rev-filter{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px}
 .rev-filter button{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink2)}
-.rev-filter button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rev-filter button.on{background:var(--violet);color:#0A0912}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);margin-bottom:10px;overflow:hidden}
 .rev .rv-q{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;cursor:pointer}
 .rev .rv-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;margin-top:1px}
@@ -267,12 +285,12 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 .rev .rv-qt{font-size:15px;font-weight:600;line-height:1.4;flex:1}
 .rev .rv-qn{font-family:var(--fmono);font-size:12px;color:var(--dim);flex-shrink:0}
 .rev .rv-detail{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.rev.open .rv-detail{max-height:420px}
-.rev .rv-in{padding:0 18px 18px;border-top:1px solid var(--line);margin-top:0}
-.rev .rv-opt{font-size:14px;padding:7px 12px;border-radius:9px;margin-top:8px;display:flex;gap:9px;align-items:center}
+.rev.open .rv-detail{max-height:460px}
+.rev .rv-in{padding:0 18px 18px;border-top:1px solid var(--line)}
+.rev .rv-opt{font-size:14px;padding:8px 12px;border-radius:9px;margin-top:8px;display:flex;gap:9px;align-items:center}
 .rev .rv-opt .rl{font-family:var(--fmono);font-size:12px;font-weight:500}
-.rev .rv-opt.c{background:var(--mint-soft);color:#0c6b4f} .rev .rv-opt.c .rl{color:var(--mint)}
-.rev .rv-opt.w{background:var(--rose-soft);color:#9e3326} .rev .rv-opt.w .rl{color:var(--rose)}
+.rev .rv-opt.c{background:var(--mint-soft);color:var(--mint)}
+.rev .rv-opt.w{background:var(--rose-soft);color:var(--rose)}
 .rev .rv-ex{font-family:var(--far);direction:rtl;text-align:right;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:12px;
   background:var(--violet-soft);padding:12px 14px;border-radius:10px;font-weight:500}
 
@@ -281,10 +299,10 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 .w-stepper::-webkit-scrollbar{display:none}
 .w-step{width:38px;height:38px;border-radius:11px;flex-shrink:0;font-family:var(--fmono);font-size:14px;font-weight:500;
   background:var(--card);border:1.5px solid var(--line);color:var(--ink2);transition:.18s}
-.w-step:hover{border-color:var(--ink)}
-.w-step.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
-.w-step.done{background:var(--mint-soft);border-color:rgba(32,176,137,.4);color:var(--mint)}
-.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px;margin-top:6px}
+.w-step:hover{border-color:var(--violet)}
+.w-step.cur{background:var(--violet);color:#0A0912;border-color:var(--violet)}
+.w-step.done{background:var(--mint-soft);border-color:rgba(54,214,164,.5);color:var(--mint)}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px;margin-top:6px;backdrop-filter:blur(10px)}
 .wcard .w-q{font-family:var(--fdisp);font-weight:600;font-size:clamp(20px,3vw,26px);line-height:1.3;letter-spacing:-.01em}
 .w-tip{margin-top:14px;border-radius:var(--r-s);border:1px dashed var(--line2);overflow:hidden}
 .w-tip summary{cursor:pointer;padding:11px 15px;font-size:13px;font-weight:600;color:var(--violet-d);list-style:none;display:flex;align-items:center;gap:8px}
@@ -292,15 +310,15 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 .w-tip[open] summary{border-bottom:1px solid var(--line)}
 .w-tip .wt-body{padding:13px 15px;font-family:var(--far);direction:rtl;text-align:right;font-size:15px;line-height:1.7;color:var(--ink2);font-weight:500}
 .w-ta{width:100%;margin-top:16px;min-height:150px;resize:vertical;border:1.5px solid var(--line2);border-radius:var(--r-s);
-  padding:15px;font-family:var(--fui);font-size:15.5px;line-height:1.6;color:var(--ink);background:#fff;transition:.2s;outline:none}
+  padding:15px;font-family:var(--fui);font-size:15.5px;line-height:1.6;color:var(--ink);background:rgba(255,255,255,.03);transition:.2s;outline:none}
 .w-ta:focus{border-color:var(--violet);box-shadow:0 0 0 4px var(--violet-soft)}
 .w-ta::placeholder{color:var(--dim)}
 .w-act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .w-count{font-family:var(--fmono);font-size:12px;color:var(--dim);margin-left:auto}
 /* written result */
 .w-result{margin-top:22px;max-height:0;overflow:hidden;transition:max-height .5s ease;opacity:0}
-.w-result.on{max-height:2000px;opacity:1}
-.w-cov{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,var(--violet-soft),var(--spark-soft));border-radius:var(--r-s);padding:18px 20px}
+.w-result.on{max-height:2600px;opacity:1}
+.w-cov{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,var(--violet-soft),var(--spark-soft));border:1px solid var(--line);border-radius:var(--r-s);padding:18px 20px}
 .w-cov .cov-ring{width:62px;height:62px;flex-shrink:0;position:relative}
 .w-cov .cov-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fmono);font-size:17px;font-weight:500}
 .w-cov .cov-t b{font-size:16px;font-weight:700}
@@ -310,53 +328,43 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 .w-pt{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-s);font-size:14.5px;line-height:1.5}
 .w-pt.hit{background:var(--mint-soft)} .w-pt.miss{background:var(--rose-soft)}
 .w-pt .pt-ic{width:21px;height:21px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;margin-top:1px}
-.w-pt.hit .pt-ic{background:var(--mint);color:#fff} .w-pt.miss .pt-ic{background:var(--rose);color:#fff}
+.w-pt.hit .pt-ic{background:var(--mint);color:#0A0912} .w-pt.miss .pt-ic{background:var(--rose);color:#0A0912}
 .w-pt .pt-ic svg{width:12px;height:12px}
 .w-pt .pt-sub{margin-top:5px;padding-left:4px}
 .w-pt .pt-sub div{font-size:13px;color:var(--ink2);padding-left:14px;position:relative}
 .w-pt .pt-sub div::before{content:"–";position:absolute;left:0;color:var(--dim)}
 .w-model{margin-top:18px}
-.w-model h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:10px}
+.w-model h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:10px}
 
 /* ============ FOOTER ============ */
-#foot{border-top:1px solid var(--line);margin-top:30px;background:linear-gradient(180deg,transparent,rgba(236,231,220,.5))}
-.foot-in{max-width:var(--wrap);margin:0 auto;padding:46px 22px 54px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-.foot-sig{width:84px;height:84px;border-radius:20px;object-fit:cover;box-shadow:var(--shadow);border:3px solid #fff}
-.foot-by{font-family:var(--fdisp);font-weight:600;font-size:22px}
+#foot{border-top:1px solid var(--line);margin-top:40px;background:linear-gradient(180deg,transparent,rgba(139,123,255,.05))}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:54px 22px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.foot-sig{width:84px;height:84px;border-radius:20px;object-fit:cover;box-shadow:var(--shadow-lg),0 0 30px rgba(139,123,255,.3);border:2px solid rgba(255,255,255,.14)}
+.foot-by{font-family:var(--fdisp);font-weight:600;font-size:23px}
 .foot-by span{color:var(--violet-d)}
-.foot-note{font-size:13px;color:var(--ink2);max-width:40ch}
-.foot-note .ar{display:block;font-size:14px;margin-top:4px;color:var(--ink2)}
 .foot-quote{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:46ch}
-.foot-quote .fq-en{font-family:var(--fdisp);font-style:italic;font-weight:500;font-size:23px;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
-.foot-quote .fq-au{font-family:var(--fmono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.foot-quote .fq-en{font-family:var(--fdisp);font-style:italic;font-weight:500;font-size:24px;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.foot-quote .fq-au{font-family:var(--fmono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .foot-quote .fq-note{font-size:14.5px;color:var(--ink2);font-weight:600;margin-top:8px;line-height:1.6;max-width:42ch}
 .foot-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-.wa-btn{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:11px 20px;border-radius:var(--rad-pill);font-weight:700;font-size:14px;transition:.2s;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.3)}
-.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.4)}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#06281a;padding:11px 20px;border-radius:var(--rad-pill);font-weight:700;font-size:14px;transition:.2s;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.5)}
 .wa-btn svg{width:19px;height:19px}
 .foot-delta{display:flex;align-items:center;gap:11px;color:var(--ink2);font-size:12.5px}
-.foot-delta img{height:46px;width:auto;opacity:.92}
-.foot-meta{font-family:var(--fmono);font-size:11px;color:var(--dim);letter-spacing:.04em;margin-top:8px}
+.foot-delta img{height:46px;width:auto;border-radius:8px;background:rgba(255,255,255,.9);padding:4px}
+.foot-meta{font-family:var(--fmono);font-size:11px;color:var(--dim);letter-spacing:.06em;margin-top:8px}
 
 .empty{text-align:center;padding:60px 20px;color:var(--dim)}
 .empty svg{width:40px;height:40px;margin-bottom:12px;opacity:.5}
 
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .scene-in,.scene-in>*{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 <canvas id="bgc"></canvas>
-
-<!-- INTRO -->
-<div id="intro">
-  <div class="in-wrap">
-    <svg id="introSpark" width="96" height="96" viewBox="0 0 96 96" fill="none"></svg>
-    <div class="in-brand">Spark<span class="dot">.</span></div>
-    <div class="in-sub">Creativity · Final Trainer</div>
-    <div class="in-by">by Yousef Khafagy</div>
-  </div>
-  <div class="in-skip">tap to enter</div>
-</div>
 
 <!-- HEADER -->
 <header id="top">
@@ -364,7 +372,7 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
     <div class="brand" data-go="home">
       <svg class="glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <path d="M16 2c.7 6.5 3.5 9.3 10 10-6.5.7-9.3 3.5-10 10-.7-6.5-3.5-9.3-10-10 6.5-.7 9.3-3.5 10-10Z" fill="url(#bg0)"/>
-        <defs><linearGradient id="bg0" x1="6" y1="2" x2="26" y2="22"><stop stop-color="#6B5BF0"/><stop offset="1" stop-color="#F3A03A"/></linearGradient></defs>
+        <defs><linearGradient id="bg0" x1="6" y1="2" x2="26" y2="22"><stop stop-color="#8B7BFF"/><stop offset="1" stop-color="#F7B15A"/></linearGradient></defs>
       </svg>
       <b>Spark<span class="dot">.</span></b>
     </div>
@@ -378,43 +386,70 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 </header>
 
 <main>
-  <!-- ===== HOME ===== -->
+  <!-- ===== HOME (cinematic reel) ===== -->
   <section class="view on" id="v-home">
-    <div class="hero">
-      <span class="eyebrow">Creativity · Final exam trainer</span>
-      <h1>Master your <em>Creativity</em> <span class="spk">final.</span></h1>
-      <p class="lead">Everything that can show up on the exam — <b>156</b> multiple-choice questions and <b>8</b> written questions — graded the moment you answer, with every correction explained in Arabic.</p>
-      <div class="stats" id="homeStats"></div>
-      <div class="resume-chip" id="resumeChip"></div>
-    </div>
+    <div class="reel">
+      <!-- scene 1 — hero -->
+      <div class="scene" data-scene="0">
+        <div class="scene-in">
+          <span class="eyebrow scram" data-text="Creativity · Final exam trainer"></span>
+          <h1 class="hero-h"><span class="scram" data-text="Master your"></span> <em class="scram" data-text="Creativity"></em> <span class="spk scram" data-text="final."></span></h1>
+          <p class="hero-lead">156 multiple-choice questions and 8 written questions — graded the moment you answer, with every correction explained in Arabic.</p>
+          <div class="hero-cta">
+            <button class="btn btn-pri" data-go="practice">Start practising <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <button class="btn btn-ghost" data-go="examcfg">Take an exam</button>
+          </div>
+          <div class="hero-by">by <b>Yousef Khafagy</b></div>
+        </div>
+        <div class="scroll-cue"><span>Scroll</span><i></i></div>
+      </div>
 
-    <div class="modes">
-      <button class="mode m1" data-go="practice">
-        <span class="m-tag mono">156 Q</span>
-        <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-        <h3>Practice</h3>
-        <p>Study at your own pace. Instant feedback and an Arabic explanation on every single question.</p>
-        <span class="m-go">Start practising <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </button>
-      <button class="mode m2" data-go="examcfg">
-        <span class="m-tag mono">timed</span>
-        <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
-        <h3>Exam</h3>
-        <p>Simulate the real thing. Random questions, an optional timer, and a full graded report at the end.</p>
-        <span class="m-go">Start an exam <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </button>
-      <button class="mode m3" data-go="written">
-        <span class="m-tag mono">8 Q</span>
-        <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l10-10 2 2L8 18l-3 1 1-3Z"/></svg></span>
-        <h3>Written</h3>
-        <p>Eight model-answer questions. Write your answer, then check your coverage point by point.</p>
-        <span class="m-go">Open written <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </button>
+      <!-- scene 2 — the idea -->
+      <div class="scene" data-scene="1">
+        <div class="scene-in">
+          <span class="eyebrow scram" data-text="Why Spark"></span>
+          <h2 class="scene-h"><span class="scram" data-text="Every big idea"></span><br><span class="scram" data-text="starts as a"></span> <em class="scram" data-text="spark."></em></h2>
+          <p class="scene-p">Spark turns the whole Creativity bank into a trainer: study at your own pace, simulate the real exam, and practise the written questions — with instant, creative correction in Arabic on every answer.</p>
+          <div class="stats" id="homeStats"></div>
+        </div>
+      </div>
+
+      <!-- scene 3 — modes -->
+      <div class="scene" data-scene="2">
+        <div class="scene-in">
+          <span class="eyebrow scram" data-text="Choose how you train"></span>
+          <h2 class="scene-h"><span class="scram" data-text="Three ways"></span><br><span class="scram" data-text="to get ready."></span></h2>
+          <div class="modes">
+            <button class="mode m1" data-go="practice">
+              <span class="m-tag mono">156 Q</span>
+              <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+              <h3>Practice</h3>
+              <p>Study at your own pace. Instant feedback and an Arabic explanation on every single question.</p>
+              <span class="m-go">Start practising <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+            <button class="mode m2" data-go="examcfg">
+              <span class="m-tag mono">timed</span>
+              <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
+              <h3>Exam</h3>
+              <p>Simulate the real thing. Random questions, an optional timer, and a full graded report at the end.</p>
+              <span class="m-go">Start an exam <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+            <button class="mode m3" data-go="written">
+              <span class="m-tag mono">8 Q</span>
+              <span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l10-10 2 2L8 18l-3 1 1-3Z"/></svg></span>
+              <h3>Written</h3>
+              <p>Eight model-answer questions. Write your answer, then check your coverage point by point.</p>
+              <span class="m-go">Open written <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </button>
+          </div>
+          <div class="resume-chip" id="resumeChip"></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===== PRACTICE ===== -->
-  <section class="view" id="v-practice">
+  <section class="view app" id="v-practice">
     <div class="page-head">
       <div>
         <h2>Practice</h2>
@@ -427,7 +462,7 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
   </section>
 
   <!-- ===== EXAM CONFIG ===== -->
-  <section class="view" id="v-examcfg">
+  <section class="view app" id="v-examcfg">
     <div class="page-head"><div><h2>Set up your exam</h2><div class="sub">Pick length and topics, then go. No feedback until you submit.</div></div></div>
     <div class="cfg">
       <div class="grp"><label>How many questions?</label><div class="pick" id="pickLen"></div></div>
@@ -440,7 +475,7 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
   </section>
 
   <!-- ===== EXAM RUN ===== -->
-  <section class="view" id="v-exam">
+  <section class="view app" id="v-exam">
     <div class="exam-bar">
       <div class="eb-prog"><i id="examProg"></i></div>
       <div class="eb-c" id="examCount">1 / 20</div>
@@ -455,10 +490,10 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
   </section>
 
   <!-- ===== RESULTS ===== -->
-  <section class="view" id="v-results"></section>
+  <section class="view app" id="v-results"></section>
 
   <!-- ===== WRITTEN ===== -->
-  <section class="view" id="v-written">
+  <section class="view app" id="v-written">
     <div class="page-head"><div><h2>Written questions</h2><div class="sub">Write your answer in English, then check it against the model answer’s key points.</div></div></div>
     <div class="w-stepper" id="wStepper"></div>
     <div id="writtenHost"></div>
@@ -498,17 +533,21 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 22px 90px}
 <script>window.CRE={"topics":[{"id":0,"en":"Foundations of Creativity","ar":"أساسيات الإبداع"},{"id":1,"en":"The Creative Person","ar":"الشخص المبدع"},{"id":2,"en":"Networks & Serendipity","ar":"الشبكات والصدفة"},{"id":3,"en":"Theory & Developing Creativity","ar":"النظرية وتنمية الإبداع"},{"id":4,"en":"Abilities & Knowledge","ar":"القدرات والمعرفة"},{"id":5,"en":"Environment, Teams & Conflict","ar":"البيئة والفرق والصراع"},{"id":6,"en":"Techniques: CPS, Synectics, Analogy","ar":"تقنيات الإبداع"},{"id":7,"en":"Innovation & Concept Generation","ar":"الابتكار وتوليد المفاهيم"},{"id":8,"en":"Abilities & Amabile","ar":"القدرات ونموذج أمابيل"},{"id":9,"en":"Morphological Analysis & Nature","ar":"التحليل المورفولوجي والطبيعة"}],"mcq":[{"n":1,"q":"What is creativity?","o":["Memorizing existing information","Generating new ideas or new relationships between existing ideas","Following rules without change","Copying successful products"],"a":1,"x":"الإبداع = توليد أفكار جديدة أو ربط أفكار موجودة بطريقة جديدة، مش حفظ أو تقليد.","t":0},{"n":2,"q":"Creativity is described as:","o":["Only an art","Only a science","Both an art and a science","Neither art nor science"],"a":2,"x":"الإبداع فنّ وعلم في نفس الوقت (art & science).","t":0},{"n":3,"q":"Doing things in a \"non-normal\" way means:","o":["Doing things randomly","Doing things in an unconventional way","Avoiding all problems","Following traditional methods"],"a":1,"x":"الطريقة «غير العادية» يعني تعمل الحاجات بأسلوب غير تقليدي (unconventional).","t":0},{"n":4,"q":"Which of the following is NOT a synonym for \"creative\"?","o":["Innovative","Imaginative","Unique","Ordinary"],"a":3,"x":"«Ordinary» معناها عادي، فهي العكس ومش مرادف لـ creative؛ الباقي كله مرادفات.","t":0},{"n":5,"q":"Which is an advantage of creativity?","o":["Being misunderstood","Being treated as strange","Becoming more adaptable","Being unable to cope"],"a":2,"x":"من مزايا الإبداع إنه بيخليك أقدر على التكيّف (more adaptable).","t":0},{"n":6,"q":"Which is a possible disadvantage faced by creative people?","o":["They are always accepted by society","They may be treated as strange","They never make mistakes","They always follow traditional ideas"],"a":1,"x":"أحياناً المبدع بيتعامل معاه الناس كإنه «غريب» (treated as strange) — ده عيب محتمل.","t":0},{"n":7,"q":"Humor can be an indicator of:","o":["Creativity","Laziness","Discipline","Memory"],"a":0,"x":"روح الفكاهة/الدعابة ممكن تكون مؤشر على الإبداع.","t":0},{"n":8,"q":"Creative thinking often involves:","o":["Keeping thoughts in one context","Moving thoughts from one context to another","Avoiding questions","Rejecting unusual ideas"],"a":1,"x":"التفكير الإبداعي بينقل الأفكار من سياق لسياق تاني.","t":0},{"n":9,"q":"Which of the following is a source of creativity?","o":["Looking at an old problem in a new way","Avoiding difficult questions","Always following existing solutions","Rejecting unexpected situations"],"a":0,"x":"من مصادر الإبداع إنك تبص لمشكلة قديمة بطريقة جديدة.","t":0},{"n":10,"q":"\"Thinking outside the box\" means:","o":["Thinking only about familiar solutions","Thinking in conventional ways","Thinking beyond traditional limitations","Avoiding new ideas"],"a":2,"x":"«التفكير خارج الصندوق» = تفكير يتخطى الحدود التقليدية.","t":0},{"n":11,"q":"Which attitude can prevent creativity?","o":["\"Anything you can think of\"","\"Have fun\"","\"There is one right answer\"","\"Try new things\""],"a":2,"x":"فكرة إن «فيه إجابة واحدة صح بس» بتقتل الإبداع.","t":0},{"n":12,"q":"\"That is not my area\" can limit creativity because it:","o":["Encourages curiosity","Prevents people from exploring ideas outside their field","Encourages teamwork","Improves imagination"],"a":1,"x":"مقولة «ده مش تخصصي» بتمنعك تستكشف أفكار بره مجالك.","t":0},{"n":13,"q":"Why should premature judgment be avoided?","o":["New ideas are always perfect","New ideas may be weak initially but can be developed","Ideas never need evaluation","Weak ideas should always be rejected immediately"],"a":1,"x":"تأجيل الحكم المتسرّع مهم لأن الفكرة ممكن تبان ضعيفة في الأول لكن تتطوّر بعدين.","t":0},{"n":14,"q":"A new idea may need:","o":["Punishment","Nurturing and development","Immediate rejection","No discussion"],"a":1,"x":"الفكرة الجديدة محتاجة رعاية وتطوير (nurturing)، مش رفض فوري.","t":0},{"n":15,"q":"Creativity as a process involves:","o":["Only generating ideas","Generating and developing ideas","Only evaluating ideas","Copying existing products"],"a":1,"x":"الإبداع كعملية = توليد الأفكار وتطويرها مع بعض.","t":0},{"n":16,"q":"If creation is the development of new ideas, invention is:","o":["The rejection of new ideas","The development of a new device, product, system, or process","The memorization of ideas","The study of old products only"],"a":1,"x":"الاختراع (invention) = تطوير جهاز أو منتج أو نظام أو عملية جديدة.","t":0},{"n":17,"q":"Creative people are flexible because they:","o":["Use only one approach","Use a variety of approaches","Avoid changing their methods","Reject different solutions"],"a":1,"x":"المبدعين مرنين لأنهم بيستخدموا أساليب متنوعة (variety of approaches).","t":1},{"n":18,"q":"Creative people are able to visualize, meaning they:","o":["Are limited to words and symbols","Can form mental images and ideas","Avoid imagination","Focus only on numbers"],"a":1,"x":"القدرة على التخيّل = تكوين صور وأفكار ذهنية.","t":1},{"n":19,"q":"Creative people are often curious because they:","o":["Continually ask questions","Avoid difficult questions","Accept everything without thinking","Never explore new ideas"],"a":0,"x":"المبدعين فضوليين لأنهم بيسألوا باستمرار.","t":1},{"n":20,"q":"Being comfortable with complexity means:","o":["Becoming easily overwhelmed by difficult problems","Avoiding complex situations","Not being easily overwhelmed by complexity","Rejecting complicated ideas"],"a":2,"x":"الراحة مع التعقيد = إنك متنهارش بسهولة قدام المواقف المعقّدة.","t":1},{"n":21,"q":"Newton is used as an example of a creative person who was:","o":["Unaware of his surroundings","Aware of important aspects around him","Afraid of asking questions","Focused only on money"],"a":1,"x":"نيوتن مثال للمبدع اللي كان واعي بالتفاصيل المهمة اللي حواليه.","t":1},{"n":22,"q":"Creative people who \"conceptualize\" are more interested in:","o":["Concepts rather than details","Details rather than concepts","Rules rather than ideas","Money rather than knowledge"],"a":0,"x":"اللي بـ«يفكّر بالمفاهيم» مهتم بالمفاهيم الكبيرة أكتر من التفاصيل.","t":1},{"n":23,"q":"\"Unwavering\" means:","o":["Changing your mind easily","Strong and steady despite opposition","Being afraid of failure","Giving up quickly"],"a":1,"x":"«Unwavering» = ثابت وقوي رغم المعارضة.","t":1},{"n":24,"q":"Creative people are resilient because they:","o":["Are undaunted by defeat","Never experience failure","Avoid difficult tasks","Give up after failure"],"a":0,"x":"المبدعين عندهم مرونة نفسية لأن الهزيمة مبتثبّطهمش (undaunted by defeat).","t":1},{"n":25,"q":"Mental agility means the ability to:","o":["Think slowly and rigidly","Move mentally quickly and easily","Avoid imagination","Memorize everything"],"a":1,"x":"الرشاقة الذهنية = القدرة على التحرّك الذهني بسرعة وسهولة.","t":1},{"n":26,"q":"Creative people may be skeptical of accepted ideas because they:","o":["Accept everything immediately","Question ideas that others consider true or correct","Never ask questions","Always follow the majority"],"a":1,"x":"المبدعين بيشكّكوا في المسلّمات لأنهم بيسألوا في اللي الناس شايفاه صح.","t":1},{"n":27,"q":"Creative people are described as informal because they are often:","o":["Strict and unfriendly","Relaxed and friendly","Unable to work with others","Afraid of new environments"],"a":1,"x":"بيتوصفوا بإنهم «غير رسميين» لأنهم غالباً مرتاحين وودودين.","t":1},{"n":28,"q":"Creative people may seek fulfillment through:","o":["Recognition and honor","Money only","Avoiding challenges","Following others"],"a":0,"x":"ممكن يدوّروا على تحقيق الذات من خلال التقدير والاحترام (recognition & honor).","t":1},{"n":29,"q":"Which activity can help a person become more creative?","o":["Avoiding creative people","Keeping a journal","Rejecting new experiences","Limiting imagination"],"a":1,"x":"كتابة مذكّرات/journal بتساعدك تبقى أكتر إبداعاً.","t":1},{"n":30,"q":"An open mind involves:","o":["Rejecting unfamiliar ideas","Being willing to consider new ideas and use intuition","Always believing the first answer","Avoiding new experiences"],"a":1,"x":"العقل المنفتح = استعدادك تفكّر في أفكار جديدة وتستخدم حدسك.","t":1},{"n":31,"q":"Which of the following is a hint to becoming more creative?","o":["Try new things","Avoid all risks","Follow the same routine forever","Never question accepted ideas"],"a":0,"x":"من طرق زيادة الإبداع إنك تجرّب حاجات جديدة.","t":1},{"n":32,"q":"\"Think Outside the Lines/Box\" encourages people to:","o":["Think only within traditional limits","Explore unconventional possibilities","Avoid imagination","Follow one fixed solution"],"a":1,"x":"«فكّر خارج الحدود» بيشجّعك تستكشف احتمالات غير تقليدية.","t":1},{"n":33,"q":"Creativity as the result of a network mainly depends on:","o":["Individual intelligence only","Network density and unobvious connections","Financial resources only","Personal motivation only"],"a":1,"x":"الإبداع كنتيجة لشبكة بيعتمد على كثافة الشبكة والروابط غير الواضحة.","t":2},{"n":34,"q":"Granovetter's theory focuses on:","o":["Individual creativity","Strong versus weak ties","Brainstorming rules","Scientific discoveries"],"a":1,"x":"نظرية Granovetter بتركّز على الروابط القوية مقابل الضعيفة (strong vs weak ties).","t":2},{"n":35,"q":"Which of the following is an example of a strong tie?","o":["A stranger","A distant acquaintance","A close friend","A person met once"],"a":2,"x":"الصديق المقرّب مثال للرابط القوي (strong tie).","t":2},{"n":36,"q":"Weak ties are important because they:","o":["Prevent sharing information","Provide access to new and different ideas","Reduce collaboration","Limit social networks"],"a":1,"x":"الروابط الضعيفة مهمة لأنها بتوصّلك لأفكار جديدة ومختلفة.","t":2},{"n":37,"q":"Evolution and innovation thrive in:","o":["Isolated individuals","Collaborative networks","Competitive isolation","Small closed groups only"],"a":1,"x":"التطوّر والابتكار بيزدهروا في الشبكات التعاونية.","t":2},{"n":38,"q":"The term 'Adjacent Possible' refers to:","o":["Ideas completely unrelated to existing knowledge","Developing new possibilities from what already exists","Repeating old ideas without change","Sudden discoveries without preparation"],"a":1,"x":"«Adjacent Possible» = تطوير احتمالات جديدة من اللي موجود فعلاً.","t":2},{"n":39,"q":"World-changing ideas generally develop as:","o":["Sudden breakthroughs only","Slow hunches over time","Random guesses","Immediate decisions"],"a":1,"x":"الأفكار اللي بتغيّر العالم بتتطوّر غالباً كـ«حدوس بطيئة» على مدى الوقت.","t":2},{"n":40,"q":"Platforms are described as:","o":["Barriers to creativity","Springboards for innovations","Tools for criticism","Ways to prevent collaboration"],"a":1,"x":"المنصّات بتوصَف كـ«نقطة انطلاق» (springboards) للابتكارات.","t":2},{"n":41,"q":"Innovation and evolution thrive in:","o":["Large networks","Isolated environments","Closed minds","Individual work only"],"a":0,"x":"الابتكار والتطوّر بيزدهروا في الشبكات الكبيرة.","t":2},{"n":42,"q":"Serendipitous discoveries are:","o":["Planned discoveries only","Discoveries made by memorization","Unexpected or lucky discoveries","Discoveries made through repetition"],"a":2,"x":"الاكتشافات بالصدفة (serendipitous) = اكتشافات غير متوقّعة أو محظوظة.","t":2},{"n":43,"q":"Serendipitous discoveries can be facilitated by:","o":["Avoiding communication","Shared intellectual or physical spaces","Working alone all the time","Withholding information"],"a":1,"x":"بتتسهّل من خلال المساحات الفكرية أو المادية المشتركة.","t":2},{"n":44,"q":"What drives innovation according to this theory?","o":["Lucky connections between ideas","Avoiding weak ties","Working without collaboration","Rejecting new information"],"a":0,"x":"اللي بيحرّك الابتكار حسب النظرية دي هو الروابط المحظوظة بين الأفكار.","t":2},{"n":45,"q":"According to the Componential Theory of Creativity, how many components influence creativity?","o":["Two","Three","Four","Five"],"a":2,"x":"النظرية التكوينية (Componential) بتقول فيه 4 مكوّنات بتأثّر على الإبداع.","t":3},{"n":46,"q":"Which of the following is an individual component of creativity?","o":["Social environment","Domain-relevant skills","Organizational politics","Time pressure"],"a":1,"x":"من المكوّنات الفردية: المهارات المتعلّقة بالمجال (domain-relevant skills).","t":3},{"n":47,"q":"Domain-relevant skills refer to:","o":["Personal relationships","Expertise in the relevant domain","Financial resources","Social communication"],"a":1,"x":"domain-relevant skills = الخبرة في المجال المعني.","t":3},{"n":48,"q":"Creativity-relevant processes include:","o":["Cognitive and personality processes","Financial and political processes","Physical abilities only","Social relationships only"],"a":0,"x":"العمليات المتعلّقة بالإبداع = عمليات معرفية وشخصية.","t":3},{"n":49,"q":"Task motivation mainly refers to:","o":["External punishment","Intrinsic motivation","Financial rewards only","Competition with others"],"a":1,"x":"دافع المهمة (task motivation) = الدافع الداخلي (intrinsic).","t":3},{"n":50,"q":"Which of the following is considered an external component of creativity?","o":["Task motivation","Domain-relevant skills","Creativity-relevant processes","Social environment"],"a":3,"x":"المكوّن الخارجي للإبداع هو البيئة الاجتماعية (social environment).","t":3},{"n":51,"q":"Creativity as an inherited characteristic means that creativity is:","o":["Learned through education only","Passed genetically","Developed through teamwork only","Acquired through experience only"],"a":1,"x":"الإبداع كصفة وراثية = بينتقل جينياً.","t":3},{"n":52,"q":"Creativity as a learnable characteristic emphasizes:","o":["Recruiting geniuses only","Avoiding education","Developing creativity through education and training","Depending only on inherited talent"],"a":2,"x":"الإبداع كصفة قابلة للتعلّم = ممكن تطوّره بالتعليم والتدريب.","t":3},{"n":53,"q":"The idea of recruiting focuses on:","o":["Searching for creative people","Eliminating teamwork","Avoiding innovation","Reducing knowledge"],"a":0,"x":"فكرة «التوظيف/recruiting» بتركّز على البحث عن الناس المبدعة.","t":3},{"n":54,"q":"The statement \"Search a problem solver instead of a problem solution\" means:","o":["Search for ready-made answers","Find people capable of solving problems","Avoid difficult problems","Depend on technology only"],"a":1,"x":"«دوّر على حلّال مشاكل بدل حل جاهز» = لاقي أشخاص قادرين يحلّوا المشاكل.","t":3},{"n":55,"q":"The main purpose of developing creativity among regular people is to:","o":["Replace education","Depend only on geniuses","Enable everyone to develop creative abilities","Eliminate individual differences"],"a":2,"x":"الهدف من تنمية الإبداع عند الناس العاديين إن الكل يقدر يطوّر قدراته الإبداعية.","t":3},{"n":56,"q":"Fluidity refers to the ability to:","o":["Produce many ideas","Reject all ideas","Follow traditional methods","Avoid thinking"],"a":0,"x":"الطلاقة (Fluidity) = القدرة على إنتاج أفكار كتير.","t":4},{"n":57,"q":"Divergent thinking means:","o":["Accepting one solution","Producing multiple possible solutions","Copying existing ideas","Avoiding alternatives"],"a":1,"x":"التفكير التباعدي (divergent) = إنتاج حلول متعددة ممكنة.","t":4},{"n":58,"q":"Originality refers to:","o":["Repeating common ideas","Producing unusual and new ideas","Following instructions","Memorizing information"],"a":1,"x":"الأصالة (Originality) = إنتاج أفكار غير معتادة وجديدة.","t":4},{"n":59,"q":"Elaboration means:","o":["Ignoring details","Developing ideas accurately and in detail","Rejecting new concepts","Producing fewer ideas"],"a":1,"x":"الإسهاب (Elaboration) = تطوير الأفكار بدقة وتفصيل.","t":4},{"n":60,"q":"Redefinition is related to:","o":["Determining the essential meaning","Memorizing definitions","Avoiding changes","Reducing communication"],"a":0,"x":"إعادة التعريف (Redefinition) مرتبطة بتحديد المعنى الجوهري.","t":4},{"n":61,"q":"Unconventional thinking involves:","o":["Using traditional thinking only","Using unusual ways of thinking","Rejecting all new ideas","Following familiar processes"],"a":1,"x":"التفكير غير التقليدي = استخدام طرق تفكير غير معتادة.","t":4},{"n":62,"q":"Penetration refers to:","o":["Breaking through a problem","Avoiding problems","Copying solutions","Reducing knowledge"],"a":0,"x":"النفاذية (Penetration) = اختراق المشكلة والوصول لعمقها.","t":4},{"n":63,"q":"An innovative solution is the result of:","o":["Random guessing","Intensive cognitive activity","Avoiding analysis","External rewards only"],"a":1,"x":"الحل المبتكر نتيجة نشاط ذهني مكثّف.","t":4},{"n":64,"q":"Association capacity is the ability to:","o":["Memorize information without using it","Link established knowledge in new ways","Avoid connecting ideas","Repeat the same solutions"],"a":1,"x":"القدرة على الربط (association) = ربط المعرفة الموجودة بطرق جديدة.","t":4},{"n":65,"q":"Association capacity can lead to:","o":["New means-end relations","Less knowledge","Fewer alternatives","Reduced creativity"],"a":0,"x":"بتؤدّي لعلاقات جديدة بين الوسيلة والهدف (means-end).","t":4},{"n":66,"q":"Creativity as information behavior refers to:","o":["A specific form of information behavior","Avoiding information","Memorizing facts only","Rejecting knowledge"],"a":0,"x":"الإبداع كسلوك معلوماتي = شكل محدّد من سلوك المعلومات.","t":4},{"n":67,"q":"Every generation of alternatives or concepts is considered:","o":["A loss of knowledge","A production of knowledge","A reduction in creativity","A form of conflict"],"a":1,"x":"كل توليد لبدائل أو مفاهيم بيُعتبر إنتاج للمعرفة.","t":4},{"n":68,"q":"Purpose-oriented knowledge is knowledge directed toward:","o":["Achieving a specific goal","Avoiding decisions","Increasing conflicts","Rejecting information"],"a":0,"x":"المعرفة الموجّهة بغرض = معرفة موجّهة لتحقيق هدف محدّد.","t":4},{"n":69,"q":"Knowledge enabling control includes knowledge about:","o":["Expected outcomes and environmental conditions","Personal emotions only","Social relationships only","Unusual vocabulary"],"a":0,"x":"المعرفة اللي بتتيح التحكّم بتشمل معرفة بالنتائج المتوقّعة والظروف البيئية.","t":4},{"n":70,"q":"Knowledge of methods includes:","o":["Analytical and synthetic components","Ontological and nomological components","Emotional and political components","Inherited and learned components"],"a":0,"x":"معرفة الطرق (methods) بتشمل مكوّنات تحليلية وتركيبية.","t":4},{"n":71,"q":"Expert knowledge includes:","o":["Analytical and synthetic components","Ontological and nomological components","Intrinsic and extrinsic motivation","Strong and weak ties"],"a":1,"x":"معرفة الخبير بتشمل مكوّنات أنطولوجية وقانونية (ontological & nomological).","t":4},{"n":72,"q":"Social environment refers to factors that:","o":["Only increase financial rewards","Serve as obstacles or stimulants to creativity","Eliminate individual motivation","Have no effect on creativity"],"a":1,"x":"البيئة الاجتماعية = عوامل ممكن تكون عوائق أو محفّزات للإبداع.","t":5},{"n":73,"q":"Which of the following can block creativity?","o":["Sharing ideas","Positive challenges","Harsh criticism of new ideas","Appropriate recognition"],"a":2,"x":"النقد القاسي للأفكار الجديدة بيعطّل الإبداع.","t":5},{"n":74,"q":"Emphasis on the status quo means:","o":["Encouraging change","Maintaining the existing situation","Developing new ideas","Supporting experimentation"],"a":1,"x":"التركيز على الوضع الراهن (status quo) = الحفاظ على الوضع الحالي زي ما هو.","t":5},{"n":75,"q":"Excessive time pressure usually:","o":["Stimulates creativity in all situations","Blocks creativity","Increases openness","Improves teamwork automatically"],"a":1,"x":"ضغط الوقت الزائد عادةً بيعطّل الإبداع.","t":5},{"n":76,"q":"Which factor stimulates creativity?","o":["Political problems","Conservative attitudes","Collaborative work teams","Harsh criticism"],"a":2,"x":"فرق العمل التعاونية بتحفّز الإبداع.","t":5},{"n":77,"q":"Appropriate recognition for creative work means:","o":["Ignoring creative efforts","Appreciating and rewarding creative contributions","Rejecting new ideas","Increasing conflicts"],"a":1,"x":"التقدير المناسب للعمل الإبداعي = تقدير ومكافأة المساهمات الإبداعية.","t":5},{"n":78,"q":"Supervisors can stimulate creativity by:","o":["Preventing new ideas","Encouraging the development of new ideas","Increasing political conflicts","Maintaining strict traditional methods"],"a":1,"x":"المشرفين بيحفّزوا الإبداع بتشجيع تطوير الأفكار الجديدة.","t":5},{"n":79,"q":"Brainstorming is mainly used to:","o":["Reduce the number of ideas","Generate many ideas","Prevent communication","Avoid teamwork"],"a":1,"x":"العصف الذهني (brainstorming) بيُستخدم أساساً لتوليد أفكار كتير.","t":5},{"n":80,"q":"Heterogeneous groups are groups with:","o":["Similar backgrounds and opinions","Different backgrounds, experiences, and opinions","No communication","Identical skills only"],"a":1,"x":"المجموعات غير المتجانسة = خلفيات وخبرات وآراء مختلفة.","t":5},{"n":81,"q":"Heterogeneous groups are generally:","o":["More prone to groupthink","Less prone to groupthink but may experience more conflicts","Unable to innovate","Always less productive"],"a":1,"x":"عادةً أقل عُرضة للتفكير الجماعي (groupthink) لكن ممكن يحصل فيها صراعات أكتر.","t":5},{"n":82,"q":"Affective conflicts are likely to:","o":["Increase motivation","Reduce motivation and communication","Improve task quality","Generate only innovative solutions"],"a":1,"x":"الصراعات العاطفية (affective) بتقلّل الدافع والتواصل.","t":5},{"n":83,"q":"Process conflicts are associated with:","o":["Disagreements about work methods and responsibilities","Personal emotions only","Unusual ideas","Knowledge of laws"],"a":0,"x":"صراعات العملية (process) مرتبطة بالخلاف حول طرق العمل والمسؤوليات.","t":5},{"n":84,"q":"Cognitive conflicts may lead to:","o":["More innovative ideas and solutions","Less diversity of opinions","Reduced knowledge","Elimination of creativity"],"a":0,"x":"الصراعات المعرفية (cognitive) ممكن تؤدّي لأفكار وحلول أكتر ابتكاراً.","t":5},{"n":85,"q":"According to the network perspective, creativity is a function of:","o":["Financial resources only","Network density and making unobvious connections","Individual motivation only","Organizational rules"],"a":1,"x":"حسب منظور الشبكة، الإبداع دالة لكثافة الشبكة وعمل روابط غير واضحة.","t":5},{"n":86,"q":"Granovetter's theory discusses:","o":["Intrinsic and extrinsic motivation","Strong versus weak ties","Analytical versus synthetic thinking","Inherited versus learned creativity"],"a":1,"x":"نظرية Granovetter بتناقش الروابط القوية مقابل الضعيفة.","t":5},{"n":87,"q":"Weak ties are important because they:","o":["Limit access to new information","Connect people to new information and ideas","Prevent collaboration","Increase groupthink"],"a":1,"x":"الروابط الضعيفة مهمة لأنها بتوصّل الناس بمعلومات وأفكار جديدة.","t":5},{"n":88,"q":"Serendipitous connections refer to:","o":["Planned conflicts","Unexpected and fortunate connections","Repeated information","Traditional methods"],"a":1,"x":"الروابط بالصدفة (serendipitous) = روابط غير متوقّعة ومحظوظة.","t":5},{"n":89,"q":"The adjacent possible refers to:","o":["Completely impossible ideas","New possibilities that can emerge from existing knowledge","Ideas unrelated to current knowledge","Repeating past solutions"],"a":1,"x":"«adjacent possible» = احتمالات جديدة ممكن تطلع من المعرفة الموجودة.","t":5},{"n":90,"q":"Platforms are described as springboards for:","o":["Conflicts","Innovations","Groupthink","Criticism"],"a":1,"x":"المنصّات بتوصَف كنقطة انطلاق للابتكارات.","t":5},{"n":91,"q":"Innovation and evolution generally thrive in:","o":["Large networks","Isolated environments","Closed communication systems","Environments without collaboration"],"a":0,"x":"الابتكار والتطوّر بيزدهروا في الشبكات الكبيرة.","t":5},{"n":92,"q":"What are creativity techniques?","o":["A set of financial skills.","A set of creativity-related processes and skills.","A set of management rules.","A set of communication problems."],"a":1,"x":"تقنيات الإبداع = مجموعة عمليات ومهارات مرتبطة بالإبداع.","t":6},{"n":93,"q":"Creativity techniques can be used at:","o":["Individual level only.","Group level only.","Both individual and group levels.","Organizational level only."],"a":2,"x":"ممكن تُستخدم على المستوى الفردي والجماعي الاتنين.","t":6},{"n":94,"q":"Which of the following is an intuitive-associative creativity technique?","o":["TRIZ Method.","Morphological Box.","Brainstorming.","Functional Analysis."],"a":2,"x":"العصف الذهني تقنية حدسية-ترابطية (intuitive-associative).","t":6},{"n":95,"q":"CPS stands for:","o":["Creative Planning System.","Creative Problem Solving.","Critical Problem Strategy.","Creative People Skills."],"a":1,"x":"CPS = Creative Problem Solving (حل المشكلات الإبداعي).","t":6},{"n":96,"q":"CPS is considered:","o":["The newest creativity program.","The oldest and most widely used program.","A financial management technique.","A communication method."],"a":1,"x":"يُعتبر أقدم وأكثر برنامج مستخدم.","t":6},{"n":97,"q":"CPS involves the use of:","o":["Checklists and forced relationships.","Financial analysis only.","Punishment and criticism.","Memorization techniques."],"a":0,"x":"بيستخدم قوائم مرجعية (checklists) وعلاقات مفروضة (forced relationships).","t":6},{"n":98,"q":"Deferred judgment means:","o":["Rejecting ideas immediately.","Evaluating every idea during brainstorming.","Delaying criticism and judgment of ideas.","Avoiding generating ideas."],"a":2,"x":"تأجيل الحكم (deferred judgment) = تأخير النقد والحكم على الأفكار.","t":6},{"n":99,"q":"Quantity of idea generation means:","o":["Producing a small number of ideas.","Producing as many ideas as possible.","Choosing only one idea.","Rejecting unusual ideas."],"a":1,"x":"كمية توليد الأفكار = إنتاج أكبر عدد ممكن من الأفكار.","t":6},{"n":100,"q":"The main slogan of Synectics is:","o":["Think fast and act fast.","Make the familiar strange and the strange familiar.","Avoid imagination.","Follow traditional thinking."],"a":1,"x":"شعار Synectics: اجعل المألوف غريب والغريب مألوف.","t":6},{"n":101,"q":"Synectics aims to help people:","o":["Follow habitual thought patterns.","Avoid creative thinking.","Move away from habitual thought patterns.","Memorize information."],"a":2,"x":"Synectics بتساعد الناس يبعدوا عن أنماط التفكير المعتادة.","t":6},{"n":102,"q":"Synectics attempts to find connections between:","o":["Two unrelated problems only.","Something new and something already understood.","Employees and managers only.","Financial resources and profits."],"a":1,"x":"بتحاول تلاقي روابط بين حاجة جديدة وحاجة مفهومة بالفعل.","t":6},{"n":103,"q":"Imagining yourself as the problem or object is called:","o":["Direct Analogy.","Symbolic Analogy.","Personal Analogy.","Fantasy Analogy."],"a":2,"x":"إنك تتخيّل نفسك المشكلة أو الشيء = القياس الشخصي (Personal Analogy).","t":6},{"n":104,"q":"Comparing a problem with something similar in nature is called:","o":["Direct Analogy.","Personal Analogy.","Fantasy Analogy.","Symbolic Analogy."],"a":0,"x":"مقارنة المشكلة بحاجة شبهها في الطبيعة = القياس المباشر (Direct Analogy).","t":6},{"n":105,"q":"Using symbols or metaphorical expressions to describe a problem is called:","o":["Personal Analogy.","Symbolic Analogy.","Direct Analogy.","Fantasy Analogy."],"a":1,"x":"استخدام رموز أو تعبيرات مجازية = القياس الرمزي (Symbolic Analogy).","t":6},{"n":106,"q":"Using imagination and unrealistic situations to generate new ideas is called:","o":["Direct Analogy.","Personal Analogy.","Fantasy Analogy.","Functional Analysis."],"a":2,"x":"استخدام الخيال ومواقف غير واقعية = قياس الخيال (Fantasy Analogy).","t":6},{"n":107,"q":"Research on the long-term effectiveness of creativity-training programs is:","o":["Very extensive.","Limited.","Completely unnecessary.","Always negative."],"a":1,"x":"الأبحاث عن الفعالية طويلة المدى لبرامج تدريب الإبداع محدودة.","t":6},{"n":108,"q":"Many managers and HR professionals use creativity-training programs for:","o":["Employee development.","Employee punishment.","Reducing employee skills.","Increasing routine work."],"a":0,"x":"كتير من المديرين وأخصائيي الموارد البشرية بيستخدموها لتطوير الموظفين.","t":6},{"n":109,"q":"Creativity depends on:","o":["Money and experience only.","Intrinsic motivation and skill.","Rewards only.","Education only."],"a":1,"x":"الإبداع بيعتمد على الدافع الداخلي والمهارة.","t":6},{"n":110,"q":"Intrinsic motivation means:","o":["Working only for money.","Working because of internal interest and enjoyment.","Working because of punishment.","Working only for promotion."],"a":1,"x":"الدافع الداخلي = إنك تشتغل بدافع اهتمام ومتعة داخلية.","t":6},{"n":111,"q":"Organizations can encourage creativity by:","o":["Preventing skill development.","Punishing innovative ideas.","Rewarding innovative results.","Discouraging employee involvement."],"a":2,"x":"المؤسسات بتشجّع الإبداع بمكافأة النتائج المبتكرة.","t":6},{"n":112,"q":"Innovation is equal to:","o":["Creativity − Action.","Creativity + Action.","Skill + Knowledge.","Motivation + Experience."],"a":1,"x":"الابتكار = الإبداع + الفعل (Creativity + Action).","t":7},{"n":113,"q":"Creativity mainly involves:","o":["Generating new ideas.","Implementing ideas only.","Rejecting new ideas.","Following old methods."],"a":0,"x":"الإبداع أساساً بيشمل توليد أفكار جديدة.","t":7},{"n":114,"q":"Action in the innovation equation means:","o":["Thinking about ideas only.","Converting ideas into practical applications.","Avoiding implementation.","Evaluating employees."],"a":1,"x":"«الفعل» في معادلة الابتكار = تحويل الأفكار لتطبيقات عملية.","t":7},{"n":115,"q":"A person generates a new idea but does not implement it. This is mainly:","o":["Innovation.","Creativity.","Action.","Production."],"a":1,"x":"لو حد ولّد فكرة ومنفّذهاش، ده إبداع (creativity) بس مش ابتكار.","t":7},{"n":116,"q":"Turning a creative idea into a practical solution is called:","o":["Innovation.","Imagination only.","Habitual thinking.","Deferred judgment."],"a":0,"x":"تحويل الفكرة الإبداعية لحل عملي = ابتكار (innovation).","t":7},{"n":117,"q":"What is the main purpose of Concept Generation?","o":["To manufacture the final product","To develop ideas and product concepts","To calculate production costs","To launch the product"],"a":1,"x":"الغرض الأساسي من «توليد المفاهيم» = تطوير الأفكار ومفاهيم المنتج.","t":7},{"n":118,"q":"Which of the following is part of the innovation strategy process?","o":["Idea generation","Product disposal only","Employee training only","Accounting"],"a":0,"x":"«توليد الأفكار» جزء من عملية استراتيجية الابتكار.","t":7},{"n":119,"q":"\"Voice of the Customer\" refers to:","o":["Market research","Product manufacturing","Financial analysis","Quality inspection"],"a":0,"x":"«صوت العميل» (Voice of the Customer) = أبحاث السوق.","t":7},{"n":120,"q":"Concepts can be generated internally through:","o":["Market research and creativity techniques","Advertising only","Manufacturing only","Sales only"],"a":0,"x":"ممكن تتولّد المفاهيم داخلياً من خلال أبحاث السوق وتقنيات الإبداع.","t":7},{"n":121,"q":"Customer Co-Creation means:","o":["Designing products without customers","Creating concepts together with customers","Copying competitors","Testing products after launch"],"a":1,"x":"الإبداع المشترك مع العميل (Co-Creation) = تكوين المفاهيم بالتعاون مع العملاء.","t":7},{"n":122,"q":"Existing concepts can be collected from:","o":["Inside the organization only","Outside the organization only","Both inside and outside the organization","Neither"],"a":2,"x":"المفاهيم الموجودة ممكن تتجمّع من داخل وخارج المؤسسة.","t":7},{"n":123,"q":"Creativity in the big picture means that creativity:","o":["Happens only during idea generation","Can occur at different stages of product development","Is only related to marketing","Is only used by engineers"],"a":1,"x":"الإبداع في الصورة الكبيرة ممكن يحصل في مراحل مختلفة من تطوير المنتج.","t":7},{"n":124,"q":"Which of the following is a Genius Thinking Strategy?","o":["Thinking in opposites","Avoiding problems","Rejecting all unusual ideas","Using only one solution"],"a":0,"x":"من استراتيجيات تفكير العباقرة: التفكير في الأضداد (thinking in opposites).","t":7},{"n":125,"q":"\"Geniuses prepare themselves for chance\" means they:","o":["Wait for others to solve problems","Stay prepared to recognize unexpected opportunities","Avoid new ideas","Follow only fixed procedures"],"a":1,"x":"«العباقرة بيجهّزوا نفسهم للصدفة» = بيفضلوا مستعدين يلاحظوا الفرص غير المتوقّعة.","t":7},{"n":126,"q":"\"Making thoughts visible\" means:","o":["Keeping ideas secret","Representing ideas in visible forms","Removing ideas from the project","Writing financial reports"],"a":1,"x":"«جعل الأفكار مرئية» = تمثيل الأفكار في أشكال مرئية.","t":8},{"n":127,"q":"Which creativity ability means recognizing problems early?","o":["Originality","Sensitivity","Flexibility","Elaboration"],"a":1,"x":"القدرة اللي معناها اكتشاف المشاكل بدري = الحساسية (Sensitivity).","t":8},{"n":128,"q":"Originality refers to the ability to:","o":["Generate unusual and novel connections","Memorize information","Follow instructions exactly","Repeat existing solutions"],"a":0,"x":"الأصالة (Originality) = توليد روابط غير معتادة وجديدة.","t":8},{"n":129,"q":"Fluency is the ability to:","o":["Generate a large number of ideas","Reject ideas quickly","Focus on one idea only","Avoid using previous knowledge"],"a":0,"x":"الطلاقة (Fluency) = توليد عدد كبير من الأفكار.","t":8},{"n":130,"q":"Flexibility refers to the ability to:","o":["Adapt to new tasks and reorganize knowledge","Generate only one idea","Avoid changing a solution","Reject new information"],"a":0,"x":"المرونة (Flexibility) = التكيّف مع مهام جديدة وإعادة تنظيم المعرفة.","t":8},{"n":131,"q":"Penetration refers to the ability to:","o":["Understand problems deeply","Produce many products","Reduce production costs","Market a product"],"a":0,"x":"النفاذية (Penetration) = فهم المشاكل بعمق.","t":8},{"n":132,"q":"Elaboration means the ability to:","o":["Develop and refine possible solutions","Generate only random ideas","Ignore possible solutions","Stop after the first idea"],"a":0,"x":"الإسهاب (Elaboration) = تطوير وتنقيح الحلول الممكنة.","t":8},{"n":133,"q":"Redefinition means the ability to:","o":["Look at things from different perspectives","Repeat the same solution","Avoid changing the problem","Eliminate creativity"],"a":0,"x":"إعادة التعريف (Redefinition) = النظر للأمور من زوايا مختلفة.","t":8},{"n":134,"q":"According to Teresa M. Amabile, creativity is the production of a response, product, or solution that is:","o":["New and appropriate","Expensive and complex","Different only","Easy and fast"],"a":0,"x":"حسب Amabile، الإبداع = إنتاج استجابة جديدة ومناسبة (new & appropriate).","t":8},{"n":135,"q":"According to Amabile, a creative task should generally be:","o":["Open-ended (heuristic)","Purely algorithmic","Completely predetermined","Limited to one obvious answer"],"a":0,"x":"حسب Amabile، المهمة الإبداعية المفروض تكون مفتوحة (open-ended/heuristic).","t":8},{"n":136,"q":"According to Amabile, a response is creative to the extent that it is:","o":["Different from everything else","Considered creative by people familiar with the domain","Expensive to produce","Difficult to understand"],"a":1,"x":"الاستجابة تكون إبداعية بقدر ما يعتبرها كده ناس خبيرة في المجال.","t":8},{"n":137,"q":"What is the main purpose of Morphological Analysis?","o":["To calculate cost","To generate and investigate alternative solutions","To manufacture products","To test materials"],"a":1,"x":"الغرض من التحليل المورفولوجي = توليد ودراسة حلول بديلة.","t":9},{"n":138,"q":"Who is associated with Morphological Analysis?","o":["Marc Brunel","Fritz Zwicky","Thomas Edison","Newton"],"a":1,"x":"المرتبط بالتحليل المورفولوجي هو Fritz Zwicky.","t":9},{"n":139,"q":"In a Morphological Matrix, the first column contains:","o":["Costs","Materials","Functions or key features","Final designs"],"a":2,"x":"في المصفوفة المورفولوجية، العمود الأول بيحتوي الوظائف أو الخصائص الأساسية.","t":9},{"n":140,"q":"Selecting one means from each row produces:","o":["A complete alternative","A final manufactured product","A cost estimate","A test result"],"a":0,"x":"اختيار وسيلة من كل صف بينتج بديل كامل (complete alternative).","t":9},{"n":141,"q":"Morphological Analysis does NOT guarantee that the alternatives will:","o":["Include all required functions","Work successfully","Contain different options","Be listed in a matrix"],"a":1,"x":"التحليل المورفولوجي مبيضمنش إن البدائل هتشتغل بنجاح.","t":9},{"n":142,"q":"Which of the following can be a power source in Morphological Brainstorming?","o":["Gasoline","Diesel","Battery","All of the above"],"a":3,"x":"في العصف المورفولوجي، مصدر الطاقة ممكن يكون بنزين أو ديزل أو بطارية = كل ما سبق.","t":9},{"n":143,"q":"What should be done first during the elimination process?","o":["Manufacture the design","Eliminate impossible combinations","Choose the most expensive idea","Ignore the alternatives"],"a":1,"x":"أول حاجة في عملية الاستبعاد = استبعاد التركيبات المستحيلة.","t":9},{"n":144,"q":"After generating design concepts, they should be:","o":["Ignored","Weighted and rated using suitable criteria","Immediately manufactured","Deleted"],"a":1,"x":"بعد توليد المفاهيم، بتتوزّن وتتقيّم باستخدام معايير مناسبة.","t":9},{"n":145,"q":"Problem solving by analogy involves getting ideas from:","o":["Nature and surroundings","Cost reports only","Computer programs only","Previous exams"],"a":0,"x":"حل المشاكل بالقياس بياخد أفكار من الطبيعة والمحيط.","t":9},{"n":146,"q":"Marc Isambard Brunel observed a:","o":["Seagull","Shipworm","Bat","Fish"],"a":1,"x":"Marc Isambard Brunel لاحظ دودة الخشب (shipworm).","t":9},{"n":147,"q":"The shipworm was observed tunneling through:","o":["Wood","Steel","Plastic","Concrete"],"a":0,"x":"الدودة دي كانت بتحفر في الخشب (wood).","t":9},{"n":148,"q":"Brunel's observation contributed to the development of:","o":["An airplane","A tunnel under the Thames","A submarine","A railway"],"a":1,"x":"ملاحظته ساهمت في تطوير نفق تحت نهر التايمز.","t":9},{"n":149,"q":"High aspect ratio wings were inspired partly by observing:","o":["Seagulls","Chickens","Penguins","Ducks"],"a":0,"x":"أجنحة الطيران عالية النسبة اتلهمت جزئياً من ملاحظة طيور النورس (seagulls).","t":9},{"n":150,"q":"Which of the following is an example of nature-inspired design?","o":["Studying birds for aircraft design","Ignoring natural systems","Using only existing machines","Avoiding observation"],"a":0,"x":"مثال للتصميم المستوحى من الطبيعة: دراسة الطيور لتصميم الطائرات.","t":9},{"n":151,"q":"Brainstorming is usually performed by:","o":["A group of people","One person only","A computer only","A machine"],"a":0,"x":"العصف الذهني عادةً بتعمله مجموعة من الناس.","t":9},{"n":152,"q":"During brainstorming, participants should:","o":["Criticize ideas immediately","Avoid criticism and judgment","Reject unusual ideas","Select one idea immediately"],"a":1,"x":"أثناء العصف الذهني المفروض يتجنّبوا النقد والحكم.","t":9},{"n":153,"q":"One important rule of brainstorming is to:","o":["Generate as many ideas as possible","Generate only practical ideas","Reject creative ideas","Stop after the first idea"],"a":0,"x":"من أهم قواعد العصف الذهني: توليد أكبر عدد ممكن من الأفكار.","t":9},{"n":154,"q":"Brainstorming encourages:","o":["Combination and development of ideas","Elimination of all ideas","Individual isolation","Avoiding communication"],"a":0,"x":"العصف الذهني بيشجّع على دمج الأفكار وتطويرها.","t":9},{"n":155,"q":"A possible design problem is:","o":["Cleaning and preserving a small artificial lake","Writing a story","Playing a game","Reading a book"],"a":0,"x":"مثال لمشكلة تصميم: تنظيف والحفاظ على بحيرة صناعية صغيرة.","t":9},{"n":156,"q":"The lake-cleaning problem may involve removing:","o":["Litter and dead wood","Used tires","Other unwanted materials","All of the above"],"a":3,"x":"مشكلة تنظيف البحيرة ممكن تشمل إزالة القمامة والإطارات ومواد تانية = كل ما سبق.","t":9}],"written":[{"n":1,"q":"What is creativity?","points":["It is both an art and a science that is doing things in a \"non-normal\" way.","Creativity is the production of a novel and appropriate response, product, or solution to an open-ended task."],"subs":{},"tip":"اذكر إنه فنّ وعلم بيعمل الحاجات بطريقة غير عادية + تعريف أمابيل: إنتاج استجابة جديدة ومناسبة لمهمة مفتوحة."},{"n":2,"q":"What are the four stages of control leading to creativity?","points":["Preparation","Incubation","Illumination","Verification"],"subs":{},"tip":"المراحل الأربعة بالترتيب: Preparation ثم Incubation ثم Illumination ثم Verification."},{"n":3,"q":"What are the methods for generating product concepts?","points":["Creating concepts internally: using a managed process run by the innovation team","Gathering (existing) ready-made concepts from the periphery: Customer Co-Creation"],"subs":{"0":["Market Research (Voice of the Customer)","Creativity Techniques"],"1":["Collect concepts from others inside the organization","Collect concepts from outside the organization"]},"tip":"طريقتين: داخلي (أبحاث السوق «صوت العميل» + تقنيات الإبداع) و خارجي (Customer Co-Creation من جوه وبره المؤسسة)."},{"n":4,"q":"What are the abilities of a creative person?","points":["Sensitivity: Ability to realize problems (early).","Originality: Ability to think \"out of the box\" and to build up associativity in an unusual manner.","Fluidity: Ability to activate knowledge and terms out of memory.","Flexibility: Ability to adapt knowledge to new tasks and to enlarge and reorganize knowledge because of new insights.","Penetration: Ability to create a deep understanding for problems and situations.","Elaboration: Ability to insistently check potential solutions for their suitability and to further look at them.","Redefinition: Ability to take different points of view into consideration and to be aware of the core problems."],"subs":{},"tip":"السبع قدرات: Sensitivity, Originality, Fluidity, Flexibility, Penetration, Elaboration, Redefinition — اذكر تعريف قصير لكل واحدة."},{"n":5,"q":"What are the classified techniques for creative thinking?","points":["Problem Recognition: Morphological Analysis","Idea Stimulation: Analogy","Group Activity: Brainstorming"],"subs":{},"tip":"ثلاث تصنيفات: Problem Recognition ← Morphological Analysis، Idea Stimulation ← Analogy، Group Activity ← Brainstorming."},{"n":6,"q":"Explain creativity-relevant processes.","points":["Cognitive and personality processes conducive to novel thinking.","The cognitive process requests creativity (as constructive potential).","Creativity as:"],"subs":{"2":["(1) a personal characteristic which is (1a) learnable or (1b) inherited.","(2) a specific form of information behavior."]},"tip":"عمليات معرفية وشخصية بتساعد على التفكير الجديد؛ والإبداع كإمكانية بنّاءة: صفة (تتعلّم أو وراثية) وشكل من سلوك المعلومات."},{"n":7,"q":"What are the factors that can block creativity?","points":["Norms of harshly criticizing new ideas.","Political problems within the organization.","Emphasis on the status quo.","Conservative, low-risk attitude among top management.","Excessive time pressure."],"subs":{},"tip":"أهم العوامل: النقد القاسي للأفكار، المشاكل السياسية، التمسّك بالوضع الراهن، تحفّظ الإدارة العليا، وضغط الوقت الزائد."},{"n":8,"q":"Explain Amabile's Three-Component Model of Creativity.","points":["Influences on creativity include three within-individual components and one outside component:","Domain-relevant skills: expertise in the relevant domain or domains.","Creativity-relevant processes: cognitive and personality processes conducive to novel thinking.","Task motivation: specifically, the intrinsic motivation to engage in the activity out of interest, enjoyment, or a personal sense of challenge.","Social environment: the component outside the individual - the surrounding environment, in particular the social environment."],"subs":{},"tip":"أربع مكوّنات: Domain-relevant skills, Creativity-relevant processes, Task motivation (الثلاثة داخلية) + Social environment (خارجية)."}]};</script>
 <script>
 /* =========================================================
-   SPARK · Creativity Final Trainer — app logic
+   SPARK · Creativity Final Trainer — cinematic edition
    ========================================================= */
 (function(){
 "use strict";
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const G=window.gsap, RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+const clamp=(x,a,b)=>Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,x));
 const DATA=window.CRE, MCQ=DATA.mcq, WRITTEN=DATA.written, TOPICS=DATA.topics;
 const WA="201062705671";
 const LS="spark_v1";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KL="ABCD";
+
+/* reel state shared with the background engine */
+const spk={p:0,home:true};
 
 /* ---- persistence ---- */
 let store={practice:{answers:{},bookmarks:[]},written:{drafts:{}},best:null};
@@ -528,64 +567,114 @@ let curView="home";
 function go(v){
   if(!views[v])v="home";
   curView=v;
+  spk.home=(v==="home");
   $$(".view").forEach(el=>el.classList.remove("on"));
   $(views[v]).classList.add("on");
   $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v||(v==="exam"&&b.dataset.go==="examcfg")||(v==="results"&&b.dataset.go==="examcfg")));
   window.scrollTo({top:0,behavior:RM?"auto":"smooth"});
+  if(!spk.home)spk.p=0;
+  setTopSolid();
   if(v==="practice")renderPractice();
   if(v==="examcfg")renderExamCfg();
   if(v==="written")renderWritten();
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t){e.preventDefault();go(t.dataset.go);}});
 
-/* =================== CONSTELLATION BG =================== */
+/* header solidify */
+function setTopSolid(){const solid=!spk.home||scrollY>30;$("#top").classList.toggle("solid",solid);}
+
+/* =================== CINEMATIC BACKGROUND =================== */
 (function bg(){
-  const c=$("#bgc"),x=c.getContext("2d");let W,H,dpr,nodes=[],raf,run=!RM;
-  const COL=["107,91,240","243,160,58","32,176,137"];
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
-    const n=Math.min(46,Math.round(innerWidth*innerHeight/26000));nodes=[];for(let i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.14*dpr,vy:(Math.random()-.5)*.14*dpr,c:COL[i%3]});}
-  function tick(){x.clearRect(0,0,W,H);
-    for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;}
-    for(let i=0;i<nodes.length;i++){for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y),m=160*dpr;
-      if(d<m){x.strokeStyle="rgba("+a.c+","+(.14*(1-d/m))+")";x.lineWidth=dpr;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}}
-    for(const n of nodes){x.fillStyle="rgba("+n.c+",.5)";x.beginPath();x.arc(n.x,n.y,1.5*dpr,0,7);x.fill();}
-    if(run)raf=requestAnimationFrame(tick);}
-  size();if(run)tick();else{for(let i=0;i<10;i++)nodes.forEach(n=>{n.x+=n.vx*30;n.y+=n.vy*30});tick();run=false;}
-  addEventListener("resize",()=>{size();if(!run&&!RM){}});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){run=false;cancelAnimationFrame(raf);}else if(!RM){run=true;tick();}});
+  const c=$("#bgc"),x=c.getContext("2d");let W,H,dpr,raf,run=!RM,t=0,fils=[],motes=[];
+  const V=[139,123,255],A=[247,177,90];
+  const mix=(c1,c2,k)=>[c1[0]+(c2[0]-c1[0])*k,c1[1]+(c2[1]-c1[1])*k,c1[2]+(c2[2]-c1[2])*k];
+  function build(){
+    const N=innerWidth<700?22:40;
+    fils=[];for(let i=0;i<N;i++){fils.push({a0:(i/N)*Math.PI*2+(Math.random()-.5)*.5,len:.5+Math.random()*.6,sw:.2+Math.random()*.7,hue:Math.random(),spd:.3+Math.random()*.8,ph:Math.random()*6.28});}
+    const M=innerWidth<700?28:52;
+    motes=[];for(let i=0;i<M;i++)motes.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.00016,vy:(Math.random()-.5)*.00016,r:Math.random(),hue:Math.random()});
+  }
+  function size(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";build();}
+  function draw(){
+    t++;
+    const p=spk.p,act=spk.home?1:.45;
+    x.clearRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";
+    const fx=W*(0.5+0.12*Math.sin(t*0.0015));
+    const fy=H*(0.46-0.14*p+0.05*Math.cos(t*0.0013));
+    let g=x.createRadialGradient(fx,fy,0,fx,fy,H*0.55);
+    g.addColorStop(0,"rgba(139,123,255,"+(0.11*act)+")");g.addColorStop(1,"rgba(139,123,255,0)");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    const ax=W*0.74,ay=H*(0.28+0.22*p);
+    g=x.createRadialGradient(ax,ay,0,ax,ay,H*0.45);
+    g.addColorStop(0,"rgba(247,177,90,"+(0.07*act)+")");g.addColorStop(1,"rgba(247,177,90,0)");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    const spread=0.45+p*1.0;
+    for(const f of fils){
+      const sway=Math.sin(t*0.004*f.spd+f.ph)*0.28*(0.6+p);
+      const ang=f.a0*spread+sway;
+      const L=f.len*(0.4+0.16*Math.sin(t*0.003+f.ph))*H*(1.0-0.24*p);
+      const ex=fx+Math.cos(ang)*L,ey=fy+Math.sin(ang)*L;
+      const cx=fx+Math.cos(ang+0.5)*L*0.5,cy=fy+Math.sin(ang+0.5)*L*0.5;
+      const col=mix(V,A,(Math.sin(f.hue*6.28)+1)/2);
+      const grad=x.createLinearGradient(fx,fy,ex,ey);
+      grad.addColorStop(0,"rgba(139,123,255,0)");
+      grad.addColorStop(0.42,"rgba("+(col[0]|0)+","+(col[1]|0)+","+(col[2]|0)+","+(0.22*f.sw*act)+")");
+      grad.addColorStop(1,"rgba(247,177,90,0)");
+      x.strokeStyle=grad;x.lineWidth=(0.6+f.sw*1.6)*dpr;
+      x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo(cx,cy,ex,ey);x.stroke();
+    }
+    const net=Math.sin(clamp(p)*Math.PI);
+    for(const m of motes){m.x+=m.vx;m.y+=m.vy;if(m.x<0||m.x>1)m.vx*=-1;if(m.y<0||m.y>1)m.vy*=-1;}
+    x.lineWidth=dpr;
+    for(let i=0;i<motes.length;i++)for(let j=i+1;j<motes.length;j++){
+      const a=motes[i],b=motes[j],dx=(a.x-b.x)*W,dy=(a.y-b.y)*H,d=Math.hypot(dx,dy),m=175*dpr;
+      if(d<m){x.strokeStyle="rgba(165,152,240,"+(0.09*(1-d/m)*(0.3+0.7*net)*act)+")";x.beginPath();x.moveTo(a.x*W,a.y*H);x.lineTo(b.x*W,b.y*H);x.stroke();}
+    }
+    for(const m of motes){const col=mix(V,A,m.hue);const r=(0.8+m.r*1.8)*dpr;x.fillStyle="rgba("+(col[0]|0)+","+(col[1]|0)+","+(col[2]|0)+","+(0.75*act)+")";x.beginPath();x.arc(m.x*W,m.y*H,r,0,7);x.fill();}
+    x.globalCompositeOperation="source-over";
+    if(run)raf=requestAnimationFrame(draw);
+  }
+  size();addEventListener("resize",size);
+  draw();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){run=false;cancelAnimationFrame(raf);}else if(!RM){run=true;draw();}});
 })();
 
-/* =================== INTRO =================== */
-(function intro(){
-  const box=$("#intro");
-  // spark svg draw
-  $("#introSpark").innerHTML=`<path d="M48 8c2 20 10 28 32 32-22 2-30 10-32 32-2-22-10-30-32-32 22-2 30-10 32-32Z" fill="none" stroke="url(#ig)" stroke-width="2.5" stroke-linejoin="round"/>
-    <defs><linearGradient id="ig" x1="16" y1="8" x2="80" y2="72"><stop stop-color="#6B5BF0"/><stop offset="1" stop-color="#F3A03A"/></linearGradient></defs>`;
-  const path=$("#introSpark path"),len=path.getTotalLength();
-  let done=false;
-  function finish(){if(done)return;done=true;
-    if(G&&!RM){G.to(box,{opacity:0,duration:.6,onComplete:()=>box.remove()});}
-    else box.remove();}
-  box.addEventListener("click",finish);
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" ")finish();},{once:true});
-  if(G&&!RM){
-    path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
-    const tl=G.timeline();
-    tl.to(path,{strokeDashoffset:0,duration:1.1,ease:"power2.inOut"})
-      .from("#introSpark",{scale:.6,opacity:0,duration:.6,ease:"back.out(1.7)"},0)
-      .to(".in-brand",{opacity:1,y:0,duration:.6,ease:"power3.out"},"-=.3")
-      .from(".in-brand",{y:14,duration:.6,ease:"power3.out"},"<")
-      .to(".in-sub",{opacity:1,duration:.5},"-=.2")
-      .to(".in-by",{opacity:1,duration:.5},"-=.1")
-      .to(".in-skip",{opacity:1,duration:.5},"-=.2")
-      .to({},{duration:1.1})
-      .add(finish);
-  } else { finish(); }
+/* =================== SCRAMBLE + SCROLL REVEAL =================== */
+const GLY="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&*/";
+function scramble(el){
+  if(el._sd)return;const text=el.dataset.text;if(text===undefined)return;
+  if(RM||!G){el.textContent=text;el._sd=1;return;}
+  el._sd=1;const start=performance.now(),dur=text.length*26+280;
+  (function step(now){const prog=clamp((now-start)/dur);const resolved=Math.floor(prog*text.length*1.06);
+    let out="";for(let i=0;i<text.length;i++){const ch=text[i];if(i<resolved||ch===" ")out+=ch;else out+=GLY[(i*7+((now/28)|0))%GLY.length];}
+    el.textContent=out;if(prog<1)requestAnimationFrame(step);else el.textContent=text;})(start);
+}
+function scrambleScene(scene){$$(".scram",scene).forEach((e,i)=>setTimeout(()=>scramble(e),i*85));}
+(function reel(){
+  const scenes=$$(".scene");
+  // reveal + scramble when a scene enters
+  if("IntersectionObserver" in window && !RM){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");scrambleScene(e.target);
+      if(e.target.dataset.scene==="1")$$("#homeStats .stat b").forEach(b=>countUp(b,b.dataset.cv));}});},{threshold:.28});
+    scenes.forEach(s=>io.observe(s));
+  } else { scenes.forEach(s=>{s.classList.add("in");$$(".scram",s).forEach(e=>e.textContent=e.dataset.text);}); }
+  // scroll → smoothed progress for the background
+  let target=0,smooth=0;
+  function onScroll(){setTopSolid();if(!spk.home){return;}const max=document.documentElement.scrollHeight-innerHeight;target=max>0?clamp(scrollY/max):0;}
+  addEventListener("scroll",onScroll,{passive:true});
+  function tick(){smooth+=(target-smooth)*0.07;if(Math.abs(target-smooth)<0.0003)smooth=target;spk.p=smooth;requestAnimationFrame(tick);}
+  if(!RM)tick();else spk.p=0;
+  onScroll();
+  // reveal the hero on load — CSS fades it in; the scramble materialises the text
+  const hero=$('.scene[data-scene="0"]');
+  if(hero){requestAnimationFrame(()=>{hero.classList.add("in");scrambleScene(hero);});}
 })();
 
 /* count-up helper */
-function countUp(el,to,suffix){suffix=suffix||"";if(RM||!G){el.textContent=to+suffix;return;}
-  const o={n:0};G.to(o,{n:to,duration:1.1,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.n)+suffix});}
+function countUp(el,to){if(el._cu)return;el._cu=1;const num=parseInt(to,10);const suffix=String(to).replace(/[0-9]/g,"").trim();
+  if(isNaN(num)||RM||!G){el.textContent=to;return;}
+  const o={n:0};G.to(o,{n:num,duration:1.2,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.n)+suffix});}
 
 /* =================== PRACTICE =================== */
 let pr={list:[],i:0,topic:-1,shuffle:false};
@@ -719,7 +808,7 @@ function renderExamQ(){
   host.innerHTML=`<div class="qcard"><div class="q-top"><span class="q-num">Q${ex.i+1}</span><span class="q-topic">${esc(topicName(q.t))}</span>
     <button class="q-star ${ex.flags.has(n)?'on':''}" id="flagBtn" title="Flag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4m0 0 7 2 7-2v9l-7 2-7-2"/></svg></button></div>
     <div class="q-body"><div class="q-text">${esc(q.q)}</div>
-    <div class="opts" id="eopts">${q.o.map((o,i)=>`<button class="opt ${chosen===i?'':''}" data-i="${i}" style="${chosen===i?'border-color:var(--violet);background:var(--violet-soft)':''}"><span class="k" style="${chosen===i?'background:var(--violet);color:#fff':''}">${KL[i]}</span><span class="k-t">${esc(o)}</span></button>`).join("")}</div></div></div>`;
+    <div class="opts" id="eopts">${q.o.map((o,i)=>`<button class="opt ${chosen===i?'':''}" data-i="${i}" style="${chosen===i?'border-color:var(--violet);background:var(--violet-soft)':''}"><span class="k" style="${chosen===i?'background:var(--violet);color:#0A0912':''}">${KL[i]}</span><span class="k-t">${esc(o)}</span></button>`).join("")}</div></div></div>`;
   $$("#eopts .opt").forEach(o=>o.onclick=()=>{ex.ans[n]=+o.dataset.i;renderExamQ();buildExamNav();updExamBar();});
   $("#flagBtn").onclick=()=>{if(ex.flags.has(n))ex.flags.delete(n);else ex.flags.add(n);$("#flagBtn").classList.toggle("on");buildExamNav();};
   updExamBar();
@@ -740,11 +829,11 @@ document.addEventListener("keydown",e=>{if(curView!=="exam")return;
 
 /* =================== RESULTS =================== */
 const LEVELS=[
-  {min:93,en:"Creative Genius",ar:"عبقري مبدع",msg:"مستوى رهيب! ربطت الأفكار زي المحترفين — جاهز للامتحان.",col:"#6B5BF0"},
-  {min:80,en:"Innovator",ar:"مُبتكِر",msg:"شغل ممتاز! فاهم المادة كويس جداً، فضل لمسات بسيطة.",col:"#20B089"},
-  {min:65,en:"Thinker",ar:"مُفكِّر",msg:"كويس! الأساس متين، راجع النقط اللي غلط وهتطير.",col:"#F3A03A"},
-  {min:50,en:"Explorer",ar:"مُستكشِف",msg:"بداية حلوة. لسه فيه شوية مذاكرة وهتوصل بسرعة.",col:"#e08b20"},
-  {min:0, en:"Spark Seeker",ar:"في أول الطريق",msg:"مفيش مشكلة — ذاكر من وضع Practice وارجع جرّب تاني.",col:"#E5604F"}
+  {min:93,en:"Creative Genius",ar:"عبقري مبدع",msg:"مستوى رهيب! ربطت الأفكار زي المحترفين — جاهز للامتحان.",col:"#A89BFF"},
+  {min:80,en:"Innovator",ar:"مُبتكِر",msg:"شغل ممتاز! فاهم المادة كويس جداً، فضل لمسات بسيطة.",col:"#36D6A4"},
+  {min:65,en:"Thinker",ar:"مُفكِّر",msg:"كويس! الأساس متين، راجع النقط اللي غلط وهتطير.",col:"#F7B15A"},
+  {min:50,en:"Explorer",ar:"مُستكشِف",msg:"بداية حلوة. لسه فيه شوية مذاكرة وهتوصل بسرعة.",col:"#FFC97E"},
+  {min:0, en:"Spark Seeker",ar:"في أول الطريق",msg:"مفيش مشكلة — ذاكر من وضع Practice وارجع جرّب تاني.",col:"#FF6F61"}
 ];
 function levelFor(p){return LEVELS.find(l=>p>=l.min);}
 let lastExam=null,revFilter="all";
@@ -769,7 +858,7 @@ function renderResults(){
     <span class="eyebrow" style="justify-content:center">Your result</span>
     <div class="ring-wrap" style="margin-top:20px">
       <svg width="230" height="230" viewBox="0 0 230 230">
-        <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(25,26,31,.08)" stroke-width="16"/>
+        <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="16"/>
         <circle id="ringFg" cx="115" cy="115" r="100" fill="none" stroke="${lv.col}" stroke-width="16" stroke-linecap="round"
           stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
       </svg>
@@ -854,7 +943,7 @@ function renderReview(){
 function burst(){
   const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;z-index:60;pointer-events:none";
   document.body.appendChild(c);const x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
-  const cols=["#6B5BF0","#F3A03A","#20B089","#8a6af0"];const P=[];
+  const cols=["#8B7BFF","#F7B15A","#36D6A4","#B486FF"];const P=[];
   for(let i=0;i<90;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.32,vx:(Math.random()-.5)*9,vy:Math.random()*-11-3,r:Math.random()*6+3,c:cols[i%4],a:1,rot:Math.random()*6});
   let t=0;(function f(){x.clearRect(0,0,c.width,c.height);t++;let alive=false;
     for(const p of P){p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;p.a-=.008;if(p.a>0&&p.y<c.height){alive=true;
@@ -923,7 +1012,7 @@ function checkWritten(w,text,silent){
   else if(pct>=50)arMsg="كويس! غطّيت كذا نقطة، بس لسه في نقط مهمة ناقصة — بُصّ على النموذج تحت.";
   else arMsg="لسه النقط الأساسية ناقصة. اقرأ نموذج الإجابة كويس وجرّب تكتبه بأسلوبك.";
   const C=2*Math.PI*27;
-  const covRing=`<div class="cov-ring"><svg width="62" height="62" viewBox="0 0 62 62" style="transform:rotate(-90deg)"><circle cx="31" cy="31" r="27" fill="none" stroke="rgba(25,26,31,.1)" stroke-width="6"/><circle cx="31" cy="31" r="27" fill="none" stroke="${empty?'#ccc':'var(--violet)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-(empty?0:pct)/100)}"/></svg><b>${empty?'—':pct+'%'}</b></div>`;
+  const covRing=`<div class="cov-ring"><svg width="62" height="62" viewBox="0 0 62 62" style="transform:rotate(-90deg)"><circle cx="31" cy="31" r="27" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><circle cx="31" cy="31" r="27" fill="none" stroke="${empty?'rgba(255,255,255,.25)':'var(--violet)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-(empty?0:pct)/100)}"/></svg><b>${empty?'—':pct+'%'}</b></div>`;
   const pointsHtml=results.map(r=>{const idx=w.points.indexOf(r.pt);const subs=(w.subs&&w.subs[idx])||[];
     return `<div class="w-pt ${r.covered&&!empty?'hit':'miss'}"><span class="pt-ic">${r.covered&&!empty?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v9m0 4h.01"/></svg>'}</span>
       <div><div>${esc(r.pt)}</div>${subs.length?`<div class="pt-sub">${subs.map(s=>`<div>${esc(s)}</div>`).join("")}</div>`:''}</div></div>`;}).join("");
@@ -946,7 +1035,7 @@ function updateResume(){
   else chip.classList.remove("on");
 }
 updateResume();
-if(store.best){/* could show best score somewhere */}
+setTopSolid();
 
 })();
 </script>
