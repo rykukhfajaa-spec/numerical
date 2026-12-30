@@ -50,4 +50,7 @@ export const webBench = ({ value, on = () => {}, api, first = 'html', save }) =>
   return { el, run, get value() { return { ...V }; }, stop: () => { clearTimeout(timer); P.stop(); } };
 };
 /* the code of a slide or a question, with the files that go with it behind tabs */
+/* the other files of a program that is not a page: [[name, text]] -> what the code box takes, and one text for the runner */
+export const beside = q => (q.fs || []).map(([n, c]) => [{ py: 'py', sql: 'sql', html: 'html', json: 'json', txt: 'txt', yml: 'yaml' }[n.split('.').pop()] || 'txt', c, n]);
+export const whole = (q, code = q.c) => code + (q.fs || []).map(([n, c]) => `\n# file: ${n}\n${c}`).join('');
 export const codeOf = (q, lang, opt) => codeBox(q.c, lang, { ...opt, also: given(q) });

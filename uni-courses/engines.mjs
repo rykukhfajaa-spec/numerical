@@ -1,16 +1,17 @@
 /* What the course builder runs everything with: the same Python, SQLite and JavaScript as the page itself, a real browser for web pages,
    and a real shell for terminal sessions. Each engine starts when a course first needs it. */
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import http from 'node:http'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module'; import { spawnSync, execSync } from 'node:child_process';
-import { HELPER, LOCK, zip } from '../track-city/uni/rt/helper.js'; import * as JS from '../track-city/uni/rt/js.js';
+import { LOCK, zip, outfit } from '../track-city/uni/rt/helper.js'; import * as JS from '../track-city/uni/rt/js.js';
 export const HERE = path.dirname(fileURLToPath(import.meta.url)), CITY = path.join(HERE, '../track-city/'), RT = path.join(CITY, 'uni/rt/'); const require = createRequire(import.meta.url);
 const once = f => { let p = null; return () => p ||= f(); };
 
-/* ---- Python: name is 'run', 'check' or 'walk' ---- */
+/* ---- Python: name is 'run', 'check', 'walk' or 'serve' ---- */
 const wake = once(async () => {
   const { loadPyodide } = await import(path.join(RT, 'pyodide.mjs')), lib = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'uni-')), 'stdlib.zip'); fs.writeFileSync(lib, Buffer.from(await zip(JSON.parse(fs.readFileSync(RT + 'stdlib.json', 'utf8'))).arrayBuffer()));
-  const py = await loadPyodide({ indexURL: RT, stdLibURL: lib, lockFileContents: LOCK }); py.runPython(HELPER); fs.rmSync(path.dirname(lib), { recursive: true }); return py.globals.get('call');
+  const py = await loadPyodide({ indexURL: RT, stdLibURL: lib, lockFileContents: LOCK }), stock = outfit(py, async f => fs.readFileSync(RT + f, 'utf8'), async f => new Uint8Array(fs.readFileSync(RT + f))); fs.rmSync(path.dirname(lib), { recursive: true }); return { stock, call: py.globals.get('call'), clean: () => py.runPython('wipe()') };
 });
-export const P = async (name, ...args) => { const call = await wake(); return JSON.parse(call(name, JSON.stringify(args))); };
+/* every program starts in an empty folder, so that a slide never depends on the one before it */
+export const P = async (name, ...args) => { const { stock, call, clean } = await wake(); await stock(args[0]); clean(); return JSON.parse(call(name, JSON.stringify(args))); };
 
 /* ---- SQL: runs `sql` on fresh tables made by `make` ---- */
 const db = await require(RT + 'sql-wasm.js')({ locateFile: f => RT + f });

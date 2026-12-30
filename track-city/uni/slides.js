@@ -3,7 +3,8 @@ import { h, $, $$, esc, rich, han, bare, spokenText, codeBox, paint, terminal, g
 import { walk } from './editor.js';
 import { view } from './questions.js';
 import { spokenLang } from './langs.js';
-import { pageView, consoleBox, codeOf, partsOf } from './web.js';
+import { pageView, consoleBox, codeOf, partsOf, beside } from './web.js';
+import { calls, hop, readCall } from './wire.js';
 
 const p = (s, b) => s ? h('p', { class: 'sp', html: rich(s), 'data-b': b }) : null;
 const arrow = () => h('span', { class: 'arr', 'aria-hidden': 'true', html: '<svg viewBox="0 0 64 24"><path pathLength="1" d="M60 13C44 7 26 7 7 12"/><path pathLength="1" d="M16 4 6 12l11 8"/></svg>' });
@@ -69,11 +70,16 @@ const kinds = {
   say: s => ({ el: h('div', { class: 'say' + (s.big ? ' has' : '') }, s.big ? h('div', { class: 'glyph', style: { '--n': [...s.big].length } }, hoop(), h('b', { dir: 'auto' }, s.big)) : null, s.p ? h('p', { html: rich(s.p) }) : null), n: 0 }),
   flow: s => ({ el: h('div', {}, h('ol', { class: 'flow' + (s.f.length > 4 ? ' many' : '') }, s.f.map((x, i) => h('li', { 'data-b': i }, i ? arrow() : null, h('span', { html: rich(x) })))), p(s.p, s.f.length)), n: s.f.length - 1 + (s.p ? 1 : 0) }),
   code: (s, X) => {
-    if (s.pg) return drawn(s, X); const box = codeBox(s.c, s.g || 'py'), N = s.n || [], L = $$('.ln', box), out = result(s), n = N.length + (out ? 1 : 0);
+    if (s.pg) return drawn(s, X); const box = codeBox(s.c, s.g || 'py', { also: beside(s) }), N = s.n || [], L = $$('.ln', box), out = result(s), n = N.length + (out ? 1 : 0);
     /* the result goes under the code or under the notes, wherever the code can be larger */
     const cl = h('div', { class: 'cl' }, box, s.in ? h('p', { class: 'mini' }, 'المدخل: ', h('code', { dir: 'ltr' }, s.in.replace(/\n/g, ' ⏎ '))) : null), cr = N.length || s.p ? h('div', { class: 'cr' }, p(s.p), notesOf(N, 1)) : null;
     if (out) { out.dataset.b = n; cl.append(out); }
     return { put: out && cr ? [() => cl.append(out), () => cr.append(out)] : null, el: h('div', { class: 'cs' + (cr ? '' : ' solo') }, cl, cr), n, at: b => { if (N[b - 1]) light(box, L, N[b - 1], b - 1); else { L.forEach(l => l.classList.remove('hot')); $$('.notes li', box.closest('.cs')).forEach(li => li.classList.remove('now')); } } };
+  },
+  /* a web server, the calls that reach it one after another, and what it answers */
+  serve: s => {
+    const box = codeBox(s.c, 'py', { file: 'app.py', also: beside(s) }), L = $$('.ln', $('.rows', box)), C = s.cl.map((x, i) => hop(readCall(x.q), x, { note: x.n, page: s.pg, b: i + 1 }));
+    return { el: h('div', { class: 'cs served' }, h('div', { class: 'cl' }, box), h('div', { class: 'cr' }, p(s.p), calls(C))), n: C.length, at: b => { L.forEach(l => l.classList.remove('hot')); const x = s.cl[b - 1], l = x && x.l && L[x.l - 1]; if (l) { l.classList.add('hot'); const R = l.parentNode; if (l.offsetTop < R.scrollTop || l.offsetTop + l.offsetHeight > R.scrollTop + R.clientHeight) R.scrollTop = l.offsetTop - 40; } C.forEach((c, i) => c.classList.toggle('now', i === b - 1)); } };
   },
   trace: s => { const W = walk(s.c, s.x, { ptr: s.ptr, lang: s.g || 'py' }), auto = $('.ctl .btn:last-child', W.el); let ran = false; /* the memory beside it can be the taller one: a list with its indexes takes the room of nearly three lines */
     const pt = s.ptr ? s.ptr[0] : '', mem = Math.max(...s.x.map(x => (Array.isArray(x) ? x[1] : x.v).reduce((a, f) => a + 1.3 + f[1].reduce((b, v) => b + (Array.isArray(v[2]) || v[0] === pt ? v[0] === pt ? 3.6 : 2.5 : 1.55), 0), 0))) + Math.max(1, ...s.x.map(x => tall(String((Array.isArray(x) ? x[2] : x.o) || '')))) + 1.4;

@@ -91,7 +91,7 @@ export const files = S => {
   const bs = S.map(([n], i) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(!i), onclick: () => { S.forEach((x, j) => { x[1].hidden = i !== j; }); bs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j))); } }, n)); return h('span', { class: 'files', role: 'tablist' }, bs);
 };
 export const codeBox = (code, lang, { file, cls = '', marks = {}, also = [] } = {}) => {
-  const name = file || fileOf(lang), S = [[name, sheet(code, lang, name, marks)], ...also.map(([l, c]) => [fileOf(l), sheet(c, l, fileOf(l))])];
+  const name = file || fileOf(lang), S = [[name, sheet(code, lang, name, marks)], ...also.map(([l, c, n]) => [n || fileOf(l), sheet(c, l, n || fileOf(l))])];
   return h('figure', { class: 'ide ' + cls, dir: 'ltr' }, h('figcaption', {}, h('i'), h('i'), h('i'), files(S)), S.map(x => x[1]));
 };
 /* splits coloured code at its line breaks, closing and reopening a colour that runs over several lines */

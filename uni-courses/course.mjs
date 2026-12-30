@@ -28,7 +28,7 @@ const blocks = (src, file) => {
   const out = []; let b = null, code = null;
   src.split('\n').forEach((line, n) => {
     if (code) { if (/^```\s*$/.test(line)) { b.code[code.name] = code.rows.join('\n'); b.order.push(code.name); code = null; } else code.rows.push(line); return; }
-    const f = /^```(\+?\w*)/.exec(line); if (f) { code = { name: f[1] || 'py', rows: [] }; return; }
+    const f = /^```(\+?[\w./]*)/.exec(line); if (f) { code = { name: f[1] || 'py', rows: [] }; return; }
     const m = /^@(\w+)\s*(.*)$/.exec(line); if (m) { b = { at: m[1], head: m[2].trim(), lines: [], code: {}, order: [], n: n + 1, file }; out.push(b); return; }
     if (b && line.trim()) b.lines.push(line.trimEnd());
   });
@@ -38,7 +38,12 @@ const blocks = (src, file) => {
 /* the languages a block can be in. Some run here; the rest are only shown */
 const MAIN = ['py', 'sql', 'js', 'html', 'css', 'sh', 'json', 'yaml', 'docker', 'dart', 'cpp', 'ino', 'txt'], WEB = ['html', 'css', 'js'], RUNS = ['py', 'js'];
 const mainOf = b => b.order.find(n => MAIN.includes(n)), besides = b => { const w = {}; WEB.forEach(l => { if (b.code['+' + l] !== undefined) w[l] = b.code['+' + l]; }); return Object.keys(w).length ? w : null; };
+/* the files that a Python program finds beside it: a fence named after the file, ```db.py. The runner gets one text with a line "# file: db.py" before each */
+const filesOf = b => b.order.filter(n => /\w\.\w+$/.test(n)).map(n => [n, b.code[n]]), whole = (q, code = q.c) => code + (q.fs || []).map(([n, c]) => `\n# file: ${n}\n${c}`).join('');
+/* calls to a server: the text of a call, then what the slide says about it and the line of the code that answers */
+const CALL = /^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) \/\S*(?: <[^>]+>)?(?: [\s\S]+)?$/;
 const onPage = q => q.g === 'html' || q.g === 'css' || !!(q.w && q.w.html !== undefined), partsOf = (q, code = q.c) => ({ ...q.w, ...(code === undefined ? {} : { [q.g]: code }) });
+const TOLD = /^(location|set-cookie|www-authenticate|retry-after|etag|cache-control|allow|access-control-.*|x-.*)$/i, tallOf = t => t.split('\n').length;
 const sizes = v => v.split(',').map(x => x.trim().split('x').map(Number)), errText = e => `${e.type}: ${e.msg}${e.line ? ' (line ' + e.line + ')' : ''}`;
 
 export const course = async (file, fail) => {
@@ -61,6 +66,8 @@ export const course = async (file, fail) => {
       else if (/^= /.test(l)) (q.a ||= []).push(split(l.slice(2), ' | '));
       else if (/^~ /.test(l)) (q.p ||= []).push(split(l.slice(2), ' = '));
       else if (/^(t|io): /.test(l)) { const io = l[0] === 'i', [a, z] = l.replace(/^\w+: /, '').split(io ? ' -> ' : / => (?!.* => )/); if (z === undefined) fail(at, 'test without an answer: ' + l); (q.x ||= []).push(io ? ['io', un(a === '∅' ? '' : a), un(z)] : ['f', a, z]); }
+      else if (/^h: /.test(l)) { const m = /^h: (.*) => (.*)$/.exec(l); if (!m || !m[1].split(' ; ').every(c => CALL.test(c.trim())) || !/^\d{3}\b/.test(m[2])) { fail(at, 'a server test is "h: GET /menu => 200 {json}": ' + l); continue; } (q.x ||= []).push(['h', m[1].trim(), m[2].trim()]); }
+      else if (/^call: /.test(l)) l.slice(6).split(' ; ').forEach(c => { if (!CALL.test(c.trim())) fail(at, 'not a call: ' + c); (q.call ||= []).push(c.trim()); });
       else if (/^p(\[\d+\])?: /.test(l)) { const m = /^p(?:\[(\d+)\])?: (.*?) :: (.*) => (.*)$/.exec(l); if (!m) { fail(at, 'a page test is "p: what it means :: expression => value": ' + l); continue; } (q.x ||= []).push(['p', m[2].trim(), m[3].trim(), m[4].trim(), ...(m[1] ? [+m[1]] : [])]); }
       else if (/^r: /.test(l)) { const [t, m] = split(l.slice(3), ' | '); (q.r ||= []).push([t, +m]); }
       else if (/^model: /.test(l)) q.model = l.slice(7); else if (q.model && !q.r && !/^[a-z]+: /.test(l)) q.model += '\n' + l;
@@ -70,35 +77,38 @@ export const course = async (file, fail) => {
     }
     q.t = text.join('\n'); const name = mainOf(b), code = name && b.code[name]; if (code !== undefined) q.c = code;
     const g = name || flags.find(f => MAIN.includes(f)); if (g && (g !== 'py' || !['py', 'sql'].includes(C.lang))) q.g = g; const w = besides(b); if (w) q.w = w;
+    const F = filesOf(b); if (F.length) q.fs = F;
     if (!q.t) fail(at, 'no text'); const G = q.g || 'py', page = onPage(q), runs = RUNS.includes(G) && !page, api = C.api;
+    /* a question with calls: its code is a server, and what counts is what comes back. {out: status and body of every answer, err} */
+    const go1 = async c => { if (!q.call) return run(G, whole(q, c), '', api); const r = await P('serve', whole(q, c), q.call); return { out: (r.res || []).map(x => `${x.s} ${x.b}`).join('\n'), err: r.err || (flags.includes('err') ? null : (r.res.find(x => x.err) || {}).err) || null, res: r.res }; };
     if (page && code !== undefined && !['bug', 'code'].includes(k) && !code.includes('___') && !flags.includes('free')) await spelled(partsOf(q), at);
     if (q.look) { const r = await snap(partsOf(q), { w: q.look[0][0], api }); if (r.err) fail(at, 'the page says ' + errText(r.err)); q.look = await measure(partsOf(q), q.look, at); if (q.pg) delete q.pg; }
     if (k === 'mcq' || k === 'multi') {
       q.o = opts; q.a = k === 'mcq' ? right[0] : right;
       if (k === 'mcq' ? right.length !== 1 : right.length < 2) fail(at, 'right answers: ' + right.length); if (opts.length < 3) fail(at, 'only ' + opts.length + ' options'); if (new Set(opts).size !== opts.length) fail(at, 'two equal options');
-      if (flags.includes('run')) { const o = G === 'sql' ? Q(C.make, code).rows.map(r => r.join(' ')).join('\n') : page ? (r => r.log.join('\n'))(await snap(partsOf(q), { w: 800, api, act: q.do })) : (r => r.err ? r.err.type : r.out.trimEnd())(await run(G, code, '', api)); if (opts[right[0]].replace(/`/g, '') !== o.replace(/\n/g, ' ⏎ ')) fail(at, `right option ${opts[right[0]]} but it gives ${JSON.stringify(o)}`); }
+      if (flags.includes('run')) { const o = G === 'sql' ? Q(C.make, code).rows.map(r => r.join(' ')).join('\n') : page ? (r => r.log.join('\n'))(await snap(partsOf(q), { w: 800, api, act: q.do })) : q.call ? (r => { const x = r.res[r.res.length - 1], said = opts[right[0]].replace(/`/g, ''); return said === String(x.s) ? said : /^\d{3} /.test(said) ? `${x.s} ${x.b}` : x.b; })(await go1(code)) : (r => r.err ? r.err.type : r.out.trimEnd())(await go1(code)); if (opts[right[0]].replace(/`/g, '') !== o.replace(/\n/g, ' ⏎ ')) fail(at, `right option ${opts[right[0]]} but it gives ${JSON.stringify(o)}`); }
     } else if (k === 'tf') {
       const [v, ...fix] = q.a[0]; if (!/^(صح|غلط)$/.test(v)) fail(at, 'answer ' + v); q.a = v === 'صح'; if (!q.a) { q.fix = fix; if (!fix.length) fail(at, 'false without a correction'); if (!/__.+__/.test(q.t)) fail(at, 'nothing underlined'); } else if (!/__.+__/.test(q.t)) fail(at, 'nothing underlined');
     } else if (k === 'fill') {
-      const n = (q.t + (q.c || '')).split('___').length - 1; if (!q.a || q.a.length !== n) fail(at, `${n} blanks, ${(q.a || []).length} answers`); let i = 0; const whole = q.c && q.a ? q.c.replace(/___/g, () => (q.a[i++] || ['?'])[0]) : '';
-      if (whole && page) { await spelled(partsOf(q, whole), at); const r = await snap(partsOf(q, whole), { w: 800, api, act: q.do }); if (r.err && !flags.includes('free')) fail(at, 'filled code fails: ' + errText(r.err)); }
-      else if (whole && runs) { const r = await run(G, whole, flags.includes('in') ? '5' : '', api); if (r.err && !flags.includes('free')) fail(at, 'filled code fails: ' + r.err.type + ' ' + r.err.msg); q.run = r.out.trimEnd(); if (!flags.includes('show')) delete q.run; }
+      const n = (q.t + (q.c || '')).split('___').length - 1; if (!q.a || q.a.length !== n) fail(at, `${n} blanks, ${(q.a || []).length} answers`); let i = 0; const whole1 = q.c && q.a ? q.c.replace(/___/g, () => (q.a[i++] || ['?'])[0]) : '';
+      if (whole1 && page) { await spelled(partsOf(q, whole1), at); const r = await snap(partsOf(q, whole1), { w: 800, api, act: q.do }); if (r.err && !flags.includes('free')) fail(at, 'filled code fails: ' + errText(r.err)); }
+      else if (whole1 && runs) { const r = q.call ? await go1(whole1) : await run(G, whole(q, whole1), flags.includes('in') ? '5' : '', api); if (r.err && !flags.includes('free')) fail(at, 'filled code fails: ' + r.err.type + ' ' + r.err.msg); q.run = r.out.trimEnd(); if (!flags.includes('show')) delete q.run; }
     } else if (k === 'out') {
-      const r = runs ? await run(G, code, '', api) : null; if (r && r.err && !flags.includes('err')) fail(at, 'the code fails: ' + r.err.type + ' ' + r.err.msg); if (page) fail(at, 'a page prints nothing');
-      q.a = r ? r.err ? r.err.type : r.out.trimEnd() : G === 'sh' ? shell('', [code])[0] : Q(C.make, code).rows.map(x => x.map(v => v === null ? 'NULL' : v).join(' ')).join('\n'); if (!q.a) fail(at, 'prints nothing');
+      const r = runs ? await go1(code) : null; if (r && r.err && !flags.includes('err')) fail(at, 'the code fails: ' + r.err.type + ' ' + r.err.msg); if (page) fail(at, 'a page prints nothing');
+      q.a = r ? r.err ? r.err.type : q.call ? r.res[r.res.length - 1].b : r.out.trimEnd() : G === 'sh' ? shell('', [code])[0] : Q(C.make, code).rows.map(x => x.map(v => v === null ? 'NULL' : v).join(' ')).join('\n'); if (!q.a) fail(at, 'prints nothing');
     } else if (k === 'bug') {
       const line = +q.a[0][0], rows = q.c.split('\n'); q.a = line; if (!q.fix || !rows[line - 1]) fail(at, 'no fix or line'); const good = rows.slice(); good[line - 1] = rows[line - 1].match(/^\s*/)[0] + q.fix.trim();
       if (page) { const r = await alike(partsOf(q, good.join('\n')), partsOf(q), q.do); if (r.one.err) fail(at, 'the corrected page fails: ' + errText(r.one.err)); if (r.same) fail(at, 'the "bug" changes nothing on the page'); if (!flags.includes('free')) await spelled(partsOf(q, good.join('\n')), at); }
       else {
-        const go = async c => { if (G === 'sql') { try { return { out: JSON.stringify(Q(C.make, c).rows) }; } catch (e) { return { err: { type: 'SQL', msg: e.message } }; } } return run(G, c, '', api); }, one = await go(q.c), two = await go(good.join('\n'));
+        const go = async c => { if (G === 'sql') { try { return { out: JSON.stringify(Q(C.make, c).rows) }; } catch (e) { return { err: { type: 'SQL', msg: e.message } }; } } return go1(c); }, one = await go(q.c), two = await go(good.join('\n'));
         if (two.err) fail(at, 'the corrected code fails: ' + two.err.type + ' ' + two.err.msg); if (!one.err && one.out === two.out) fail(at, 'the "bug" changes nothing'); q.w = one.err ? (G === 'sql' ? one.err.msg : `${one.err.type}: ${one.err.msg}`) : ''; if (G !== 'sql') { q.out = two.out.trimEnd(); if (!one.err) q.was = one.out.trimEnd(); }
       }
     } else if (k === 'order') {
       const rows = q.c.split('\n').filter(x => x.trim()); if (rows.length < 3) fail(at, 'too few lines'); if (new Set(rows).size !== rows.length) fail(at, 'two equal lines');
-      if (G === 'sql') Q(C.make, q.c); else if (page) { const r = await snap(partsOf(q), { w: 800, api, act: q.do }); if (r.err) fail(at, errText(r.err)); } else if (runs) { const r = await run(G, q.c, '', api); if (r.err) fail(at, r.err.type + ' ' + r.err.msg); q.out = r.out.trimEnd(); }
+      if (G === 'sql') Q(C.make, q.c); else if (page) { const r = await snap(partsOf(q), { w: 800, api, act: q.do }); if (r.err) fail(at, errText(r.err)); } else if (runs) { const r = await go1(q.c); if (r.err) fail(at, r.err.type + ' ' + r.err.msg); q.out = r.out.trimEnd(); }
     } else if (k === 'code') {
       q.s = b.code.start || ''; q.sol = b.code.sol; if (!q.sol || !q.x) { fail(at, 'no solution or tests'); return q; }
-      const got = async c => page ? (r => r.slow ? q.x.map(() => ({ ok: false, got: 'the page never answers' })) : r.value)(await testPage(partsOf(q, c), q.x, { api })) : check(G, c, q.x, api), said = e => e ? ' ' + errText(e) : '';
+      const got = async c => page ? (r => r.slow ? q.x.map(() => ({ ok: false, got: 'the page never answers' })) : r.value)(await testPage(partsOf(q, c), q.x, { api })) : check(G, whole(q, c), q.x, api), said = e => e ? ' ' + errText(e) : '';
       (await got(q.sol)).forEach((r, i) => { if (!r.ok) fail(at, `solution fails test ${i + 1}: ${JSON.stringify(q.x[i])} got ${r.got}${said(r.err)}${said(r.page)}`); else if (r.page) fail(at, 'the solution page says' + said(r.page)); });
       const idle = await got(q.s), none = await got(''); if (idle.every(r => r.ok)) fail(at, 'the starter already passes');
       /* tests that pass before he writes anything give no marks */
@@ -113,10 +123,10 @@ export const course = async (file, fail) => {
     return q;
   };
 
-  const KINDS = ['say', 'code', 'err', 'trace', 'list', 'vs', 'flow', 'boxes', 'table', 'steps', 'cells', 'bars', 'knobs', 'tree', 'seq', 'term'];
+  const KINDS = ['say', 'code', 'err', 'trace', 'list', 'vs', 'flow', 'boxes', 'table', 'steps', 'cells', 'bars', 'knobs', 'tree', 'seq', 'term', 'serve'];
   const slide = async b => {
     const [head, title] = split(b.head, ' | '), [k, ...flags] = head.split(/\s+/), at = `${b.file}:${b.n} ${k}`, s = { k, t: title || '' }, text = [], name = mainOf(b), code = name && b.code[name], api = C.api;
-    if (name && (name !== 'py' || !['py', 'sql'].includes(C.lang))) s.g = name; if (code !== undefined) s.c = code; const w = besides(b);
+    if (name && (name !== 'py' || !['py', 'sql'].includes(C.lang))) s.g = name; if (code !== undefined) s.c = code; const w = besides(b), F = filesOf(b); if (F.length) s.fs = F;
     if (k === 'ask') { const q = await question({ ...b, head: 'mcq ' + flags.join(' ') }); return { ...q, k: 'ask', q: q.t, t: title || '' }; }
     let pg = null, given = [];
     for (const l of b.lines) {
@@ -125,6 +135,7 @@ export const course = async (file, fail) => {
       else if (a === 'ptr') { const [arr, vars] = split(v, ' | '); s.ptr = [arr, vars.split(/\s+/)]; } else if (a === 'in') s.in = un(v); else if (a === 'a' || a === 'b') s[a] = split(v, ' | ');
       else if (a === 'flow') s.f = split(v, ' -> '); else if (a === 'box') { const i = v.indexOf(' = '); (s.b ||= []).push([v.slice(0, i).trim(), v.slice(i + 3).trim()]); } else if (a === 'cells') s.cells = v; else if (a === 'hi') s.hi = v.split('-').map(Number);
       else if (a === 'bar') { const [n, x, t] = split(v, ' | '); (s.bars ||= []).push([n, +x, t || '']); } else if (a === 'big') s.big = v; else if (a === 'fix') s.fix = un(v); else if (a === 'mark') s.mark = v;
+      else if (a === 'call') { const m = /^(.*?)(?: \| (.*?))?(?: \| (\d+))?$/.exec(v); if (!CALL.test(m[1].trim())) fail(at, 'not a call: ' + v); (s.cl ||= []).push({ q: m[1].trim(), n: m[2] || '', l: +m[3] || 0 }); }
       else if (a === 'step') { const [t, sql] = split(v, ' :: '); (s.st ||= []).push([t, sql]); }
       else if (a === 'page') pg = v === 'no' ? 'no' : sizes(v); else if (a === 'dir') s.dir = v; else if (a === 'out') given.push(v); else if (a === 'knob') (s.kn ||= []).push(split(v, ' | ')); else if (a === 'pre') s.pre = v;
       else if (a === 'who') s.who = split(v, ' | '); else if (a === 'msg') { const [d, t, note] = split(v, ' | '), [x, y] = d.split('>').map(Number); (s.m ||= []).push([x, y, t, ...(note ? [note] : [])]); }
@@ -141,8 +152,13 @@ export const course = async (file, fail) => {
         const f = await measure(partsOf(s, s.fix), S, at, { dir: s.dir }); if (!S[0][1] && f[1] !== s.pg[1]) s.pf = f[1];
       }
     } else if (k === 'code' || k === 'err') {
-      if (G === 'sql') { try { s.r = Q(C.make, s.c); } catch (e) { if (k === 'code') fail(at, e.message); s.w = e.message; } } else if (RUNS.includes(G) && !flags.includes('show')) { const r = await run(G, s.c, s.in || '', api); s.o = r.out.trimEnd(); if (r.err) { if (k === 'code') fail(at, r.err.type + ' ' + r.err.msg); s.w = r.err; } else if (k === 'err' && !quiet) fail(at, 'no error happens'); } else { if (G === 'json') { try { JSON.parse(s.c); } catch (e) { fail(at, e.message); } } if (given.length) s.o = given.join('\n'); else if (flags.includes('run')) s.o = shell(s.pre || '', [s.c])[0]; }
-      if (k === 'err') { if (!s.fix) fail(at, 'no fix'); if (RUNS.includes(G)) { const r = await run(G, s.fix, s.in || '', api); if (r.err) fail(at, 'the fix fails: ' + r.err.msg); s.fo = r.out.trimEnd(); } }
+      if (G === 'sql') { try { s.r = Q(C.make, s.c); } catch (e) { if (k === 'code') fail(at, e.message); s.w = e.message; } } else if (RUNS.includes(G) && !flags.includes('show')) { const r = await run(G, whole(s), s.in || '', api); s.o = r.out.trimEnd(); if (r.err) { if (k === 'code') fail(at, r.err.type + ' ' + r.err.msg); s.w = r.err; } else if (k === 'err' && !quiet) fail(at, 'no error happens'); } else { if (G === 'json') { try { JSON.parse(s.c); } catch (e) { fail(at, e.message); } } if (given.length) s.o = given.join('\n'); else if (flags.includes('run')) s.o = shell(s.pre || '', [s.c])[0]; }
+      if (k === 'err') { if (!s.fix) fail(at, 'no fix'); if (RUNS.includes(G)) { const r = await run(G, whole(s, s.fix), s.in || '', api); if (r.err) fail(at, 'the fix fails: ' + r.err.msg); s.fo = r.out.trimEnd(); } }
+    }
+    if (k === 'serve') {
+      if (G !== 'py' || !s.cl) { fail(at, 'a server needs py code and "call: GET /…"'); return s; } const r = await P('serve', whole(s), s.cl.map(x => x.q)); if (r.err) { fail(at, errText(r.err)); return s; }
+      s.cl = s.cl.map((x, i) => { const a = r.res[i]; if (!a) { fail(at, 'one call on a line: ' + x.q); return x; } if (a.err && !flags.includes('err')) fail(at, `${x.q} says ${errText(a.err)}`); if (x.l > tallOf(s.c)) fail(at, 'a call points at a line that is not there'); return { q: x.q, ...(x.n ? { n: x.n } : {}), ...(x.l ? { l: x.l } : {}), s: a.s, r: a.r, h: a.h.filter(y => TOLD.test(y[0])), b: a.err ? '' : a.b, ...(a.log ? { log: a.log } : {}), ...(a.err ? { err: a.err } : {}) }; });
+      if (pg && pg !== 'no') s.pg = pg[0];
     }
     if (k === 'trace') { const r = await walk(G, s.c, s.in || '', api); if (r.err) fail(at, r.err.type + ' ' + r.err.msg); if (r.steps.length > 60) fail(at, r.steps.length + ' steps'); s.x = r.steps.map(x => [x.l, x.v, x.o, ...(x.r !== undefined ? [x.r] : [])]); }
     if (k === 'table') { if (G !== 'sql') fail(at, 'no query'); else s.r = Q(C.make, s.c); }
