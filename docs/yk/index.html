@@ -345,6 +345,39 @@ html[dir="rtl"] #drawer .dw-panel{--dw-off:-40px}
 .disc-grid .dg h5{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-family:var(--fmono);margin-bottom:7px}
 .disc-grid .dg p{font-size:13.5px;color:var(--ink2);line-height:1.6}
 
+/* ============================ LEARN / ROADMAPS ============================ */
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:8px}
+.rm{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.3s}
+.rm:hover{border-color:var(--line2);box-shadow:var(--shadow-lg)}
+.rm .rm-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:15px}
+.rm .rm-ic svg{width:21px;height:21px}
+.rm h3{font-family:var(--fen);font-weight:600;font-size:19px;letter-spacing:-.01em}
+html[lang="ar"] .rm h3{font-family:var(--far);font-weight:700}
+.rm .rm-sub{font-size:13px;color:var(--ink2);margin:5px 0 14px;line-height:1.6}
+.rm-step{display:flex;gap:13px;padding:12px 0;border-top:1px solid var(--line)}
+.rm-step .rs-n{width:27px;height:27px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;font-family:var(--fmono);font-size:12px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.rm-step .rs-b{flex:1;min-width:0}
+.rm-step .rs-s{font-size:14px;font-weight:600;color:var(--ink)}
+.rm-step a{font-size:12.5px;color:var(--blue);display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-weight:600}
+.rm-step a svg{width:12px;height:12px}
+
+/* ============================ TIMELINE ============================ */
+.tl{position:relative;max-width:780px;margin:14px auto 0;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;top:8px;bottom:28px;inset-inline-start:8px;width:2px;background:linear-gradient(var(--blue),var(--purple) 60%,transparent)}
+.tl-i{position:relative;padding:0 0 30px}
+.tl-i::before{content:"";position:absolute;inset-inline-start:-34px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg),0 0 16px rgba(91,156,255,.6)}
+.tl-i .tl-y{font-family:var(--fmono);font-size:14px;color:var(--blue);font-weight:600}
+.tl-i h4{font-family:var(--fen);font-size:18px;font-weight:600;margin:3px 0 6px;letter-spacing:-.01em}
+html[lang="ar"] .tl-i h4{font-family:var(--far);font-weight:700}
+.tl-i p{font-size:14.5px;color:var(--ink2);line-height:1.65}
+
+/* ============================ 2-LEVEL EXPLAIN (news detail) ============================ */
+.lvl-tabs{display:flex;gap:6px;background:var(--bg3);padding:4px;border-radius:var(--pill);width:fit-content;border:1px solid var(--line);margin:4px 0 12px}
+.lvl-tabs button{padding:7px 15px;border-radius:var(--pill);font-size:12.5px;font-weight:600;color:var(--ink2);font-family:inherit}
+.lvl-tabs button.on{background:var(--grad);color:#fff}
+.fi-vid{font-family:inherit;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-soft);border:1px solid var(--line);border-radius:7px;padding:3px 9px;transition:.2s}
+.fi-vid:hover{border-color:var(--blue)}
+
 /* ============================ COMMAND PALETTE ============================ */
 #cmdk{position:fixed;inset:0;z-index:300;display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
 #cmdk.on{display:flex}
@@ -445,6 +478,10 @@ html[dir="rtl"] #drawer .dw-panel{--dw-off:-40px}
     <button class="nav-i" data-nav="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.6-.6-2.3Z"/></svg><span data-i18n data-ar="دليل الأدوات" data-en="Tools Directory">دليل الأدوات</span></button>
     <button class="nav-i" data-nav="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 9 5-2.5v11L16.5 15"/></svg><span data-i18n data-ar="استوديو المحتوى" data-en="Creator Studio">استوديو المحتوى</span></button>
     <button class="nav-i" data-nav="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span data-i18n data-ar="اكتشف · فاجئني" data-en="Discover">اكتشف · فاجئني</span></button>
+    <div class="navlbl" data-i18n data-ar="تعلّم وتعمّق" data-en="Learn & grow">تعلّم وتعمّق</div>
+    <button class="nav-i" data-nav="dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg><span data-i18n data-ar="البرمجة والتقنيات" data-en="Dev & Tech">البرمجة والتقنيات</span></button>
+    <button class="nav-i" data-nav="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5M21 9.5V15"/></svg><span data-i18n data-ar="مسارات التعلّم" data-en="Learn">مسارات التعلّم</span></button>
+    <button class="nav-i" data-nav="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><circle cx="6" cy="8" r="2.4"/><circle cx="6" cy="16" r="2.4"/><path d="M10 8h9M10 16h6"/></svg><span data-i18n data-ar="الخط الزمني" data-en="Timeline">الخط الزمني</span></button>
     <div class="side-foot">
       <div>© <span id="yearSide"></span> Youssef Khafagy</div>
       <div class="en">Discover · Explore · Create</div>
@@ -614,6 +651,37 @@ html[dir="rtl"] #drawer .dw-panel{--dw-off:-40px}
         <div class="disc-card" id="discCard"></div>
       </div>
     </div></section>
+
+    <!-- ============ DEV & TECH ============ -->
+    <section class="view" id="v-dev"><div class="wrap">
+      <div class="page-h">
+        <span class="eyebrow" data-i18n data-ar="موسوعة التقنيات" data-en="Tech encyclopedia">موسوعة التقنيات</span>
+        <h1 data-i18n data-ar="البرمجة والتقنيات" data-en="Dev &amp; Tech">البرمجة والتقنيات</h1>
+        <p class="ph-sub" data-i18n data-ar="لغات البرمجة والأدوات وعلم البيانات والسحابة — كل واحدة في بطاقة تقولك إيه هي، فين بتُستخدم، ومن أين تبدأ." data-en="Languages, tools, data science and cloud — each in a card: what it is, where it's used, and where to start.">لغات البرمجة والأدوات وعلم البيانات والسحابة — كل واحدة في بطاقة تقولك إيه هي، فين بتُستخدم، ومن أين تبدأ.</p>
+      </div>
+      <div class="finder" style="margin-top:20px"><svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="devSearch" placeholder="ابحث… (Python, React, Docker, SQL…)"></div>
+      <div class="uni-grid" id="devGrid"></div>
+    </div></section>
+
+    <!-- ============ LEARN ============ -->
+    <section class="view" id="v-learn"><div class="wrap">
+      <div class="page-h">
+        <span class="eyebrow" data-i18n data-ar="مسارات ومصادر حقيقية" data-en="Real paths & resources">مسارات ومصادر حقيقية</span>
+        <h1 data-i18n data-ar="ابدأ التعلّم من مكان صح" data-en="Start learning the right way">ابدأ التعلّم من مكان صح</h1>
+        <p class="ph-sub" data-i18n data-ar="خرائط تعلّم مرتّبة خطوة بخطوة، كل خطوة معاها مصدر مجاني حقيقي من جهة معروفة — روابط رسمية بتشتغل." data-en="Step-by-step roadmaps, each step linked to a real free resource from a known source — working official links.">خرائط تعلّم مرتّبة خطوة بخطوة، كل خطوة معاها مصدر مجاني حقيقي من جهة معروفة — روابط رسمية بتشتغل.</p>
+      </div>
+      <div class="rm-grid" id="rmGrid" style="margin-top:14px"></div>
+    </div></section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="view" id="v-timeline"><div class="wrap">
+      <div class="page-h">
+        <span class="eyebrow" data-i18n data-ar="حقائق موثّقة" data-en="Documented facts">حقائق موثّقة</span>
+        <h1 data-i18n data-ar="الخط الزمني للذكاء الاصطناعي" data-en="The AI timeline">الخط الزمني للذكاء الاصطناعي</h1>
+        <p class="ph-sub" data-i18n data-ar="أهم المحطات اللي وصّلتنا لعصر الذكاء الاصطناعي الحالي — من اختبار تورنج لنماذج الفيديو." data-en="The milestones that led to today's AI era — from the Turing test to video models.">أهم المحطات اللي وصّلتنا لعصر الذكاء الاصطناعي الحالي — من اختبار تورنج لنماذج الفيديو.</p>
+      </div>
+      <div class="tl" id="tlWrap"></div>
+    </div></section>
   </main>
 </div>
 
@@ -674,7 +742,7 @@ function applyLang(){
   $("#stIdea")&&($("#stIdea").placeholder=lang==="ar"?"مثال: فيلم خيال علمي قصير عن مدينة بيحكمها ذكاء اصطناعي…":"e.g. a short sci-fi film about a city ruled by AI…");
 }
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";store.set("yk_lang",lang);applyLang();refreshDynamic();};
-function refreshDynamic(){try{buildHome();if(uniBuilt)buildUniverse();if(cur==="tools")buildTools();}catch(e){}}
+function refreshDynamic(){try{buildHome();if(uniBuilt)buildUniverse();if(devBuilt)buildDev();if(cur==="tools")buildTools();if(cur==="learn")buildLearn();if(cur==="timeline")buildTimeline();}catch(e){}}
 const L=(ar,en)=>lang==="ar"?ar:en;
 
 /* ---------- greeting ---------- */
@@ -757,26 +825,36 @@ const TOOLS=[
 
 /* dashboard sample feeds — real, well-known entities, described generically (design preview, not live news) */
 const TOP=[
-  {co:"OpenAI",src:"openai.com",t:L("إصدارات ونماذج جديدة من OpenAI تستحق المتابعة","New OpenAI models & releases worth following"),tag:"AI"},
-  {co:"Anthropic",src:"anthropic.com",t:L("تحديثات Claude وأبحاث السلامة من Anthropic","Claude updates & safety research from Anthropic"),tag:"AI"},
-  {co:"Google DeepMind",src:"deepmind.google",t:L("أبحاث ونماذج من Google DeepMind","Research & models from Google DeepMind"),tag:"Research"},
-  {co:"Hugging Face",src:"huggingface.co",t:L("نماذج مفتوحة جديدة على Hugging Face","Fresh open models on Hugging Face"),tag:"Open"},
-  {co:"NVIDIA",src:"nvidia.com",t:L("عتاد وأدوات ذكاء اصطناعي من NVIDIA","AI hardware & tooling from NVIDIA"),tag:"Hardware"}
+  {co:"OpenAI",src:"openai.com",ar:"إصدارات ونماذج جديدة من OpenAI تستحق المتابعة",en:"New OpenAI models & releases worth following",tag:"AI",field:"Large Language Models",tools:["ChatGPT","Sora"],
+    sAr:"OpenAI شركة بتطوّر نماذج ذكاء اصطناعي زي ChatGPT وDALL·E وSora.",sEn:"OpenAI builds AI models like ChatGPT, DALL·E and Sora.",
+    dAr:"من أكبر معامل الذكاء الاصطناعي في العالم؛ نماذجها بتفهم وتكتب وتبرمج وتولّد صور وفيديو، وبتصدر تحديثات بسرعة بتأثّر على الصناعة كلها.",dEn:"One of the world's largest AI labs; its models understand, write, code and generate images and video, shipping fast updates that shape the whole industry."},
+  {co:"Anthropic",src:"anthropic.com",ar:"تحديثات Claude وأبحاث السلامة من Anthropic",en:"Claude updates & safety research from Anthropic",tag:"AI",field:"Large Language Models",tools:["Claude"],
+    sAr:"Anthropic شركة عاملة Claude، مساعد ذكي بيركّز على الأمان والتحليل الطويل.",sEn:"Anthropic makes Claude, an AI assistant focused on safety and long-form analysis.",
+    dAr:"معمل أبحاث بيطوّر نماذج Claude وبيركّز على أبحاث أمان الذكاء الاصطناعي (alignment) علشان الأنظمة تبقى مفيدة وآمنة.",dEn:"A research lab building the Claude models with a strong focus on AI-safety (alignment) research."},
+  {co:"Google DeepMind",src:"deepmind.google",ar:"أبحاث ونماذج من Google DeepMind",en:"Research & models from Google DeepMind",tag:"Research",field:"Neural Networks",tools:["Gemini"],
+    sAr:"DeepMind معمل أبحاث تابع لجوجل، وراه إنجازات زي AlphaGo ونماذج Gemini.",sEn:"DeepMind is Google's research lab behind breakthroughs like AlphaGo and the Gemini models.",
+    dAr:"من أعرق معامل الأبحاث؛ قدّم اختراقات في التعلّم المعزّز وطيّ البروتين (AlphaFold) والنماذج متعددة الوسائط.",dEn:"A leading lab behind advances in reinforcement learning, protein folding (AlphaFold) and multimodal models."},
+  {co:"Hugging Face",src:"huggingface.co",ar:"نماذج مفتوحة جديدة على Hugging Face",en:"Fresh open models on Hugging Face",tag:"Open",field:"Local / Open-Source AI",tools:["Hugging Face"],
+    sAr:"Hugging Face أكبر منصة بتجمع النماذج والبيانات المفتوحة في مكان واحد.",sEn:"Hugging Face is the largest hub for open models and datasets in one place.",
+    dAr:"منصة ومجتمع مفتوح فيه مئات الآلاف من النماذج والبيانات، ومكتبة transformers اللي بيعتمد عليها جزء كبير من الصناعة.",dEn:"An open platform and community hosting hundreds of thousands of models and datasets, plus the transformers library much of the industry relies on."},
+  {co:"NVIDIA",src:"nvidia.com",ar:"عتاد وأدوات ذكاء اصطناعي من NVIDIA",en:"AI hardware & tooling from NVIDIA",tag:"Hardware",field:"Neural Networks",tools:["—"],
+    sAr:"NVIDIA بتصنع كروت الGPU اللي بتتدرّب عليها معظم نماذج الذكاء الاصطناعي.",sEn:"NVIDIA makes the GPUs most AI models are trained on.",
+    dAr:"الشركة المسيطرة على عتاد تدريب الذكاء الاصطناعي؛ كروتها ومنصّة CUDA هما أساس تدريب وتشغيل النماذج الكبيرة.",dEn:"The dominant maker of AI-training hardware; its GPUs and CUDA platform underpin training and running large models."}
 ];
 const GEMS=[
-  {co:"Ollama",src:"ollama.com",t:L("شغّل نماذج قوية على جهازك بدون إنترنت","Run strong models locally, offline")},
-  {co:"ComfyUI",src:"github.com",t:L("تحكّم كامل في مسارات توليد الصور","Full control over image pipelines")},
-  {co:"n8n",src:"n8n.io",t:L("أتمتة مفتوحة تربط أدواتك ببعض","Open automation that links your tools")}
+  {co:"Ollama",src:"ollama.com",ar:"شغّل نماذج قوية على جهازك بدون إنترنت",en:"Run strong models locally, offline"},
+  {co:"ComfyUI",src:"github.com",ar:"تحكّم كامل في مسارات توليد الصور",en:"Full control over image pipelines"},
+  {co:"n8n",src:"n8n.io",ar:"أتمتة مفتوحة تربط أدواتك ببعض",en:"Open automation that links your tools"}
 ];
 const GIT=[
-  {co:"transformers",src:"huggingface",t:L("مكتبة النماذج الأشهر لمعالجة اللغة والرؤية","The go-to library for NLP & vision models")},
-  {co:"ollama",src:"ollama",t:L("تشغيل النماذج اللغوية محليًا بأمر واحد","Run LLMs locally with one command")},
-  {co:"comfyui",src:"comfyanonymous",t:L("واجهة عقدية لتوليد الصور والفيديو","Node UI for image & video generation")}
+  {co:"transformers",src:"huggingface",ar:"مكتبة النماذج الأشهر لمعالجة اللغة والرؤية",en:"The go-to library for NLP & vision models"},
+  {co:"ollama",src:"ollama",ar:"تشغيل النماذج اللغوية محليًا بأمر واحد",en:"Run LLMs locally with one command"},
+  {co:"comfyui",src:"comfyanonymous",ar:"واجهة عقدية لتوليد الصور والفيديو",en:"Node UI for image & video generation"}
 ];
 const RESEARCH=[
-  {co:"arXiv",src:"arxiv.org",t:L("أحدث أوراق الذكاء الاصطناعي قبل النشر الرسمي","Latest AI papers before formal publication")},
-  {co:"Papers",src:"huggingface.co",t:L("أوراق اليوم المختارة مع ملخّصات","Today's curated papers with summaries")},
-  {co:"NeurIPS",src:"neurips.cc",t:L("أبحاث من أكبر مؤتمرات التعلّم الآلي","Research from the top ML conferences")}
+  {co:"arXiv",src:"arxiv.org",ar:"أحدث أوراق الذكاء الاصطناعي قبل النشر الرسمي",en:"Latest AI papers before formal publication"},
+  {co:"Papers",src:"huggingface.co",ar:"أوراق اليوم المختارة مع ملخّصات",en:"Today's curated papers with summaries"},
+  {co:"NeurIPS",src:"neurips.cc",ar:"أبحاث من أكبر مؤتمرات التعلّم الآلي",en:"Research from the top ML conferences"}
 ];
 const MODELS=[
   {n:"Frontier LLMs",co:"OpenAI · Anthropic · Google",v:96},
@@ -787,8 +865,72 @@ const MODELS=[
 ];
 const TRENDS=["AI Agents","RAG","Multimodal","Local AI","Text-to-Video","Vector DB","Fine-Tuning","Open Weights","MCP","Prompt Eng."];
 
+/* programming / data / cloud encyclopedia — real */
+const DEV=[
+  {en:"Python",ar:"بايثون",cat:"Language",catAr:"لغة برمجة",d:"لغة سهلة ومرنة، الأشهر في الذكاء الاصطناعي وعلم البيانات والأتمتة.",tools:["NumPy","pandas","PyTorch"],start:"اتعلّم الأساسيات ثم مكتبة واحدة زي pandas."},
+  {en:"JavaScript",ar:"جافاسكريبت",cat:"Language",catAr:"لغة برمجة",d:"لغة الويب الأساسية؛ بتشتغل في المتصفح وعلى السيرفر.",tools:["Node.js","React"],start:"اتعلّم DOM وES6 وابدأ مشروع صغير."},
+  {en:"TypeScript",ar:"تايب سكريبت",cat:"Language",catAr:"لغة برمجة",d:"جافاسكريبت بأنواع، بتقلّل الأخطاء في المشاريع الكبيرة.",tools:["React","Node.js"],start:"حوّل مشروع JS صغير لـTS بالتدريج."},
+  {en:"HTML & CSS",ar:"HTML و CSS",cat:"Frontend",catAr:"واجهات",d:"بنية الصفحة وتنسيقها — أول خطوة في الويب.",tools:["Flexbox","Grid"],start:"ابنِ صفحة شخصية بسيطة."},
+  {en:"React",ar:"رياكت",cat:"Frontend",catAr:"واجهات",d:"مكتبة بناء واجهات تفاعلية بمكوّنات قابلة لإعادة الاستخدام.",tools:["Next.js","Vite"],start:"افهم الـcomponents والـstate وابنِ to-do app."},
+  {en:"Next.js",ar:"نكست",cat:"Framework",catAr:"إطار ويب",d:"إطار فوق React للمواقع السريعة مع رندر على السيرفر.",tools:["React","Vercel"],start:"اعمل app بالـApp Router."},
+  {en:"Node.js",ar:"نود",cat:"Backend",catAr:"باك-إند",d:"تشغيل جافاسكريبت على السيرفر لبناء APIs وخدمات.",tools:["Express","npm"],start:"اعمل API بسيط بـExpress."},
+  {en:"APIs & REST",ar:"الـAPIs",cat:"Backend",catAr:"باك-إند",d:"واجهات بتخلّي البرامج تتكلّم مع بعضها عبر الإنترنت.",tools:["Postman","FastAPI"],start:"جرّب API عام وادرس الـrequests."},
+  {en:"SQL",ar:"إس كيو إل",cat:"Databases",catAr:"قواعد بيانات",d:"لغة التعامل مع قواعد البيانات العلائقية (جداول).",tools:["PostgreSQL","MySQL"],start:"اتعلّم SELECT وJOIN على قاعدة تجريبية."},
+  {en:"Databases",ar:"قواعد البيانات",cat:"Data",catAr:"بيانات",d:"تخزين واسترجاع البيانات: علائقية (SQL) أو NoSQL.",tools:["PostgreSQL","MongoDB","Redis"],start:"ابدأ بقاعدة علائقية وافهم الـschema."},
+  {en:"Git & GitHub",ar:"جيت",cat:"Tooling",catAr:"أدوات",d:"نظام التحكّم في إصدارات الكود والتعاون مع الفريق.",tools:["GitHub","GitLab"],start:"اتعلّم commit وbranch وmerge."},
+  {en:"Docker",ar:"دوكر",cat:"DevOps",catAr:"ديف أوبس",d:"تغليف التطبيق وكل متطلّباته في حاوية تشتغل في أي مكان.",tools:["Kubernetes"],start:"اعمل Dockerfile لمشروع صغير."},
+  {en:"Linux",ar:"لينكس",cat:"Systems",catAr:"أنظمة",d:"نظام التشغيل الأساسي للسيرفرات والتطوير.",tools:["Bash"],start:"اتعلّم أوامر الـterminal الأساسية."},
+  {en:"Cloud · AWS/Azure/GCP",ar:"الحوسبة السحابية",cat:"Cloud",catAr:"سحابة",d:"تشغيل التطبيقات والتخزين والحوسبة على خوادم بعيدة.",tools:["AWS","Azure","GCP"],start:"ابدأ بخدمة واحدة زي استضافة أو تخزين."},
+  {en:"Data Science",ar:"علم البيانات",cat:"Data",catAr:"بيانات",d:"استخراج رؤى من البيانات بالإحصاء والتصوّر والتعلّم الآلي.",tools:["pandas","Jupyter","scikit-learn"],start:"حلّل داتا-ست بـpandas في Jupyter."},
+  {en:"Cybersecurity",ar:"الأمن السيبراني",cat:"Security",catAr:"أمان",d:"حماية الأنظمة والبيانات من الاختراق والهجمات.",tools:["Wireshark","Nmap"],start:"اتعلّم أساسيات الشبكات ثم الثغرات الشائعة."}
+];
+
+/* learning roadmaps — real free resources, official working links */
+const ROADMAPS=[
+  {ar:"ابدأ في الذكاء الاصطناعي",en:"Start in AI",sAr:"من الصفر لأول مشروع ذكاء اصطناعي",sEn:"From zero to your first AI project",ic:"spark",steps:[
+    {ar:"أساسيات بايثون",en:"Python basics",r:"freeCodeCamp",u:"https://www.freecodecamp.org/"},
+    {ar:"رياضيات التعلّم الآلي",en:"ML math",r:"Khan Academy",u:"https://www.khanacademy.org/"},
+    {ar:"كورس تعلّم آلي عملي",en:"Hands-on ML course",r:"fast.ai",u:"https://www.fast.ai/"},
+    {ar:"النماذج اللغوية والـNLP",en:"LLMs & NLP",r:"Hugging Face Learn",u:"https://huggingface.co/learn"},
+    {ar:"مشاريع ومسابقات",en:"Projects & competitions",r:"Kaggle",u:"https://www.kaggle.com/"}
+  ]},
+  {ar:"طريق الفرونت-إند",en:"Frontend path",sAr:"ابنِ واجهات ومواقع حديثة",sEn:"Build modern UIs & sites",ic:"screen",steps:[
+    {ar:"HTML و CSS و JS",en:"HTML, CSS & JS",r:"MDN Web Docs",u:"https://developer.mozilla.org/"},
+    {ar:"خريطة الفرونت-إند",en:"Frontend roadmap",r:"roadmap.sh",u:"https://roadmap.sh/frontend"},
+    {ar:"تمارين تفاعلية",en:"Interactive practice",r:"freeCodeCamp",u:"https://www.freecodecamp.org/"},
+    {ar:"إطار حديث (React)",en:"A modern framework",r:"react.dev",u:"https://react.dev/learn"}
+  ]},
+  {ar:"علم البيانات",en:"Data Science",sAr:"من البيانات للرؤى والقرارات",sEn:"From data to insight",ic:"chart",steps:[
+    {ar:"بايثون للبيانات",en:"Python for data",r:"Kaggle Learn",u:"https://www.kaggle.com/learn"},
+    {ar:"تحليل وتصوّر البيانات",en:"Analysis & viz",r:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/data-analysis-with-python/"},
+    {ar:"الإحصاء",en:"Statistics",r:"Khan Academy",u:"https://www.khanacademy.org/math/statistics-probability"},
+    {ar:"تعلّم آلي",en:"Machine learning",r:"Google ML Crash Course",u:"https://developers.google.com/machine-learning/crash-course"}
+  ]},
+  {ar:"البرمجة من الصفر",en:"Programming from scratch",sAr:"أساس قوي لأي مجال بعد كده",sEn:"A strong base for any field",ic:"code",steps:[
+    {ar:"مقدمة علوم الحاسب",en:"Intro to CS",r:"Harvard CS50",u:"https://cs50.harvard.edu/x/"},
+    {ar:"حل المشكلات بالبرمجة",en:"Problem solving",r:"freeCodeCamp",u:"https://www.freecodecamp.org/"},
+    {ar:"هياكل البيانات",en:"Data structures",r:"roadmap.sh",u:"https://roadmap.sh/computer-science"},
+    {ar:"التحكّم في الإصدارات",en:"Version control",r:"GitHub",u:"https://github.com/"}
+  ]}
+];
+
+/* AI timeline — documented facts */
+const MILESTONES=[
+  {y:"1950",ar:"اختبار تورنج",en:"The Turing Test",dAr:"آلان تورنج يطرح سؤال: هل تقدر الآلة تفكّر؟",dEn:"Alan Turing asks whether machines can think."},
+  {y:"1956",ar:"مؤتمر دارتموث",en:"Dartmouth workshop",dAr:"ظهور مصطلح «الذكاء الاصطناعي» رسميًا لأول مرة.",dEn:"The term “Artificial Intelligence” is coined."},
+  {y:"1997",ar:"Deep Blue يهزم كاسباروف",en:"Deep Blue beats Kasparov",dAr:"أول فوز لحاسوب على بطل عالم في الشطرنج.",dEn:"A computer beats the world chess champion for the first time."},
+  {y:"2012",ar:"لحظة AlexNet",en:"The AlexNet moment",dAr:"التعلّم العميق يقلب رؤية الحاسوب رأسًا على عقب.",dEn:"Deep learning transforms computer vision."},
+  {y:"2014",ar:"الشبكات التوليدية GANs",en:"GANs",dAr:"شبكات بتتعلّم تنشئ صورًا جديدة مقنعة.",dEn:"Networks that learn to generate convincing new images."},
+  {y:"2017",ar:"Transformers",en:"Transformers",dAr:"ورقة «Attention Is All You Need» بتأسّس لعصر النماذج الحديثة.",dEn:"The paper “Attention Is All You Need” founds the modern era."},
+  {y:"2020",ar:"GPT-3",en:"GPT-3",dAr:"نموذج بـ175 مليار وسيط يبهر العالم بقدراته اللغوية.",dEn:"A 175-billion-parameter model stuns with its language abilities."},
+  {y:"2021",ar:"ربط النص بالصورة",en:"Text meets image",dAr:"CLIP وDALL·E بيربطوا الكلام بالصور.",dEn:"CLIP and DALL·E connect text and images."},
+  {y:"2022",ar:"Stable Diffusion + ChatGPT",en:"Stable Diffusion + ChatGPT",dAr:"توليد صور مفتوح للجميع + انفجار المحادثة الذكية.",dEn:"Open image generation for all + the chat-AI explosion."},
+  {y:"2023",ar:"GPT-4 والنماذج المفتوحة",en:"GPT-4 & open models",dAr:"نماذج متعددة الوسائط وموجة نماذج مفتوحة قوية زي Llama.",dEn:"Multimodal models and a wave of strong open models like Llama."},
+  {y:"2024",ar:"الفيديو والوكلاء",en:"Video & agents",dAr:"نماذج توليد فيديو زي Sora وصعود وكلاء الذكاء الاصطناعي.",dEn:"Video-generation models like Sora and the rise of AI agents."}
+];
+
 /* =================== NAV / VIEW TRANSITIONS =================== */
-const views={home:"v-home",universe:"v-universe",tools:"v-tools",studio:"v-studio",discover:"v-discover"};
+const views={home:"v-home",universe:"v-universe",tools:"v-tools",studio:"v-studio",discover:"v-discover",dev:"v-dev",learn:"v-learn",timeline:"v-timeline"};
 let cur="home",busy=false;
 function nav(v){
   if(!views[v]||v===cur||busy)return;
@@ -803,6 +945,9 @@ function nav(v){
     revealInit();busy=false;
     if(v==="universe")buildUniverse();
     if(v==="tools")buildTools();
+    if(v==="dev")buildDev();
+    if(v==="learn")buildLearn();
+    if(v==="timeline")buildTimeline();
   };
   if(RM||!G){show();return;}
   const w=$("#wipe");w.classList.add("show");
@@ -885,7 +1030,7 @@ function scramble(el){const text=el.dataset.t;if(text==null||el._s)return;if(RM|
 
 /* =================== BUILD HOME FEEDS =================== */
 function logoBox(name,i){const c=COLORS[i%COLORS.length];return `<div class="fi-logo" style="background:linear-gradient(135deg,${c},${COLORS[(i+2)%COLORS.length]})">${esc(initials(name))}</div>`;}
-function feedHTML(arr,withBtn){return arr.map((it,i)=>`<div class="feed-i" ${withBtn?`data-news="${esc(it.t)}"`:''}>${logoBox(it.co,i)}<div class="fi-b"><div class="fi-t">${esc(it.t)}</div><div class="fi-m"><span class="fi-src">${esc(it.co)}</span><span>${esc(it.src)}</span>${withBtn?`<span style="color:var(--blue)">· ${L("اعمل عنه فيديو","Make a video")}</span>`:''}</div></div></div>`).join("");}
+function feedHTML(arr,withBtn){return arr.map((it,i)=>`<div class="feed-i" ${withBtn?`data-newsidx="${i}"`:''}>${logoBox(it.co,i)}<div class="fi-b"><div class="fi-t">${esc(L(it.ar,it.en))}</div><div class="fi-m"><span class="fi-src">${esc(it.co)}</span><span>${esc(it.src)}</span>${withBtn?`<button class="fi-vid" data-vid="${i}">${L("اعمل عنه فيديو","Make a video")}</button>`:''}</div></div></div>`).join("");}
 function buildHome(){
   $("#heroStats").innerHTML=[[String(AIF.length),L("مجال","Fields")],[String(TOOLS.length),L("أداة","Tools")],["300+",L("مصدر (هدف)","Sources (goal)")],["24/7",L("متابعة","Tracking")]]
     .map(([v,l])=>`<div class="hstat"><b>${v}</b><span>${l}</span></div>`).join("");
@@ -898,11 +1043,31 @@ function buildHome(){
   $("#trendTags").innerHTML=TRENDS.map(t=>`<span class="mini-pill">${esc(t)}</span>`).join("");
   setTimeout(()=>$$("#modelList .m-bar i").forEach(i=>i.style.width=i.dataset.w+"%"),400);
 }
-/* news item -> studio */
+/* news detail / make-a-video / quick tool */
+function newsToStudio(i){const it=TOP[i];$("#stIdea").value=L("شرح مبسّط لخبر عن ","Explain news about ")+it.co;$("#stType").value="news";closeDrawer();nav("studio");}
 document.addEventListener("click",e=>{
-  const fi=e.target.closest("[data-news]");if(fi){$("#stIdea").value=L("شرح مبسّط لخبر: ","Explain this news: ")+fi.dataset.news;$("#stType").value="news";nav("studio");}
+  const vid=e.target.closest("[data-vid]");if(vid){e.stopPropagation();newsToStudio(+vid.dataset.vid);return;}
+  const fi=e.target.closest("[data-newsidx]");if(fi){openNews(+fi.dataset.newsidx);return;}
   const mp=e.target.closest("[data-tool]");if(mp){nav("tools");setTimeout(()=>{$("#toolFinder").value=mp.dataset.tool;runFinder();},400);}
 });
+function openNews(i){
+  const it=TOP[i];if(!it)return;let lvl="s";
+  const render=()=>`<button class="dw-close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+    <span class="badge preview" style="margin-bottom:10px">${L("عرض تجريبي — الأخبار الحية قريبًا","Design preview — live news soon")}</span>
+    <h3>${esc(L(it.ar,it.en))}</h3><div class="dw-ar">${esc(it.co)} · ${esc(it.src)}</div>
+    <div class="dw-q"><h4>${L("اعرفها بمستواك","Explain at your level")}</h4>
+      <div class="lvl-tabs"><button data-lvl="s" class="${lvl==="s"?"on":""}">${L("ببساطة","Simple")}</button><button data-lvl="d" class="${lvl==="d"?"on":""}">${L("بعمق","In depth")}</button></div>
+      <p class="ar" style="font-family:var(--far)" id="lvlBody">${esc(lvl==="s"?L(it.sAr,it.sEn):L(it.dAr,it.dEn))}</p></div>
+    <div class="dw-q"><h4>${L("المجال","Field")}</h4><div class="dw-tools"><span class="tchip">${esc(it.field)}</span></div></div>
+    <div class="dw-q"><h4>${L("أدوات مرتبطة","Related tools")}</h4><div class="dw-tools">${it.tools.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div></div>
+    <button class="btn btn-pri" style="margin-top:22px" data-vid="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3Z"/></svg><span>${L("اعمل عنه فيديو","Make a video about it")}</span></button>`;
+  const panel=$("#dwPanel");panel.innerHTML=render();
+  panel.querySelectorAll("[data-lvl]").forEach(b=>b.onclick=()=>{lvl=b.dataset.lvl;
+    panel.querySelectorAll("[data-lvl]").forEach(x=>x.classList.toggle("on",x===b));
+    $("#lvlBody").textContent=lvl==="s"?L(it.sAr,it.sEn):L(it.dAr,it.dEn);});
+  $("#drawer").classList.add("on");
+}
 
 /* =================== AI UNIVERSE =================== */
 let uniBuilt=false;
@@ -929,6 +1094,44 @@ $$("[data-close]").forEach(el=>el.onclick=closeDrawer);
 function closeDrawer(){$("#drawer").classList.remove("on");}
 document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeDrawer();});
 
+/* =================== DEV & TECH =================== */
+let devBuilt=false;
+const DEVIC='<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>';
+function buildDev(){
+  const q=($("#devSearch").value||"").toLowerCase();
+  const list=DEV.filter(f=>!q||f.en.toLowerCase().includes(q)||f.ar.includes(q)||f.d.includes(q)||f.cat.toLowerCase().includes(q));
+  $("#devGrid").innerHTML=list.map((f,i)=>`<button class="uni" data-dev="${esc(f.en)}"><div class="u-ic" style="background:var(--cyan-soft);color:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${DEVIC}</svg></div><div class="u-en">${esc(f.en)}</div><div class="u-ar">${esc(f.ar)} · ${esc(L(f.catAr,f.cat))}</div><div class="u-n">${String(i+1).padStart(2,"0")} / ${list.length}</div></button>`).join("")||`<div style="color:var(--dim);padding:30px">${L("مفيش نتائج","No results")}</div>`;
+  devBuilt=true;
+}
+$("#devSearch")&&$("#devSearch").addEventListener("input",buildDev);
+document.addEventListener("click",e=>{const u=e.target.closest("[data-dev]");if(u)openDev(u.dataset.dev);});
+function openDev(name){
+  const f=DEV.find(x=>x.en===name);if(!f)return;
+  $("#dwPanel").innerHTML=`<button class="dw-close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dw-ic" style="background:linear-gradient(135deg,var(--cyan),var(--blue))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${DEVIC}</svg></div>
+    <h3 class="en">${esc(f.en)}</h3><div class="dw-ar">${esc(f.ar)} · ${esc(L(f.catAr,f.cat))}</div>
+    <div class="dw-q"><h4>${L("إيه ده؟","What is it?")}</h4><p class="ar" style="font-family:var(--far)">${esc(f.d)}</p></div>
+    <div class="dw-q"><h4>${L("أدوات وتقنيات","Tools & tech")}</h4><div class="dw-tools">${f.tools.map(t=>`<span class="tchip">${esc(t)}</span>`).join("")}</div></div>
+    <div class="dw-q"><h4>${L("ابدأ من هنا","Start here")}</h4><p class="ar" style="font-family:var(--far)">${esc(f.start)}</p></div>
+    <button class="btn btn-pri" style="margin-top:22px" data-nav="learn"><span>${L("شوف مسارات التعلّم","See learning paths")}</span></button>`;
+  $("#drawer").classList.add("on");
+}
+
+/* =================== LEARN (roadmaps) =================== */
+const RMIC={spark:'<path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6Z"/>',screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',chart:'<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-9"/>',code:'<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>'};
+function buildLearn(){
+  $("#rmGrid").innerHTML=ROADMAPS.map(r=>`<div class="rm rv"><div class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${RMIC[r.ic]||RMIC.code}</svg></div>
+    <h3>${esc(L(r.ar,r.en))}</h3><div class="rm-sub">${esc(L(r.sAr,r.sEn))}</div>
+    ${r.steps.map((s,i)=>`<div class="rm-step"><span class="rs-n">${i+1}</span><div class="rs-b"><div class="rs-s">${esc(L(s.ar,s.en))}</div><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.r)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>`).join("")}</div>`).join("");
+  revealInit();
+}
+
+/* =================== TIMELINE =================== */
+function buildTimeline(){
+  $("#tlWrap").innerHTML=MILESTONES.map(m=>`<div class="tl-i rv"><div class="tl-y">${esc(m.y)}</div><h4>${esc(L(m.ar,m.en))}</h4><p class="ar" style="font-family:var(--far)">${esc(L(m.dAr,m.dEn))}</p></div>`).join("");
+  revealInit();
+}
+
 /* =================== TOOLS: filters, finder, compare =================== */
 const FILTERS=[["all","الكل","All"],["free","مجاني","Free"],["open","مفتوح المصدر","Open source"],["mobile","موبايل","Mobile"],["ar","يدعم العربي","Arabic"],["Video Gen","توليد فيديو","Video"],["Image Gen","توليد صور","Image"],["Coding","برمجة","Coding"]];
 let activeFilter="all";
@@ -950,6 +1153,24 @@ function renderTools(list){
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-filt]");if(f){activeFilter=f.dataset.filt;$$("#toolFilters .filt").forEach(b=>b.classList.toggle("on",b===f));renderTools(TOOLS.filter(t=>matchFilter(t,activeFilter)));}
 });
+/* tool detail drawer (card body click; links & buttons handle themselves) */
+document.addEventListener("click",e=>{if(e.target.closest("a,button"))return;const t=e.target.closest("[data-tname]");if(t)openTool(t.dataset.tname);});
+function openTool(name){
+  const t=TOOLS.find(x=>x.n===name);if(!t)return;
+  const pc=t.price==="open"?"open":(t.price==="paid"?"paid":"free");
+  const plabel={free:"Free",freemium:L("مجاني جزئي","Freemium"),paid:L("مدفوع","Paid"),open:L("مفتوح","Open")}[t.price];
+  $("#dwPanel").innerHTML=`<button class="dw-close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dw-ic" style="background:linear-gradient(135deg,var(--blue),var(--purple));font-family:var(--fen);font-weight:700;font-size:21px">${esc(initials(t.n))}</div>
+    <h3 class="en">${esc(t.n)}</h3><div class="dw-ar">${esc(L(t.catAr,t.cat))} · ${esc(t.co)}</div>
+    <div class="dw-q"><h4>${L("إيه ده؟","What is it?")}</h4><p class="ar" style="font-family:var(--far)">${esc(t.d)}</p></div>
+    <div class="dw-q"><h4>${L("التفاصيل","Details")}</h4><div class="dw-tools"><span class="tchip ${pc}">${plabel}</span>${t.ar?`<span class="tchip">${L("يدعم العربي","Arabic")}</span>`:''}${t.plat.map(p=>`<span class="tchip">${esc(p)}</span>`).join("")}</div></div>
+    <div class="dw-q"><h4>${L("ابدأ من هنا","Start here")}</h4><p class="ar" style="font-family:var(--far)">${L("افتح الموقع الرسمي، اعمل حساب مجاني لو متاح، وابدأ بمهمة صغيرة علشان تجرّبه.","Open the official site, make a free account if available, and start with a small task.")}</p></div>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+      <a class="btn btn-pri" href="${esc(t.url)}" target="_blank" rel="noopener"><span>${L("الموقع الرسمي","Official site")}</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <button class="btn btn-ghost" data-cmp="${esc(t.n)}"><span>${L("أضف للمقارنة","Add to compare")}</span></button>
+    </div>`;
+  $("#drawer").classList.add("on");
+}
 /* smart finder */
 function runFinder(){
   const q=($("#toolFinder").value||"").toLowerCase().trim();
@@ -1019,7 +1240,8 @@ $("#stGo").onclick=()=>{
 
 /* =================== DISCOVER / SURPRISE ME =================== */
 const DISC_POOL=[...AIF.map(f=>({k:"مجال / Field",en:f.en,ar:f.ar,what:f.d,why:"ظهر لأنه بيحل مشكلة حقيقية وبيفتح استخدامات جديدة.",use:"من الإنتاجية للإبداع للأبحاث.",start:f.start,tools:f.tools})),
-  ...TOOLS.map(t=>({k:"أداة / Tool",en:t.n,ar:t.catAr,what:t.d,why:"بقى من الأدوات اللي بيعتمد عليها صنّاع المحتوى والمطوّرون.",use:"في "+t.cat+".",start:"جرّبه من موقعه الرسمي وابدأ بمهمة صغيرة.",tools:[t.co]}))];
+  ...DEV.map(f=>({k:"تقنية / Tech",en:f.en,ar:f.ar,what:f.d,why:"من أساسيات البرمجة والتقنية الحديثة اللي بتُبنى عليها المشاريع.",use:"في "+f.catAr+".",start:f.start,tools:f.tools})),
+  ...TOOLS.map(t=>({k:"أداة / Tool",en:t.n,ar:t.catAr,what:t.d,why:"بقى من الأدوات اللي بيعتمد عليها صنّاع المحتوى والمطوّرون.",use:"في "+t.catAr+".",start:"جرّبه من موقعه الرسمي وابدأ بمهمة صغيرة.",tools:[t.co]}))];
 $("#surpriseBtn").onclick=()=>{
   const d=rnd(DISC_POOL);const card=$("#discCard");card.classList.remove("on");
   setTimeout(()=>{card.innerHTML=`<div class="dc-k">${esc(d.k)}</div><h3 class="en">${esc(d.en)}</h3><div class="dc-ar">${esc(d.ar)}</div>
@@ -1038,11 +1260,12 @@ function openCmd(){$("#cmdk").classList.add("on");$("#ckInput").value="";renderC
 function closeCmd(){$("#cmdk").classList.remove("on");}
 $("#searchBtn").onclick=openCmd;
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();}if(e.key==="Escape"){closeCmd();closeDrawer();}});
-const PAGES=[["home","الرئيسية","Home"],["universe","كون الذكاء","AI Universe"],["tools","دليل الأدوات","Tools"],["studio","استوديو المحتوى","Studio"],["discover","فاجئني","Discover"]];
+const PAGES=[["home","الرئيسية","Home"],["universe","كون الذكاء","AI Universe"],["tools","دليل الأدوات","Tools"],["studio","استوديو المحتوى","Studio"],["discover","فاجئني","Discover"],["dev","البرمجة والتقنيات","Dev & Tech"],["learn","مسارات التعلّم","Learn"],["timeline","الخط الزمني","Timeline"]];
 function renderCmd(q){q=q.toLowerCase();const res=[];
   PAGES.forEach(p=>{if(!q||p[1].includes(q)||p[2].toLowerCase().includes(q))res.push({t:L(p[1],p[2]),d:"Page",kind:L("صفحة","page"),act:()=>{closeCmd();nav(p[0]);}});});
-  TOOLS.forEach(t=>{if(q&&(t.n.toLowerCase().includes(q)||t.tags.join(" ").toLowerCase().includes(q)))res.push({t:t.n,d:t.cat,kind:L("أداة","tool"),act:()=>{closeCmd();nav("tools");setTimeout(()=>{$("#toolFinder").value=t.n;runFinder();},400);}});});
+  TOOLS.forEach(t=>{if(q&&(t.n.toLowerCase().includes(q)||t.tags.join(" ").toLowerCase().includes(q)))res.push({t:t.n,d:t.cat,kind:L("أداة","tool"),act:()=>{closeCmd();nav("tools");setTimeout(()=>openTool(t.n),450);}});});
   AIF.forEach(f=>{if(q&&(f.en.toLowerCase().includes(q)||f.ar.includes(q)))res.push({t:f.en,d:f.ar,kind:L("مجال","field"),act:()=>{closeCmd();nav("universe");setTimeout(()=>openField(f.en),450);}});});
+  DEV.forEach(f=>{if(q&&(f.en.toLowerCase().includes(q)||f.ar.includes(q)))res.push({t:f.en,d:L(f.catAr,f.cat),kind:L("تقنية","tech"),act:()=>{closeCmd();nav("dev");setTimeout(()=>openDev(f.en),450);}});});
   const box=$("#ckRes");box.innerHTML=res.slice(0,8).map((r,i)=>`<div class="ck-i ${i===0?'sel':''}" data-ci="${i}"><div class="ck-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><div><div class="ck-t">${esc(r.t)}</div><div class="ck-d">${esc(r.d)}</div></div><span class="ck-kind">${esc(r.kind)}</span></div>`).join("")||`<div style="padding:20px;color:var(--dim)">${L("مفيش نتائج","No results")}</div>`;
   box._res=res.slice(0,8);
 }
