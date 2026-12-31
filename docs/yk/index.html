@@ -436,6 +436,64 @@ html[lang="ar"] .art-t{font-family:var(--far)}
 .jo-act .btn svg{width:16px;height:16px}
 .jo-sep{font-size:12px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase;margin:24px 2px 13px;font-weight:600}
 .art-curated{color:#f5a524!important;border-color:rgba(245,165,36,.32)!important;background:rgba(245,165,36,.09)!important}
+/* ===== personalization UI ===== */
+#yktoast{position:fixed;inset-block-end:86px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;z-index:120;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:12px 20px;border-radius:var(--pill);box-shadow:0 12px 44px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;pointer-events:none}
+#yktoast.on{opacity:1;transform:translateY(0)}
+.art-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.art-save{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--bg3);color:var(--ink2);transition:.18s;flex:0 0 auto}
+.art-save svg{width:17px;height:17px}
+.art-save:hover{border-color:var(--blue);color:var(--ink)}
+.art-save.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.art-save.on svg{fill:currentColor}
+.jfol{margin-inline-start:8px;font-size:13px;color:var(--dim);transition:.15s;display:inline-block;font-style:normal}
+.jcat.on .jfol{color:rgba(255,255,255,.55)}
+.jfol.on{color:#f5c518}
+.jfol:hover{color:#f5c518;transform:scale(1.25)}
+.nav-i{position:relative}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:700;margin-inline-start:auto}
+#bottomnav button{position:relative}
+#bottomnav .nav-badge{position:absolute;top:7px;inset-inline-end:calc(50% - 20px)}
+.on-device{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);background:var(--bg3);border:1px solid var(--line);padding:6px 13px;border-radius:var(--pill);margin-bottom:22px;line-height:1.4}
+.on-device svg{width:14px;height:14px;flex:0 0 auto}
+.you-empty{text-align:center;padding:48px 20px;max-width:460px;margin:10px auto}
+.you-empty .ye-ic{width:66px;height:66px;border-radius:19px;display:grid;place-items:center;margin:0 auto 18px;background:var(--blue-soft);color:var(--blue)}
+.you-empty .ye-ic svg{width:31px;height:31px}
+.you-empty h4{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:9px}
+.you-empty p{font-size:14.5px;color:var(--ink2);line-height:1.85;margin-bottom:24px}
+.you-sec{margin-bottom:36px}
+.you-sec-h{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.you-sec-h h3{font-size:19px;font-weight:700;color:var(--ink)}
+.you-sec-h .cnt{font-size:12px;color:var(--dim);background:var(--bg3);border:1px solid var(--line);padding:3px 10px;border-radius:var(--pill)}
+.you-sec-h .clr{margin-inline-start:auto;font-size:12.5px;color:var(--dim);cursor:pointer;border:0;background:none}
+.you-sec-h .clr:hover{color:#ff6b6b}
+.you-chips{display:flex;flex-wrap:wrap;gap:9px}
+.you-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:var(--pill);border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s}
+.you-chip:hover{border-color:var(--blue);color:var(--blue)}
+.you-chip .x{opacity:.5}.you-chip:hover .x{opacity:1}
+.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.sv{display:flex;flex-direction:column;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-s);padding:16px 17px;transition:.2s}
+.sv:hover{border-color:var(--line2);transform:translateY(-2px)}
+.sv-top{display:flex;align-items:center;gap:9px}
+.sv-kind{font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:var(--pill);background:var(--blue-soft);color:var(--blue)}
+.sv-kind.tool{background:rgba(169,139,255,.14);color:var(--purple,#A98BFF)}
+.sv-rm{margin-inline-start:auto;color:var(--dim);background:none;border:0;cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+.sv-rm:hover{color:#ff6b6b}
+.sv-t{font-size:15px;font-weight:600;color:var(--ink);line-height:1.5;text-decoration:none}
+.sv-t:hover{color:var(--blue)}
+.sv-src{font-size:12.5px;color:var(--dim)}
+/* digest */
+.digest{background:linear-gradient(135deg,var(--blue-soft),transparent 70%);border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;margin-bottom:26px}
+.digest-h{display:flex;align-items:center;gap:12px;margin-bottom:5px;flex-wrap:wrap}
+.digest-h .dg-greet{font-size:21px;font-weight:800;color:var(--ink)}
+.digest-h .dg-live{font-size:11px;font-weight:700;color:#22c55e;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(34,197,94,.3);background:rgba(34,197,94,.1);padding:3px 10px;border-radius:var(--pill)}
+.digest-sub{font-size:13.5px;color:var(--ink2);margin-bottom:18px;line-height:1.6}
+.digest-list{display:flex;flex-direction:column}
+.dg-item{display:flex;gap:13px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.dg-item:first-of-type{border-top:0}
+.dg-rank{font-family:var(--fmono);font-size:13px;color:var(--blue);font-weight:700;flex:0 0 auto}
+.dg-t{font-size:14.5px;color:var(--ink);line-height:1.55;font-weight:600;transition:.15s}
+.dg-item:hover .dg-t{color:var(--blue)}
+.dg-src{font-size:12px;color:var(--dim);margin-inline-start:7px;font-weight:500;white-space:nowrap}
 .sk{height:92px;border-radius:var(--r-s);background:linear-gradient(100deg,var(--bg2) 30%,var(--bg3) 50%,var(--bg2) 70%);background-size:200% 100%;animation:sksh 1.3s infinite;border:1px solid var(--line)}
 @keyframes sksh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
@@ -536,6 +594,7 @@ html[lang="ar"] .art-t{font-family:var(--far)}
     <div class="navlbl" data-i18n data-ar="التصفح" data-en="Browse">التصفح</div>
     <button class="nav-i on" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg><span data-i18n data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
     <button class="nav-i" data-nav="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2.5a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h3.5"/></svg><span data-i18n data-ar="الجورنال · أخبار مباشرة" data-en="The Journal · Live">الجورنال · أخبار مباشرة</span></button>
+    <button class="nav-i" data-nav="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-9.3-8.4C1 9.5 2.5 6 6 6c2 0 3.2 1.2 4 2.3C10.8 7.2 12 6 14 6c3.5 0 5 3.5 3.3 6.6C19 16.7 12 21 12 21Z"/></svg><span data-i18n data-ar="لك · محفوظاتك" data-en="For You">لك · محفوظاتك</span><span class="nav-badge" id="youCount" style="display:none"></span></button>
     <button class="nav-i" data-nav="universe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></svg><span data-i18n data-ar="كون الذكاء الاصطناعي" data-en="AI Universe">كون الذكاء الاصطناعي</span></button>
     <button class="nav-i" data-nav="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.6-.6-2.3Z"/></svg><span data-i18n data-ar="دليل الأدوات" data-en="Tools Directory">دليل الأدوات</span></button>
     <button class="nav-i" data-nav="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 9 5-2.5v11L16.5 15"/></svg><span data-i18n data-ar="استوديو المحتوى" data-en="Creator Studio">استوديو المحتوى</span></button>
@@ -730,6 +789,17 @@ html[lang="ar"] .art-t{font-family:var(--far)}
       <div id="jfeed" class="arts"></div>
     </div></section>
 
+    <!-- ============ FOR YOU ============ -->
+    <section class="view" id="v-you"><div class="wrap">
+      <div class="page-h">
+        <span class="eyebrow"><span data-i18n data-ar="مساحتك الشخصية" data-en="Your space">مساحتك الشخصية</span></span>
+        <h1 data-i18n data-ar="لك" data-en="For You">لك</h1>
+        <p class="ph-sub" data-i18n data-ar="كل اللي حفظته وتابعته في مكان واحد — متجمّع من اختياراتك إنت." data-en="Everything you saved and follow, in one place — built from your own choices.">كل اللي حفظته وتابعته في مكان واحد — متجمّع من اختياراتك إنت.</p>
+      </div>
+      <div class="on-device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n data-ar="محفوظ على الجهاز ده فقط — من غير حساب ولا سيرفر، وخصوصيتك عندك." data-en="Saved on this device only — no account, no server; your data stays with you.">محفوظ على الجهاز ده فقط — من غير حساب ولا سيرفر، وخصوصيتك عندك.</span></div>
+      <div id="youBody"></div>
+    </div></section>
+
     <!-- ============ DEV & TECH ============ -->
     <section class="view" id="v-dev"><div class="wrap">
       <div class="page-h">
@@ -818,6 +888,24 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=a=>a[(Math.random()*a.length)|0];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ===== on-device personalization (saved on this device only — no server, no account) ===== */
+const PX=(function(){
+  const J=(k,d)=>{try{const v=JSON.parse(store.get(k));return v==null?d:v;}catch(e){return d;}};
+  const S=(k,v)=>store.set(k,JSON.stringify(v));
+  return {
+    follows:()=>J("yk_follows",[]), saved:()=>J("yk_saved",[]), seen:()=>J("yk_seen",[]),
+    isFollow:c=>J("yk_follows",[]).includes(c),
+    toggleFollow(c){let f=J("yk_follows",[]);f=f.includes(c)?f.filter(x=>x!==c):f.concat(c);S("yk_follows",f);return f.includes(c);},
+    isSaved:id=>J("yk_saved",[]).some(s=>s.id===id),
+    toggleSave(it){let s=J("yk_saved",[]);const on=s.some(x=>x.id===it.id);s=on?s.filter(x=>x.id!==it.id):[Object.assign({ts:Date.now()},it)].concat(s).slice(0,120);S("yk_saved",s);return !on;},
+    markSeen(it){if(!it||!it.id)return;let s=J("yk_seen",[]).filter(x=>x.id!==it.id);s=[{id:it.id,title:it.title,url:it.url||"",src:it.src||"",ts:Date.now()}].concat(s).slice(0,40);S("yk_seen",s);},
+    count(){return J("yk_saved",[]).length+J("yk_follows",[]).length;}
+  };
+})();
+function toast(msg){let t=$("#yktoast");if(!t){t=document.createElement("div");t.id="yktoast";document.body.appendChild(t);}t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),1900);}
+function youBadge(){const n=PX.saved().length,b=$("#youCount"),bm=$("#youCountM");[b,bm].forEach(el=>{if(!el)return;if(n>0){el.textContent=n>99?"99+":n;el.style.display="";}else el.style.display="none";});}
+function cairoHour(){try{return +new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Africa/Cairo"}).format(new Date());}catch(e){return new Date().getHours();}}
+function cairoGreet(){const h=cairoHour();return h<5?L("ليلة سعيدة","Good night"):h<12?L("صباح الخير","Good morning"):h<17?L("مساء النور","Good afternoon"):L("مساء الخير","Good evening");}
 
 /* ---------- i18n ---------- */
 let lang=store.get("yk_lang")||"ar";
@@ -834,14 +922,12 @@ function applyLang(){
   $("#stIdea")&&($("#stIdea").placeholder=lang==="ar"?"مثال: فيلم خيال علمي قصير عن مدينة بيحكمها ذكاء اصطناعي…":"e.g. a short sci-fi film about a city ruled by AI…");
 }
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";store.set("yk_lang",lang);applyLang();refreshDynamic();};
-function refreshDynamic(){try{buildHome();if(cur==="journal")relabelJournal();if(uniBuilt)buildUniverse();if(devBuilt)buildDev();if(cur==="tools")buildTools();if(cur==="learn")buildLearn();if(cur==="timeline")buildTimeline();}catch(e){}}
+function refreshDynamic(){try{buildHome();if(cur==="journal")relabelJournal();if(cur==="you")buildYou();if(uniBuilt)buildUniverse();if(devBuilt)buildDev();if(cur==="tools")buildTools();if(cur==="learn")buildLearn();if(cur==="timeline")buildTimeline();}catch(e){}}
 const L=(ar,en)=>lang==="ar"?ar:en;
 
 /* ---------- greeting ---------- */
-function greeting(){const h=new Date().getHours();
-  let ar,en;
-  if(h<12){ar="صباح الخير";en="Good morning";}else if(h<17){ar="مساء الخير";en="Good afternoon";}else{ar="مساء الخير";en="Good evening";}
-  return L(`<b>${ar}</b> — إليك ما يستحق المتابعة`,`<b>${en}</b> — here's what's worth following`);
+function greeting(){
+  return L(`<b>${cairoGreet()}</b> — إليك ما يستحق المتابعة`,`<b>${cairoGreet()}</b> — here's what's worth following`);
 }
 
 /* ---------- theme ---------- */
@@ -1022,7 +1108,7 @@ const MILESTONES=[
 ];
 
 /* =================== NAV / VIEW TRANSITIONS =================== */
-const views={home:"v-home",journal:"v-journal",universe:"v-universe",tools:"v-tools",studio:"v-studio",discover:"v-discover",dev:"v-dev",learn:"v-learn",timeline:"v-timeline"};
+const views={home:"v-home",journal:"v-journal",you:"v-you",universe:"v-universe",tools:"v-tools",studio:"v-studio",discover:"v-discover",dev:"v-dev",learn:"v-learn",timeline:"v-timeline"};
 let cur="home",busy=false;
 function nav(v){
   if(!views[v]||v===cur||busy)return;
@@ -1039,6 +1125,7 @@ function nav(v){
     const pb=$("#prog i");if(pb)pb.style.width="0%";
     revealInit();busy=false;
     if(v==="journal")buildJournal();
+    if(v==="you")buildYou();
     if(v==="universe")buildUniverse();
     if(v==="tools")buildTools();
     if(v==="dev")buildDev();
@@ -1061,9 +1148,9 @@ function closeSide(){$("#side").classList.remove("open");$("#side-scrim").classL
 $("#menuBtn").onclick=openSide;$("#side-scrim").onclick=closeSide;
 
 /* bottom nav build */
-(function(){const items=[["home","الرئيسية","Home",'<path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/>'],["journal","الجورنال","Journal",'<path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2.5a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6"/>'],["tools","الأدوات","Tools",'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.6-.6-2.3Z"/>'],["studio","استوديو","Studio",'<rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 9 5-2.5v11L16.5 15"/>'],["discover","اكتشف","Discover",'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>']];
+(function(){const items=[["home","الرئيسية","Home",'<path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/>'],["journal","الجورنال","Journal",'<path d="M4 5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2.5a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6"/>'],["you","لك","For You",'<path d="M12 21s-7-4.3-9.3-8.4C1 9.5 2.5 6 6 6c2 0 3.2 1.2 4 2.3C10.8 7.2 12 6 14 6c3.5 0 5 3.5 3.3 6.6C19 16.7 12 21 12 21Z"/>'],["tools","الأدوات","Tools",'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.6-.6-2.3Z"/>'],["studio","استوديو","Studio",'<rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 9 5-2.5v11L16.5 15"/>']];
   const bn=document.createElement("nav");bn.id="bottomnav";
-  bn.innerHTML=items.map((i,x)=>`<button data-nav="${i[0]}" class="${x===0?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${i[3]}</svg><span data-i18n data-ar="${i[1]}" data-en="${i[2]}">${i[1]}</span></button>`).join("");
+  bn.innerHTML=items.map((i,x)=>`<button data-nav="${i[0]}" class="${x===0?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${i[3]}</svg><span data-i18n data-ar="${i[1]}" data-en="${i[2]}">${i[1]}</span>${i[0]==="you"?'<span class="nav-badge" id="youCountM" style="display:none"></span>':''}</button>`).join("");
   document.body.appendChild(bn);
 })();
 
@@ -1314,16 +1401,20 @@ function timeAgo(sec){const d=Math.floor(Date.now()/1000)-(sec||0);
   if(d<2592000)return Math.floor(d/86400)+L(" يوم","d");
   return Math.floor(d/2592000)+L(" شهر","mo");}
 function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return "news"}}
+function jcatChip(c){const f=PX.isFollow(c.id);return `<button class="jcat ${c.id===jcur?"on":""}" data-jc="${c.id}">${esc(L(c.ar,c.en))}<i class="jfol ${f?"on":""}" data-folstar="${c.id}" title="${L("تابِع القسم","Follow topic")}" aria-label="${L("تابِع","Follow")}">${f?"★":"☆"}</i></button>`;}
 function buildJournal(){
   const jqi=$("#jq");
-  $("#jcats").innerHTML=JCAT.map(c=>`<button class="jcat ${c.id===jcur?'on':''}" data-jc="${c.id}">${esc(L(c.ar,c.en))}</button>`).join("");
+  $("#jcats").innerHTML=JCAT.map(jcatChip).join("");
   if(jqi)jqi.placeholder=L("ابحث في الأخبار… (OpenAI, Gemini, روبوتات…)","Search the news… (OpenAI, Gemini, robotics…)");
   if(!jwired){
     jwired=true;
     document.addEventListener("click",e=>{
+      const fs=e.target.closest("[data-folstar]");if(fs){e.preventDefault();e.stopPropagation();const on=PX.toggleFollow(fs.dataset.folstar);fs.classList.toggle("on",on);fs.textContent=on?"★":"☆";toast(on?L("تمام — هتتابع القسم ده","Following this topic"):L("وقّفت المتابعة","Unfollowed"));youBadge();return;}
       const c=e.target.closest("[data-jc]");if(c){jcur=c.dataset.jc;if(jqi)jqi.value="";$$("#jcats .jcat").forEach(b=>b.classList.toggle("on",b===c));loadJournal();return;}
       const s=e.target.closest("[data-jsort]");if(s){jsort=s.dataset.jsort;$$(".jsort [data-jsort]").forEach(b=>b.classList.toggle("on",b===s));loadJournal();return;}
       const v=e.target.closest("[data-jvid]");if(v){e.preventDefault();e.stopPropagation();journalToStudio(+v.dataset.jvid,jhits);return;}
+      const sv=e.target.closest("[data-jsave]");if(sv){e.preventDefault();e.stopPropagation();const h=jhits[+sv.dataset.jsave];if(h){const on=PX.toggleSave({id:"hn"+h.objectID,type:"news",title:h.title,url:h.url||h.story_url,src:host(h.url||h.story_url)});sv.classList.toggle("on",on);sv.querySelector("svg").setAttribute("fill",on?"currentColor":"none");toast(on?L("اتحفظ في «لك»","Saved to For You"):L("اتشال من «لك»","Removed from For You"));youBadge();}return;}
+      const sn=e.target.closest("[data-jseen]");if(sn){const h=jhits[+sn.dataset.jseen];if(h)PX.markSeen({id:"hn"+h.objectID,title:h.title,url:h.url||h.story_url,src:host(h.url||h.story_url)});}
       if(e.target.closest("#jretry")){loadJournal();return;}
     });
     if(jqi){let jd;jqi.addEventListener("input",()=>{clearTimeout(jd);jd=setTimeout(loadJournal,480);});
@@ -1370,19 +1461,59 @@ function journalFallback(){
 }
 function renderJournal(){
   const lbl=catLabel();
-  $("#jfeed").innerHTML=jhits.map((h,i)=>{const u=h.url||h.story_url,hs=host(u),hn="https://news.ycombinator.com/item?id="+h.objectID;
+  $("#jfeed").innerHTML=jhits.map((h,i)=>{const u=h.url||h.story_url,hs=host(u),hn="https://news.ycombinator.com/item?id="+h.objectID,saved=PX.isSaved("hn"+h.objectID);
     return `<article class="art rv"><div class="art-rank">${String(i+1).padStart(2,"0")}</div><div class="art-body">
-      <a class="art-t" href="${esc(u)}" target="_blank" rel="noopener">${esc(h.title)}</a>
+      <a class="art-t" href="${esc(u)}" target="_blank" rel="noopener" data-jseen="${i}">${esc(h.title)}</a>
       <div class="art-meta"><span class="art-src">${esc(hs)}</span>
         <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${JIC.clock}</svg>${esc(timeAgo(h.created_at_i))}</span>
         <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${JIC.up}</svg>${h.points||0}</span>
         <a class="mi art-hn" href="${esc(hn)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${JIC.chat}</svg>${h.num_comments||0}</a>
         <span class="art-tag">${esc(lbl)}</span></div></div>
-      <button class="art-vid" data-jvid="${i}">${L("اعمل عنه فيديو","Make a video")}</button></article>`;}).join("");
+      <div class="art-actions">
+        <button class="art-save ${saved?"on":""}" data-jsave="${i}" title="${L("احفظ في «لك»","Save to For You")}" aria-label="${L("احفظ","Save")}"><svg viewBox="0 0 24 24" fill="${saved?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg></button>
+        <button class="art-vid" data-jvid="${i}">${L("اعمل عنه فيديو","Make a video")}</button>
+      </div></article>`;}).join("");
   revealInit();
 }
-function relabelJournal(){const jqi=$("#jq");if($("#jcats"))$("#jcats").innerHTML=JCAT.map(c=>`<button class="jcat ${c.id===jcur?'on':''}" data-jc="${c.id}">${esc(L(c.ar,c.en))}</button>`).join("");if(jqi)jqi.placeholder=L("ابحث في الأخبار… (OpenAI, Gemini, روبوتات…)","Search the news… (OpenAI, Gemini, robotics…)");if(jhits.length)renderJournal();}
+function relabelJournal(){const jqi=$("#jq");if($("#jcats"))$("#jcats").innerHTML=JCAT.map(jcatChip).join("");if(jqi)jqi.placeholder=L("ابحث في الأخبار… (OpenAI, Gemini, روبوتات…)","Search the news… (OpenAI, Gemini, robotics…)");if(jhits.length)renderJournal();}
 function journalToStudio(i,arr){const src=arr||jhits,h=src[i];if(!h)return;nav("studio");setTimeout(()=>{const t=$("#stIdea");if(t){t.value=L("اعمل فيديو يشرح الخبر ده ببساطة للجمهور العربي: ","Make a video that explains this news simply: ")+h.title;t.focus();t.scrollIntoView({block:"center"});}},520);}
+
+/* =================== FOR YOU (on-device) =================== */
+let youWired=false;
+function digestHTML(){
+  const g=esc(cairoGreet());
+  if(homeHits===null){loadHomeFeed();return `<div class="digest"><div class="digest-h"><span class="dg-greet">${g} 👋</span></div><div class="digest-sub">${L("بجمّعلك موجز النهارده…","Gathering today's brief…")}</div></div>`;}
+  if(homeHits.length){const top=homeHits.slice(0,5);return `<div class="digest"><div class="digest-h"><span class="dg-greet">${g} 👋</span><span class="dg-live"><span class="live-dot"></span>${L("موجز حيّ","Live brief")}</span></div><div class="digest-sub">${L("أهم أخبار الـAI دلوقتي — بتوقيت القاهرة، بتتجدّد مع كل فتحة.","Today's top AI stories — Cairo time, refreshed each visit.")}</div><div class="digest-list">${top.map((h,i)=>{const u=h.url||h.story_url;return `<a class="dg-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="dg-rank">${String(i+1).padStart(2,"0")}</span><span class="dg-t">${esc(h.title)}<span class="dg-src">${esc(host(u))}</span></span></a>`;}).join("")}</div></div>`;}
+  return `<div class="digest"><div class="digest-h"><span class="dg-greet">${g} 👋</span></div><div class="digest-sub">${L("الموجز الحيّ محتاج متصفح كامل — افتح الموقع في متصفحك (زي Chrome) علشان الأخبار اللحظية.","The live brief needs a full browser — open the site in your browser for real-time news.")}</div></div>`;
+}
+function buildYou(){
+  const body=$("#youBody");if(!body)return;
+  const saved=PX.saved(),follows=PX.follows(),seen=PX.seen();youBadge();
+  if(!youWired){youWired=true;document.addEventListener("click",e=>{
+    const uf=e.target.closest("[data-unfol]");if(uf){e.preventDefault();e.stopPropagation();PX.toggleFollow(uf.dataset.unfol);if(cur==="you")buildYou();youBadge();return;}
+    const gf=e.target.closest("[data-gofol]");if(gf){jcur=gf.dataset.gofol;nav("journal");return;}
+    const us=e.target.closest("[data-unsave]");if(us){e.preventDefault();e.stopPropagation();PX.toggleSave({id:us.dataset.unsave});toast(L("اتشال من «لك»","Removed"));if(cur==="you")buildYou();youBadge();return;}
+    const cl=e.target.closest("[data-clear]");if(cl){const k=cl.dataset.clear;store.set(k==="saved"?"yk_saved":"yk_seen","[]");if(cur==="you")buildYou();youBadge();return;}
+  });}
+  if(!saved.length&&!follows.length&&!seen.length){
+    body.innerHTML=digestHTML()+`<div class="you-empty"><div class="ye-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg></div><h4>${L("مساحتك لسه فاضية","Your space is empty")}</h4><p>${L("احفظ أي خبر من الجورنال أو أي أداة من الدليل، وتابع الأقسام اللي تهمّك — وهتلاقيهم كلهم هنا جاهزين في أي وقت.","Save any story from the Journal or tool from the directory, and follow the topics you care about — they'll all gather here, ready anytime.")}</p><button class="btn btn-pri" data-nav="journal"><span>${L("ابدأ من الجورنال","Start from the Journal")}</span></button></div>`;
+    return;
+  }
+  let html=digestHTML();
+  if(follows.length){
+    const chips=follows.map(id=>{const c=JCAT.find(x=>x.id===id);return c?`<button class="you-chip" data-gofol="${id}">${esc(L(c.ar,c.en))} <span class="x" data-unfol="${id}">✕</span></button>`:"";}).join("");
+    html+=`<div class="you-sec"><div class="you-sec-h"><h3>${L("أقسام بتتابعها","Topics you follow")}</h3><span class="cnt">${follows.length}</span></div><div class="you-chips">${chips}</div></div>`;
+  }
+  if(saved.length){
+    const cards=saved.map(s=>`<div class="sv"><div class="sv-top"><span class="sv-kind ${s.type==="tool"?"tool":""}">${s.type==="tool"?L("أداة","Tool"):L("خبر","News")}</span><button class="sv-rm" data-unsave="${esc(s.id)}" title="${L("شيل","Remove")}">✕</button></div>${s.url?`<a class="sv-t" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:`<span class="sv-t">${esc(s.title)}</span>`}<span class="sv-src">${esc(s.src||"")}</span></div>`).join("");
+    html+=`<div class="you-sec"><div class="you-sec-h"><h3>${L("محفوظاتك","Saved")}</h3><span class="cnt">${saved.length}</span><button class="clr" data-clear="saved">${L("مسح الكل","Clear all")}</button></div><div class="saved-grid">${cards}</div></div>`;
+  }
+  if(seen.length){
+    const rows=seen.slice(0,8).map((s,i)=>`<a class="dg-item" href="${esc(s.url||"#")}" ${s.url?'target="_blank" rel="noopener"':""}><span class="dg-rank">${String(i+1).padStart(2,"0")}</span><span class="dg-t">${esc(s.title)}<span class="dg-src">${esc(s.src||"")}</span></span></a>`).join("");
+    html+=`<div class="you-sec"><div class="you-sec-h"><h3>${L("اطّلعت عليها مؤخرًا","Recently opened")}</h3><span class="cnt">${seen.length}</span><button class="clr" data-clear="seen">${L("مسح","Clear")}</button></div><div class="digest-list">${rows}</div></div>`;
+  }
+  body.innerHTML=html;revealInit();
+}
 
 /* home live headlines (same source, graceful fallback to curated) */
 let homeHits=null;
@@ -1396,6 +1527,7 @@ function renderHomeFeed(){
       return `<a class="feed-i" href="${esc(u)}" target="_blank" rel="noopener">${logoBox(hs,i)}<div class="fi-b"><div class="fi-t">${esc(h.title)}</div><div class="fi-m"><span class="fi-src">${esc(hs)}</span><span>${esc(timeAgo(h.created_at_i))}</span><button class="fi-vid" data-homevid="${i}">${L("اعمل عنه فيديو","Make a video")}</button></div></div></a>`;}).join("");
     liveBadge(badge);
   }else{el.innerHTML=feedHTML(TOP,true);previewBadge(badge);}
+  if(cur==="you")buildYou();
 }
 async function loadHomeFeed(){
   const el=$("#feedTop");if(!el)return;
@@ -1446,10 +1578,12 @@ function openTool(name){
     <div class="dw-q"><h4>${L("ابدأ من هنا","Start here")}</h4><p class="ar" style="font-family:var(--far)">${L("افتح الموقع الرسمي، اعمل حساب مجاني لو متاح، وابدأ بمهمة صغيرة علشان تجرّبه.","Open the official site, make a free account if available, and start with a small task.")}</p></div>
     <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
       <a class="btn btn-pri" href="${esc(t.url)}" target="_blank" rel="noopener"><span>${L("الموقع الرسمي","Official site")}</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <button class="btn btn-ghost" data-toolsave="${esc(t.n)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="${PX.isSaved("tool:"+t.n)?"currentColor":"none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg><span>${PX.isSaved("tool:"+t.n)?L("محفوظة","Saved"):L("احفظ","Save")}</span></button>
       <button class="btn btn-ghost" data-cmp="${esc(t.n)}"><span>${L("أضف للمقارنة","Add to compare")}</span></button>
     </div>`;
   $("#drawer").classList.add("on");
 }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-toolsave]");if(!b)return;const t=TOOLS.find(x=>x.n===b.dataset.toolsave);if(!t)return;const on=PX.toggleSave({id:"tool:"+t.n,type:"tool",title:t.n,url:t.url,src:host(t.url)});const sp=b.querySelector("span"),sv=b.querySelector("svg");if(sp)sp.textContent=on?L("محفوظة","Saved"):L("احفظ","Save");if(sv)sv.setAttribute("fill",on?"currentColor":"none");toast(on?L("اتحفظت في «لك»","Saved to For You"):L("اتشالت من «لك»","Removed"));youBadge();});
 /* smart finder */
 function runFinder(){
   const q=($("#toolFinder").value||"").toLowerCase().trim();
@@ -1539,7 +1673,7 @@ function openCmd(){$("#cmdk").classList.add("on");$("#ckInput").value="";renderC
 function closeCmd(){$("#cmdk").classList.remove("on");}
 $("#searchBtn").onclick=openCmd;
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();}if(e.key==="Escape"){closeCmd();closeDrawer();}});
-const PAGES=[["home","الرئيسية","Home"],["journal","الجورنال · أخبار مباشرة","The Journal · Live"],["universe","كون الذكاء","AI Universe"],["tools","دليل الأدوات","Tools"],["studio","استوديو المحتوى","Studio"],["discover","فاجئني","Discover"],["dev","البرمجة والتقنيات","Dev & Tech"],["learn","مسارات التعلّم","Learn"],["timeline","الخط الزمني","Timeline"]];
+const PAGES=[["home","الرئيسية","Home"],["journal","الجورنال · أخبار مباشرة","The Journal · Live"],["you","لك · محفوظاتك","For You · Saved"],["universe","كون الذكاء","AI Universe"],["tools","دليل الأدوات","Tools"],["studio","استوديو المحتوى","Studio"],["discover","فاجئني","Discover"],["dev","البرمجة والتقنيات","Dev & Tech"],["learn","مسارات التعلّم","Learn"],["timeline","الخط الزمني","Timeline"]];
 function renderCmd(q){q=q.toLowerCase();const res=[];
   PAGES.forEach(p=>{if(!q||p[1].includes(q)||p[2].toLowerCase().includes(q))res.push({t:L(p[1],p[2]),d:"Page",kind:L("صفحة","page"),act:()=>{closeCmd();nav(p[0]);}});});
   TOOLS.forEach(t=>{if(q&&(t.n.toLowerCase().includes(q)||t.tags.join(" ").toLowerCase().includes(q)))res.push({t:t.n,d:t.cat,kind:L("أداة","tool"),act:()=>{closeCmd();nav("tools");setTimeout(()=>openTool(t.n),450);}});});
@@ -1577,7 +1711,7 @@ function heroIntro(){
     .from("#side .brand,#side .nav-i,#side .navlbl,#top .tbtn,#top .search-btn,#top .greet",{opacity:0,y:-8,stagger:.03,duration:.4,ease:"power2.out"},"-=1.3");
 }
 function bootInner(){
-  applyTheme();applyLang();buildHome();revealInit();
+  applyTheme();applyLang();buildHome();revealInit();youBadge();
   heroIntro();
 }
 (function pre(){
